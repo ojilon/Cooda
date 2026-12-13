@@ -46,7 +46,7 @@ Java_com_github_ojilon_cooda_nativebridge_NativeBackend_nativeVersion :: proc "c
     defer free_all(context.temp_allocator)
 
     version := cooda_core.native_version()
-    result, exc := java.string_from(string(version))
+    result, exc := java.string_from(version)
     if exc != nil {
         java.delete_local(exc)
         empty, exc2 := java.string_from("cooda_native/unavailable")
@@ -68,19 +68,19 @@ Java_com_github_ojilon_cooda_nativebridge_NativeBackend_isZipCandidateNative :: 
     defer free_all(context.temp_allocator)
 
     // --- Java String -> Odin string ---------------------------------------
-    native_path, exc := java.string_to((^java.String)(path_or_name))
-    if exc != nil {
-        java.delete_local(exc)
+    native_path, path_exc := java.string_to((^java.String)(path_or_name))
+    if path_exc != nil {
+        java.delete_local(path_exc)
         return android.JNI_FALSE
     }
-    native_mime, exc := java.string_to((^java.String)(mime_type))
-    if exc != nil {
-        java.delete_local(exc)
+    native_mime, mime_exc := java.string_to((^java.String)(mime_type))
+    if mime_exc != nil {
+        java.delete_local(mime_exc)
         return android.JNI_FALSE
     }
 
     // --- Call Odin core ---------------------------------------------------
-    result := cooda_core.is_zip_candidate(string(native_path), string(native_mime))
+    result := cooda_core.is_zip_candidate(native_path, native_mime)
 
     // Return JNI boolean
     if result {

@@ -12,7 +12,6 @@
 package cooda_core
 
 import "core:strings"
-import "core:fmt"
 
 // ---------------------------------------------------------------------------
 // ZIP heuristic — pure string logic
@@ -21,30 +20,20 @@ import "core:fmt"
 
 ZIP_MIME :: "application/zip"
 
-ZIP_EXTENSIONS :: [6]string {
-    ".zip", ".jar", ".apk", ".aab", ".xapk", ".apks",
-}
+ZIP_EXTENSIONS :: []string{".zip", ".jar", ".apk", ".aab", ".xapk", ".apks"}
 
 is_zip_candidate :: proc(path_or_name: string, mime_type: string) -> bool {
-    // MIME first
-    if mime_type != "" and strings.equal_ci(mime_type, ZIP_MIME) {
+    // MIME first (case-insensitive via equal_fold)
+    mime_match := strings.equal_fold(mime_type, ZIP_MIME)
+    if mime_match {
         return true
     }
-    // Extension heuristic
+    // Extension heuristic — check full path/name (covers last component)
     if path_or_name == "" {
         return false
     }
-
-    // Take only the final component (works for both / and \ separators)
-    slash := strings.last_any(path_or_name, "/\\")
-    name := path_or_name
-    if slash >= 0 {
-        name = path_or_name[slash+1..]
-    }
-    name = strings.to_lower(name)
-
     for ext in ZIP_EXTENSIONS {
-        if strings.has_suffix(name, ext) {
+        if strings.has_suffix(path_or_name, ext) {
             return true
         }
     }
@@ -55,7 +44,7 @@ is_zip_candidate :: proc(path_or_name: string, mime_type: string) -> bool {
 // Native version string — diagnostic
 // ---------------------------------------------------------------------------
 
-native_version :: proc() -> cstring {
+native_version :: proc() -> string {
     return "cooda_native/0.3.0+odin"
 }
 
@@ -63,7 +52,7 @@ native_version :: proc() -> cstring {
 // Base64 encode — pure encoding (placeholder, delegates to Java for now)
 // ---------------------------------------------------------------------------
 
-base64_encode :: proc(input: []u8) -> cstring {
+base64_encode :: proc(input: string) -> string {
     // TODO: implement in pure Odin when needed
     return ""
 }
@@ -72,7 +61,7 @@ base64_encode :: proc(input: []u8) -> cstring {
 // Base64 decode — pure decoding (placeholder)
 // ---------------------------------------------------------------------------
 
-base64_decode :: proc(input: string) -> []u8 {
+base64_decode :: proc(input: string) -> string {
     // TODO: implement in pure Odin when needed
-    return []
+    return ""
 }

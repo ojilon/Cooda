@@ -123,7 +123,7 @@ $OutDir = (Resolve-Path $OutDir).Path
 $Output = Join-Path $OutDir "libcooda_native.so"
 
 # Clean previous objects
-Remove-Item "$ObjDir/*.o" -Force -ErrorAction SilentlyContinue
+Get-ChildItem $ObjDir -Filter "*.o" -File | Remove-Item -Force -ErrorAction SilentlyContinue
 
 # --------------------------------------------------
 # 3. Odin compilation
@@ -157,7 +157,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $OdinObjects = @(
-    Get-ChildItem $ObjDir -Filter "cooda_native*.o" -File
+    Get-ChildItem $ObjDir -File | Where-Object { $_.Name -like "cooda_native*.o" }
 )
 
 if ($OdinObjects.Count -eq 0) {
@@ -172,12 +172,14 @@ Write-Host "`n[2/2] Linking shared library..."
 
 $Sysroot = Join-Path $Ndk "toolchains\llvm\prebuilt\windows-x86_64\sysroot"
 
+$ObjectPaths = $OdinObjects | ForEach-Object { $_.FullName }
+
 & $ClangPP `
     -shared `
     -target "aarch64-linux-android$MinApi" `
     "--sysroot=$Sysroot" `
     -o $Output `
-    $OdinObjects `
+    $ObjectPaths `
     -llog `
     -landroid
 

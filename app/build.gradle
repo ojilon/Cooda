@@ -117,13 +117,8 @@ android {
         coreLibraryDesugaringEnabled true
     }
 
-    // JNI backend (step D): multi-module CMake under src/main/cpp
-    externalNativeBuild {
-        cmake {
-            path file('src/main/cpp/CMakeLists.txt')
-            version '3.22.1'
-        }
-    }
+    // JNI backend: built by native/build-android.ps1 (Odin), output in jniLibs/
+    // CMake/externalNativeBuild removed — Odin replaces C++ JNI layer
 
     // jgit + jgit-ssh-jsch both ship plugin.properties (Eclipse metadata,
     // unused at runtime) — keep the first instead of failing the merge
