@@ -55,7 +55,7 @@ import com.eup.codeopsstudio.domain.events.CurrentPaneEvent;
 import com.eup.codeopsstudio.domain.events.EditorModificationEvent;
 import com.eup.codeopsstudio.logger.Logger;
 import com.eup.codeopsstudio.models.user.User;
-import com.eup.codeopsstudio.nativebridge.NativeBackend;
+import com.github.ojilon.cooda.nativebridge.NativeBackend;
 import com.eup.codeopsstudio.observers.ContextualObserver;
 import com.eup.codeopsstudio.palette.providers.WindowProvider;
 import com.eup.codeopsstudio.pane.Pane;

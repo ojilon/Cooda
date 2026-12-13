@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace 'com.eup.codeopsstudio.nativebridge'
+    namespace 'com.github.ojilon.cooda.nativebridge'
     compileSdk project.ext.compileSdkVersion
 
     defaultConfig {

@@ -38,7 +38,8 @@ import com.eup.codeopsstudio.common.ILog;
 import com.eup.codeopsstudio.common.SystemArchitecture;
 import com.eup.codeopsstudio.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.editor.ContextualCodeEditor;
-import com.eup.codeopsstudio.nativebridge.NativeBackend;
+import com.github.ojilon.cooda.nativebridge.Bridge;
+import com.github.ojilon.cooda.nativebridge.NativeBackend;
 import com.eup.codeopsstudio.plugin.PluginScanner;
 import com.eup.codeopsstudio.ui.debug.CrashActivity;
 import com.eup.codeopsstudio.util.BinaryFileChecker;
@@ -75,7 +76,7 @@ public class IdeApplication extends Application implements Thread.UncaughtExcept
     ContextManager.initialize(getGlobalContext());
 
     // JNI backend (libcooda_native) — load early; safe if unavailable
-    if (NativeBackend.isAvailable()) {
+    if (Bridge.isNativeAvailable()) {
       ILog.info(TAG, "Native backend: " + NativeBackend.nativeVersion());
     } else {
       ILog.info(TAG, "Native backend unavailable (libcooda_native not loaded)");

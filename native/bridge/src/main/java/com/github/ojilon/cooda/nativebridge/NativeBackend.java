@@ -1,6 +1,11 @@
 /*
- * This file is part of CodeOps Studio / Cooda.
+ * This file is part of Cooda (formerly CodeOps Studio).
+ * Original CodeOps Studio: https://github.com/euptron/CodeOps-Studio
  * Copyright (C) 2024-2026 Etido Peter / ojilon contributors
+ *
+ * Forked and modernised by ojilon (https://github.com/ojilon/Cooda).
+ * The original author (Etido Peter, euptron@gmail.com) is retained in the
+ * copyright header above. Contributions after the fork are by ojilon.
  *
  * Thin JNI surface to libcooda_native.so.
  *
@@ -9,9 +14,12 @@
  *  - Large data is written by native code under the app-private directory and
  *    the path is returned. Never pass big strings or byte arrays through JNI.
  *  - Keep this class as thin as possible. Higher-level orchestration lives in Bridge.
+ *
+ * Future: the native methods declared here will be implemented by Odin code
+ * compiled to a .so under native/odin/, then copied into native/jniLibs/.
  */
 
-package com.eup.codeopsstudio.nativebridge;
+package com.github.ojilon.cooda.nativebridge;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -73,7 +81,7 @@ public final class NativeBackend {
      * Native implementation preferred; Java fallback exists for tests.
      */
     private static native boolean isZipCandidateNative(@NonNull String pathOrName,
-                                                       @NonNull String mimeType);
+                                                        @NonNull String mimeType);
 
     // -------------------------------------------------------------------------
     // Public helpers that hide the native / Java dual path
