@@ -354,20 +354,17 @@ public class FileUtil {
     }
 
     /**
-     * Return whether the string is null or white space.
+     * Return whether the string is {@code null} or white space.
+     *
+     * <p>Pure string logic — a candidate for Odin porting.
+     * Uses {@link String#isBlank()} (Java 11+) for clarity;
+     * equivalent to the manual loop but more readable.
      *
      * @param s The string.
-     * @return {@code true}: yes<br>
-     * {@code false}: no
+     * @return {@code true} if {@code null} or white space
      */
     public static boolean isSpace(final String s) {
-        if (s == null) return true;
-        for (int i = 0, len = s.length(); i < len; ++i) {
-            if (!Character.isWhitespace(s.charAt(i))) {
-                return false;
-            }
-        }
-        return true;
+        return s == null || s.isBlank();
     }
 
     /**

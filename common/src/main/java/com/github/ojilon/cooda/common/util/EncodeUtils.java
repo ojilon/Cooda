@@ -147,31 +147,28 @@ public final class EncodeUtils {
      * @param input The input.
      * @return html-encode string
      */
+    /**
+     * Encodes a string to HTML entities.
+     *
+     * <p>Java 21+ switch expression used here (preview in 21, standard in later).
+     * This pure string logic is a candidate for Odin porting.
+     *
+     * @param input the string
+     * @return HTML-encoded string, never {@code null}
+     */
     public static String htmlEncode(CharSequence input) {
         if (input == null || input.length() == 0) return "";
-        StringBuilder sb = new StringBuilder();
-        char c;
+        StringBuilder sb = new StringBuilder(input.length());
         for (int i = 0, len = input.length(); i < len; i++) {
-            c = input.charAt(i);
-            switch (c) {
-                case '<':
-                    sb.append("&lt;");
-                    break;
-                case '>':
-                    sb.append("&gt;");
-                    break;
-                case '&':
-                    sb.append("&amp;");
-                    break;
-                case '\'':
-                    sb.append("&#39;");
-                    break;
-                case '"':
-                    sb.append("&quot;");
-                    break;
-                default:
-                    sb.append(c);
-            }
+            char c = input.charAt(i);
+            sb.append(switch (c) {
+                case '<' -> "&lt;";
+                case '>' -> "&gt;";
+                case '&' -> "&amp;";
+                case '\'' -> "&#39;";
+                case '"' -> "&quot;";
+                default -> c;
+            });
         }
         return sb.toString();
     }

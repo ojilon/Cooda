@@ -11,7 +11,10 @@ native/
 │   ├── src/main/java/com/github/ojilon/cooda/nativebridge/
 │   │   ├── Bridge.java          // preferred entry point; static methods only
 │   │   ├── NativeBackend.java   // JNI declarations + library loading
-│   │   └── ZipHeuristics.java   // pure-Java fallback (candidate for Odin port)
+│   │   ├── ZipHeuristics.java   // pure-Java fallback (candidate for Odin port)
+│   │   ├── FileFacade.java      // pure file-operation facade (Odin candidate)
+│   │   ├── EncodingFacade.java  // pure encoding/decoding facade (Odin candidate)
+│   │   └── ArchiveFacade.java   // archive operation facade (Odin candidate)
 │   ├── build.gradle             // com.android.library, namespace com.github.ojilon.cooda.nativebridge
 │   └── ...
 ├── jni/                       ← future thin C / Odin JNI glue
