@@ -22,13 +22,13 @@ namespace {
 }  // namespace cooda
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_com_eup_codeopsstudio_nativebridge_NativeBackend_nativeVersion(JNIEnv* env, jclass /*clazz*/) {
+Java_com_github_ojilon_cooda_nativebridge_NativeBackend_nativeVersion(JNIEnv* env, jclass /*clazz*/) {
     const auto version = cooda::make_version();
     return env->NewStringUTF(version.c_str());
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_com_eup_codeopsstudio_nativebridge_NativeBackend_isZipCandidateNative(
+Java_com_github_ojilon_cooda_nativebridge_NativeBackend_isZipCandidateNative(
     JNIEnv* env, jclass /*clazz*/, jstring path_or_name, jstring mime) {
     const char* path_c = path_or_name != nullptr ? env->GetStringUTFChars(path_or_name, nullptr) : nullptr;
     const char* mime_c = mime != nullptr ? env->GetStringUTFChars(mime, nullptr) : nullptr;
