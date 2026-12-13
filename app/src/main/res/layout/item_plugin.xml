@@ -122,7 +122,7 @@
             android:layout_width="12dp"
             android:layout_height="12dp"
             android:src="@drawable/ic_deployed_code_update"
-            android:tint="?android:attr/textColorSecondary"
+            app:tint="?android:attr/textColorSecondary"
             android:layout_marginEnd="6dp" />
             
         <TextView

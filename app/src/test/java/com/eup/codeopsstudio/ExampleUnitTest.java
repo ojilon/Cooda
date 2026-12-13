@@ -56,7 +56,7 @@ public class ExampleUnitTest {
     public void stringOperations_test() {
         String test = "CodeOps Studio";
         assertNotNull(test);
-        assertEquals(16, test.length());
+        assertEquals(14, test.length());
     }
 
     /**

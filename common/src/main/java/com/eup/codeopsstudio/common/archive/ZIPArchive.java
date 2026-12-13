@@ -21,7 +21,7 @@
  * questions or need additional information. Email: etido.up@gmail.com
  */
 
-package com.eup.codeopsstudio.common.archive;
+package com.github.ojilon.cooda.common.archive;
 
 import android.content.Context;
 import android.util.Log;
@@ -29,8 +29,8 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.eup.codeopsstudio.common.AsyncTask;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.AsyncTask;
+import com.github.ojilon.cooda.common.ILog;
 
 import java.io.BufferedInputStream;
 import java.io.ByteArrayInputStream;

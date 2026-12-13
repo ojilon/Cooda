@@ -33,9 +33,9 @@ import android.os.Process;
 import androidx.annotation.NonNull;
 import com.github.ojilon.cooda.common.Constants;
 import com.github.ojilon.cooda.common.ContextManager;
-import com.github.ojilon.cooda.common.FileLogListener;
+import com.eup.codeopsstudio.common.FileLogListener;
 import com.github.ojilon.cooda.common.ILog;
-import com.github.ojilon.cooda.common.SystemArchitecture;
+import com.eup.codeopsstudio.common.SystemArchitecture;
 import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.editor.ContextualCodeEditor;
 import com.github.ojilon.cooda.nativebridge.Bridge;
@@ -73,11 +73,14 @@ public class IdeApplication extends Application implements Thread.UncaughtExcept
     ILog.mode(isAppInDebugMode());
     super.onCreate();
     instance = this;
-    ContextManager.initialize(getGlobalContext());
+    Context appContext = getGlobalContext();
+    ContextManager.initialize(appContext);
+    // Keep legacy-package callers working during the package migration.
+    com.eup.codeopsstudio.common.ContextManager.initialize(appContext);
 
     // JNI backend (libcooda_native) — load early; safe if unavailable
     if (Bridge.isNativeAvailable()) {
-      ILog.info(TAG, "Native backend: " + NativeBackend.nativeVersion());
+      ILog.info(TAG, "Native backend: " + Bridge.nativeVersion());
     } else {
       ILog.info(TAG, "Native backend unavailable (libcooda_native not loaded)");
     }

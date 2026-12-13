@@ -23,7 +23,7 @@ import com.eup.codeopsstudio.R;
 import com.eup.codeopsstudio.logger.adapter.LogAdapter;
 import com.github.ojilon.cooda.common.AsyncTask;
 import com.github.ojilon.cooda.common.ILog;
-import com.github.ojilon.cooda.common.util.TextWatcherAdapter;
+import com.eup.codeopsstudio.common.util.TextWatcherAdapter;
 import com.eup.codeopsstudio.databinding.LayoutDialogTextInputBinding;
 import com.eup.codeopsstudio.databinding.LayoutLoggingSheetBinding;
 import com.eup.codeopsstudio.git.listeners.CloneListener;

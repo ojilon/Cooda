@@ -4,7 +4,11 @@ plugins {
 
 android {
     namespace 'com.github.ojilon.cooda.nativebridge'
-    compileSdk project.ext.compileSdkVersion
+    compileSdk {
+        version = release(project.ext.compileSdkVersion) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         minSdk project.ext.minSdkVersion
@@ -17,6 +21,7 @@ android {
 }
 
 dependencies {
-    // keep this module extremely light – only AndroidX annotations if needed
+    // Facades expose and delegate to Java-side common operations.
+    api project(path: ":common")
     implementation 'androidx.annotation:annotation:1.8.2'
 }

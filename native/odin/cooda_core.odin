@@ -1,35 +1,25 @@
 // =============================================================================
-// native/odin/cooda_core.odin — Pure Odin core logic
+// native/odin/cooda_core.odin — Minimal Odin core
 //
-// Ported from:
-//   * common/util/ZipHeuristics.java   (pure string logic)
-//   * cpp/modules/zip_heuristics/      (C++23, soon to be removed)
-//
-// These are side-effect-free functions: string in, bool out.
-// No Android types, no JNI, no file I/O.
+// Pure, side-effect-free functions that are currently routed through JNI:
+// - ZIP detection
+// - file extension / filename
+// - whitespace detection
+// - archive type
 // =============================================================================
 
 package cooda_core
 
 import "core:strings"
 
-// ---------------------------------------------------------------------------
-// ZIP heuristic — pure string logic
-// Returns true when the mime type or file name strongly suggests a ZIP archive.
-// ---------------------------------------------------------------------------
-
 ZIP_MIME :: "application/zip"
-
 ZIP_EXTENSIONS :: []string{".zip", ".jar", ".apk", ".aab", ".xapk", ".apks"}
 
 is_zip_candidate :: proc(path_or_name: string, mime_type: string) -> bool {
-    // MIME first (case-insensitive via equal_fold)
-    mime_match := strings.equal_fold(mime_type, ZIP_MIME)
-    if mime_match {
+    if strings.equal_fold(mime_type, ZIP_MIME) {
         return true
     }
-    // Extension heuristic — check full path/name (covers last component)
-    if path_or_name == "" {
+    if len(path_or_name) == 0 {
         return false
     }
     for ext in ZIP_EXTENSIONS {
@@ -40,28 +30,61 @@ is_zip_candidate :: proc(path_or_name: string, mime_type: string) -> bool {
     return false
 }
 
-// ---------------------------------------------------------------------------
-// Native version string — diagnostic
-// ---------------------------------------------------------------------------
+get_file_extension :: proc(path: string) -> string {
+    if len(path) == 0 {
+        return ""
+    }
+    last_dot := strings.last_index_byte(path, '.')
+    last_sep := strings.last_index_byte(path, '/')
+    back_sep := strings.last_index_byte(path, '\\')
+    if back_sep > last_sep {
+        last_sep = back_sep
+    }
+    if last_dot == -1 || last_sep >= last_dot {
+        return ""
+    }
+    return path[last_dot+1:len(path)]
+}
+
+get_file_name_without_extension :: proc(path: string) -> string {
+    if len(path) == 0 {
+        return ""
+    }
+    last_dot := strings.last_index_byte(path, '.')
+    last_sep := strings.last_index_byte(path, '/')
+    back_sep := strings.last_index_byte(path, '\\')
+    if back_sep > last_sep {
+        last_sep = back_sep
+    }
+    if last_dot == -1 || last_sep >= last_dot {
+        if last_sep == -1 {
+            return path
+        }
+        return path[last_sep+1:len(path)]
+    }
+    if last_sep == -1 {
+        return path[0:last_dot]
+    }
+    return path[last_sep+1:last_dot]
+}
+
+is_space :: proc(s: string) -> bool {
+    if len(s) == 0 {
+        return true
+    }
+    for i in 0..<len(s) {
+        c := s[i]
+        if c > 32 {
+            return false
+        }
+    }
+    return true
+}
+
+archive_get_type :: proc() -> string {
+    return "Compressed::ZIPArchive"
+}
 
 native_version :: proc() -> string {
     return "cooda_native/0.3.0+odin"
-}
-
-// ---------------------------------------------------------------------------
-// Base64 encode — pure encoding (placeholder, delegates to Java for now)
-// ---------------------------------------------------------------------------
-
-base64_encode :: proc(input: string) -> string {
-    // TODO: implement in pure Odin when needed
-    return ""
-}
-
-// ---------------------------------------------------------------------------
-// Base64 decode — pure decoding (placeholder)
-// ---------------------------------------------------------------------------
-
-base64_decode :: proc(input: string) -> string {
-    // TODO: implement in pure Odin when needed
-    return ""
 }

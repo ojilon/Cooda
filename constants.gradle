@@ -135,8 +135,8 @@ project.ext {
     buildToolsVersion = '36.0.0'
     targetSdkVersion = 34
     minSdkVersion = 26
-    javaSourceVersion = JavaVersion.VERSION_17
-    javaTargetVersion = JavaVersion.VERSION_17
+    javaSourceVersion = JavaVersion.VERSION_21
+    javaTargetVersion = JavaVersion.VERSION_21
 
     // App Constants
     appNameSpace = "com.eup.codeopsstudio"
@@ -145,46 +145,23 @@ project.ext {
     def gitHash = getGitCommitHash(project)
     def gitCommitCount = getGitCommitCount(project)
 
-    def isReleaseBuild = false
+    def baseVersion = "0.1.0"
+    def suffix = "dev"
+    def debugVersionParts = [baseVersion]
 
-    gradle.startParameter.taskNames.each { taskName ->
-        def lowerTask = taskName.toLowerCase()
-
-        if (lowerTask.contains('release')) {
-            isReleaseBuild = true
-            return
-        }
-
-        if (lowerTask == 'assemble' || lowerTask.endsWith(':assemble')) {
-            def anyTaskHasDebug = false
-            gradle.startParameter.taskNames.each { t ->
-                if (t.toLowerCase().contains('debug')) {
-                    anyTaskHasDebug = true
-                    return
-                }
-            }
-            if (!anyTaskHasDebug) {
-                isReleaseBuild = true
-                return
-            }
-        }
+    if (suffix && !suffix.isEmpty()) {
+        debugVersionParts << suffix
+    }
+    if (gitHash && !gitHash.isEmpty()) {
+        debugVersionParts << gitHash
     }
 
-    def baseVersion = "1.1.1"
-    def suffix = ""
-
-    if (isReleaseBuild) {
-        appVersionName = suffix ? "${baseVersion} ${suffix}" : baseVersion
-    } else {
-        def parts = [baseVersion]
-        if (suffix && !suffix.isEmpty()) {
-            parts << suffix
-        }
-        if (gitHash && !gitHash.isEmpty()) {
-            parts << gitHash
-        }
-        appVersionName = parts.join(' ').trim()
-    }
-
+    appBaseVersion = baseVersion
+    appVersionSuffix = suffix
+    appVersionNameSuffix = debugVersionParts.drop(1).join(' ')
+    appDebugVersionName = debugVersionParts.join(' ').trim()
+    appReleaseVersionName = baseVersion
+    // Keep the legacy aggregate name aligned with the default (debug) version.
+    appVersionName = appDebugVersionName
     appVersionCode = gitCommitCount
 }

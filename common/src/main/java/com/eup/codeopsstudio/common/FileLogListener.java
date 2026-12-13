@@ -42,7 +42,7 @@ import java.util.concurrent.LinkedBlockingQueue;
  *
  * @author Etido Peter
  */
-public class FileLogListener implements ILog.LogListener {
+public class FileLogListener implements com.github.ojilon.cooda.common.ILog.LogListener {
 
   private final BlockingQueue<String> logQueue = new LinkedBlockingQueue<>();
   private final ExecutorService executor = Executors.newSingleThreadExecutor();

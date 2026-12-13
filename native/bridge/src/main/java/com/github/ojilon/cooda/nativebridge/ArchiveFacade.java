@@ -49,7 +49,7 @@ public final class ArchiveFacade {
      */
     @Deprecated
     @NonNull
-    public static Archive fromFile(@NonNull File zipFile, @NonNull File destDir, int bufferSize) {
+    public static Archive fromFile(@NonNull java.io.File zipFile, @NonNull java.io.File destDir, int bufferSize) {
         return com.github.ojilon.cooda.common.archive.ZIPArchive.fromFile(zipFile, destDir, bufferSize);
     }
 
@@ -64,8 +64,8 @@ public final class ArchiveFacade {
      */
     @NonNull
     public static Archive fromFile(
-        @NonNull File zipFile,
-        @NonNull File destDir,
+        @NonNull java.io.File zipFile,
+        @NonNull java.io.File destDir,
         int bufferSize,
         @NonNull Archive.OnArchiveListener listener) {
         return com.github.ojilon.cooda.common.archive.ZIPArchive.fromFile(
@@ -84,7 +84,7 @@ public final class ArchiveFacade {
     @NonNull
     public static Archive fromInputStream(
         @NonNull java.io.InputStream inputStream,
-        @NonNull File destDir,
+        @NonNull java.io.File destDir,
         int bufferSize,
         @NonNull Archive.OnArchiveListener listener) {
         return com.github.ojilon.cooda.common.archive.ZIPArchive.fromInputStream(
@@ -93,12 +93,16 @@ public final class ArchiveFacade {
 
     /**
      * Returns the archive type string (e.g. "Compressed::ZIPArchive").
+     * Delegates to Odin JNI when available.
      *
      * @param archive the archive instance
      * @return the type string
      */
     @NonNull
     public static String getType(@NonNull Archive archive) {
+        if (NativeBackend.isAvailable()) {
+            return NativeBackend.nativeArchiveGetType();
+        }
         return archive.getType();
     }
 

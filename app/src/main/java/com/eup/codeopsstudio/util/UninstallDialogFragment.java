@@ -145,7 +145,8 @@ public class UninstallDialogFragment extends DialogFragment {
       PackageInstaller packageInstaller =
           requireContext().getPackageManager().getPackageInstaller();
 
-      Intent uninstallIntent = new Intent("PACKAGE_UNINSTALL_COMPLETE");
+      Intent uninstallIntent =
+          new Intent("PACKAGE_UNINSTALL_COMPLETE").setPackage(requireContext().getPackageName());
       PendingIntent pendingIntent =
           PendingIntent.getBroadcast(
               requireContext(),

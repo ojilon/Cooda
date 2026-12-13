@@ -72,7 +72,7 @@ public final class NativeBackend {
     // JNI declarations – keep the surface small
     // -------------------------------------------------------------------------
 
-    /** Implemented in cooda_native.cpp (or future Odin equivalent). */
+    /** Implemented in Odin under native/odin/cooda_core.odin. */
     @NonNull
     private static native String nativeVersion();
 
@@ -82,6 +82,29 @@ public final class NativeBackend {
      */
     private static native boolean isZipCandidateNative(@NonNull String pathOrName,
                                                         @NonNull String mimeType);
+
+    // -------------------------------------------------------------------------
+    // File operations (delegated to Odin core via JNI)
+    // -------------------------------------------------------------------------
+
+    /** File extension without leading dot, e.g. "zip" from "file.zip". */
+    @NonNull
+    static native String nativeGetFileExtension(@NonNull String path);
+
+    /** File name without extension, e.g. "file" from "file.zip". */
+    @NonNull
+    static native String nativeGetFileNameWithoutExtension(@NonNull String path);
+
+    /** True when the string is {@code null} or whitespace-only. */
+    public static native boolean nativeIsSpace(@Nullable String s);
+
+    // -------------------------------------------------------------------------
+    // Archive operations (delegated to Odin core via JNI)
+    // -------------------------------------------------------------------------
+
+    /** Archive type string, e.g. "Compressed::ZIPArchive". */
+    @NonNull
+    static native String nativeArchiveGetType();
 
     // -------------------------------------------------------------------------
     // Public helpers that hide the native / Java dual path

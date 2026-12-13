@@ -10,9 +10,8 @@
  * Pure file-operation facade.
  *
  * <p>Design: all methods are static and side-effect-free where possible,
- * mapping cleanly to Odin procedures. For now they delegate to the Java
- * implementations in {@code common.util.FileUtil}. When the Odin core is
- * ready, these methods will delegate to JNI instead.
+ * mapping cleanly to Odin procedures. When the Odin core is ready,
+ * these methods delegate to JNI instead of Java.
  *
  * <p>Package: com.github.ojilon.cooda.nativebridge
  */
@@ -36,8 +35,9 @@ import java.util.Locale;
  * <p>Migration path:
  * <ol>
  *   <li>Java implementation lives in {@code com.github.ojilon.cooda.common.util.FileUtil}</li>
- *   <li>This facade currently delegates to that Java code</li>
- *   <li>When Odin is ready, replace the delegate with a JNI call to {@code native/odin/}</li>
+ *   <li>This facade currently delegates to JNI (Odin core) when available,
+ *       falling back to Java</li>
+ *   <li>When Odin is fully shipping, Java fallbacks are removed</li>
  * </ol>
  */
 public final class FileFacade {
@@ -54,6 +54,9 @@ public final class FileFacade {
      */
     @NonNull
     public static String getFileExtension(@NonNull String filePath) {
+        if (NativeBackend.isAvailable()) {
+            return NativeBackend.nativeGetFileExtension(filePath);
+        }
         return com.github.ojilon.cooda.common.util.FileUtil.getFileExtension(filePath);
     }
 
@@ -65,6 +68,9 @@ public final class FileFacade {
      */
     @NonNull
     public static String getFileNameWithoutExtension(@NonNull String filePath) {
+        if (NativeBackend.isAvailable()) {
+            return NativeBackend.nativeGetFileNameWithoutExtension(filePath);
+        }
         return com.github.ojilon.cooda.common.util.FileUtil.getFileNameWithoutExtension(filePath);
     }
 
@@ -76,6 +82,12 @@ public final class FileFacade {
      */
     @Nullable
     public static String findFreeFileName(@Nullable String filename) {
+        if (filename == null) {
+            return null;
+        }
+        if (NativeBackend.isAvailable()) {
+            // JNI does not have file-system access yet; Java fallback handles existence checks
+        }
         return com.github.ojilon.cooda.common.util.FileUtil.findFreeFileName(filename);
     }
 
@@ -86,7 +98,10 @@ public final class FileFacade {
      * @return {@code true} if null or whitespace
      */
     public static boolean isSpace(@Nullable String s) {
-        return com.github.ojilon.cooda.common.util.FileUtil.isSpace(s);
+        if (NativeBackend.isAvailable()) {
+            return NativeBackend.nativeIsSpace(s);
+        }
+        return s == null || s.isBlank();
     }
 
     /**

@@ -26,8 +26,8 @@ import androidx.annotation.Nullable;
 /**
  * Facade for pure encoding/decoding operations.
  *
- * <p>Currently delegates to {@code com.github.ojilon.cooda.common.util.EncodeUtils}.
- * When Odin is ready, replace the delegate with JNI calls.
+ * <p>Delegates to {@code com.github.ojilon.cooda.common.util.EncodeUtils}.
+ * Encoding remains in Java until its Odin JNI routes are implemented.
  */
 public final class EncodingFacade {
 

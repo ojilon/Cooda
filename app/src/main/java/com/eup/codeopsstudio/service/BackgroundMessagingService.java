@@ -330,7 +330,7 @@ public class BackgroundMessagingService extends FirebaseMessagingService {
     Uri defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
     NotificationCompat.Builder notificationBuilder =
         new NotificationCompat.Builder(this, channelId)
-            .setSmallIcon(com.eup.codeopsstudio.res.R.drawable.ic_stat_name)
+            .setSmallIcon(com.github.ojilon.cooda.res.R.drawable.ic_stat_name)
             .setContentTitle(notificationTitle)
             .setContentText(notificationMessage)
             .setAutoCancel(true)

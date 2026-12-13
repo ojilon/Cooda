@@ -27,6 +27,7 @@ native/build-android.cfg
 
 # Odin Android build output
 native/build/
+/native/bridge/build/
 
 # Prebuilt native libraries (built by native/build-android.ps1)
 app/src/main/jniLibs/**/*.so

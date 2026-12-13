@@ -45,7 +45,7 @@ import androidx.fragment.app.DialogFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.github.ojilon.cooda.common.util.TextWatcherAdapter;
+import com.eup.codeopsstudio.common.util.TextWatcherAdapter;
 import com.eup.codeopsstudio.databinding.DialogCommandPaletteBinding;
 import com.eup.codeopsstudio.palette.registry.PaletteRegistry;
 import com.eup.codeopsstudio.util.BaseUtil;
