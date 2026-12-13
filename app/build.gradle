@@ -180,6 +180,9 @@ dependencies {
     implementation project(path: ":modules:share-layout")
     implementation project(path: ":modules:plugin-api:common")
     implementation project(path: ":modules:plugin-api:intellisense")
+
+    #add dependency to native 
+    implementation project(path: ":native:bridge")
 }
 
 // Print version task
