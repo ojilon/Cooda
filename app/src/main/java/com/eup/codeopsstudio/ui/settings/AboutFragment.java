@@ -35,7 +35,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.Constants;
+import com.github.ojilon.cooda.common.Constants;
 import com.eup.codeopsstudio.databinding.FragmentAboutBinding;
 import com.eup.codeopsstudio.ui.settings.api.AboutAdapter;
 import com.eup.codeopsstudio.util.BaseUtil;
@@ -113,3 +113,4 @@ public class AboutFragment extends Fragment {
         return new AboutFragment();
     }
 }
+

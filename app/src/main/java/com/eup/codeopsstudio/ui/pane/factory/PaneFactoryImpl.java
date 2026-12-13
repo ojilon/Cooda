@@ -31,7 +31,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.LifecycleOwner;
 
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 
 import com.eup.codeopsstudio.pane.EditorPane;
 import com.eup.codeopsstudio.pane.Pane;
@@ -369,3 +369,4 @@ public class PaneFactoryImpl implements PaneFactory {
         }
     }
 }
+

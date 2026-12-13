@@ -35,7 +35,7 @@ import androidx.fragment.app.DialogFragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.archive.ZIPArchive;
+import com.github.ojilon.cooda.common.archive.ZIPArchive;
 import com.eup.codeopsstudio.databinding.DialogFragmentUnzipBinding;
 import com.eup.codeopsstudio.logger.Logger;
 import com.eup.codeopsstudio.util.BaseUtil;
@@ -233,3 +233,4 @@ public class UnzipDialogFragment extends DialogFragment implements ZIPArchive.On
     return fragment;
   }
 }
+

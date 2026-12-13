@@ -39,10 +39,10 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import com.eup.codeops.ast.core.util.UniqueNameBuilder;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.models.ProjectEvent;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.models.ProjectEvent;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.databinding.FragmentBaseBinding;
 import com.eup.codeopsstudio.databinding.PaneTabItemBinding;
 import com.eup.codeopsstudio.domain.events.CurrentPaneEvent;
@@ -616,3 +616,4 @@ public class BaseFragment extends Fragment
     lastOpenedProject = currentProject;
   }
 }
+

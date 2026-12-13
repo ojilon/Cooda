@@ -137,3 +137,4 @@ public class IdeLogsFragment extends Fragment {
     return new IdeLogsFragment();
   }
 }
+

@@ -335,3 +335,4 @@ public class CommandPaletteDialog extends DialogFragment implements View.OnKeyLi
         }
     }
 }
+

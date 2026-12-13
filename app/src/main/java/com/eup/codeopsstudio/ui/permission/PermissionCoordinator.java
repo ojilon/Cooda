@@ -21,7 +21,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 import com.eup.codeopsstudio.util.BaseUtil;
 import com.eup.codeopsstudio.util.Wizard;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -202,3 +202,4 @@ public final class PermissionCoordinator {
         }
     }
 }
+

@@ -28,8 +28,8 @@ import android.app.Application;
 
 import androidx.appcompat.app.AppCompatDelegate;
 
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.color.DynamicColorsOptions;
 import com.google.android.material.color.HarmonizedColors;
@@ -93,3 +93,4 @@ public class ThemeManager {
     return PreferencesUtils.getCurrentTheme();
   }
 }
+

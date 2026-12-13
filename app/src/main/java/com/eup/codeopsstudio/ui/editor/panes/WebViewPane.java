@@ -37,9 +37,9 @@ import androidx.annotation.NonNull;
 
 import androidx.lifecycle.ViewModelProvider;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.AsyncTask;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.util.FileUtil;
+import com.github.ojilon.cooda.common.AsyncTask;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.util.FileUtil;
 import com.eup.codeopsstudio.databinding.LayoutPaneWebviewBinding;
 import com.eup.codeopsstudio.logger.Logger;
 import com.eup.codeopsstudio.pane.Pane;
@@ -384,3 +384,4 @@ public class WebViewPane extends Pane {
     binding.webview.reload();
   }
 }
+

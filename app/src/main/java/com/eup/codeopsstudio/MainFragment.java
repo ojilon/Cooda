@@ -46,16 +46,16 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.databinding.FragmentMainBinding;
 import com.eup.codeopsstudio.databinding.LayoutDialogTextInputBinding;
 import com.eup.codeopsstudio.domain.events.CurrentPaneEvent;
 import com.eup.codeopsstudio.domain.events.EditorModificationEvent;
 import com.eup.codeopsstudio.logger.Logger;
 import com.eup.codeopsstudio.models.user.User;
-import com.eup.codeopsstudio.nativebridge.NativeBackend;
+import com.github.ojilon.cooda.nativebridge.NativeBackend;
 import com.eup.codeopsstudio.observers.ContextualObserver;
 import com.eup.codeopsstudio.palette.providers.WindowProvider;
 import com.eup.codeopsstudio.pane.Pane;
@@ -562,3 +562,4 @@ public class MainFragment extends Fragment
         lifeCycleObserver.pickZipFile();
     }
 }
+

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cooda logo – Style B
+  Distinctive mark: code brackets + floating geometric node.
+  Tintable. Designed for dark/light themes and adaptive icons.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?android:colorControlNormal">
+
+    <!-- Left bracket -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M7.5,4 L4,4 L4,20 L7.5,20 L7.5,18 L6,18 L6,6 L7.5,6 Z" />
+
+    <!-- Right bracket -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M16.5,4 L20,4 L20,20 L16.5,20 L16.5,18 L18,18 L18,6 L16.5,6 Z" />
+
+    <!-- Floating geometric node (diamond / Odin-inspired accent) -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M12,8.2 L14.3,12 L12,15.8 L9.7,12 Z" />
+
+    <!-- Subtle inner cut for depth (optional visual interest) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeWidth="0.6"
+        android:strokeColor="#FF000000"
+        android:pathData="M12,9.6 L13.2,12 L12,14.4 L10.8,12 Z" />
+</vector>

@@ -33,7 +33,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.widget.PopupMenu;
 
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 import com.eup.codeopsstudio.common.util.TextWatcherAdapter;
 import com.eup.codeopsstudio.databinding.LayoutCodeEditorBinding;
 import com.eup.codeopsstudio.databinding.LayoutReplaceInFileBinding;
@@ -206,3 +206,4 @@ public class SearchManager {
         }
     }
 }
+

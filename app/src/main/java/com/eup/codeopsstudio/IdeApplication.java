@@ -31,14 +31,15 @@ import android.content.res.Resources;
 import android.net.ConnectivityManager;
 import android.os.Process;
 import androidx.annotation.NonNull;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ContextManager;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ContextManager;
 import com.eup.codeopsstudio.common.FileLogListener;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 import com.eup.codeopsstudio.common.SystemArchitecture;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.editor.ContextualCodeEditor;
-import com.eup.codeopsstudio.nativebridge.NativeBackend;
+import com.github.ojilon.cooda.nativebridge.Bridge;
+import com.github.ojilon.cooda.nativebridge.NativeBackend;
 import com.eup.codeopsstudio.plugin.PluginScanner;
 import com.eup.codeopsstudio.ui.debug.CrashActivity;
 import com.eup.codeopsstudio.util.BinaryFileChecker;
@@ -72,11 +73,14 @@ public class IdeApplication extends Application implements Thread.UncaughtExcept
     ILog.mode(isAppInDebugMode());
     super.onCreate();
     instance = this;
-    ContextManager.initialize(getGlobalContext());
+    Context appContext = getGlobalContext();
+    ContextManager.initialize(appContext);
+    // Keep legacy-package callers working during the package migration.
+    com.eup.codeopsstudio.common.ContextManager.initialize(appContext);
 
     // JNI backend (libcooda_native) — load early; safe if unavailable
-    if (NativeBackend.isAvailable()) {
-      ILog.info(TAG, "Native backend: " + NativeBackend.nativeVersion());
+    if (Bridge.isNativeAvailable()) {
+      ILog.info(TAG, "Native backend: " + Bridge.nativeVersion());
     } else {
       ILog.info(TAG, "Native backend unavailable (libcooda_native not loaded)");
     }
@@ -267,3 +271,4 @@ public class IdeApplication extends Application implements Thread.UncaughtExcept
     return themeManager;
   }
 }
+

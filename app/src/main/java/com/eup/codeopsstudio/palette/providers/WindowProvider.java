@@ -35,8 +35,8 @@ import androidx.annotation.NonNull;
 
 import com.eup.codeopsstudio.MainActivity;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.models.BooleanResult;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.models.BooleanResult;
 import com.eup.codeopsstudio.palette.PaletteItem;
 import com.eup.codeopsstudio.pane.Pane;
 import com.eup.codeopsstudio.util.BaseUtil;
@@ -296,3 +296,4 @@ public class WindowProvider implements CommandProvider {
         }
     }
 }
+

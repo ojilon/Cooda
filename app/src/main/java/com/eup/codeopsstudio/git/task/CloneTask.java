@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.eup.codeopsstudio.IdeApplication;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 import com.eup.codeopsstudio.git.BatchProgressMonitor;
 import com.eup.codeopsstudio.git.RepoConfig;
 import com.eup.codeopsstudio.git.auth.AuthProvider;
@@ -192,3 +192,4 @@ public class CloneTask implements GitTask<Repository> {
         SSH
     }
 }
+

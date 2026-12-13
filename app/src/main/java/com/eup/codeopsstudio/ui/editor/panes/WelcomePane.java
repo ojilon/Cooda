@@ -33,8 +33,8 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.eup.codeopsstudio.MainFragment;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.databinding.LayoutPaneWelcomeBinding;
 import com.eup.codeopsstudio.git.GitUI;
 import com.eup.codeopsstudio.logger.Logger;

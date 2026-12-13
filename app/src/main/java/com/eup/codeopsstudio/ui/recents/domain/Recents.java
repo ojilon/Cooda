@@ -28,8 +28,8 @@ import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
 
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
 import com.eup.codeopsstudio.domain.FileAction;
 import com.eup.codeopsstudio.ui.recents.models.Project;
 import com.eup.codeopsstudio.ui.recents.models.ProjectHistory;
@@ -264,3 +264,4 @@ public class Recents {
     }
   }
 }
+

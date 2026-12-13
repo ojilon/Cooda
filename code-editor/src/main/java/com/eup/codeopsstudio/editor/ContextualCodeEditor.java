@@ -38,10 +38,10 @@ import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
 import androidx.appcompat.app.AlertDialog;
 
-import com.eup.codeopsstudio.common.AsyncTask;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.AsyncTask;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.editor.databinding.EditorProgressIndicatorLayoutBinding;
 import com.eup.codeopsstudio.editor.event.IndexingEvent;
 import com.eup.codeopsstudio.editor.langs.widget.component.ContextualEditorAutoCompletion;
@@ -1026,3 +1026,4 @@ public class ContextualCodeEditor extends CodeEditor
     }
   }
 }
+

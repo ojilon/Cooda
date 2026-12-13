@@ -25,7 +25,7 @@ plugins {
     alias(libs.plugins.android.library)
 }
 android {
-    namespace 'com.eup.codeopsstudio.res'
+    namespace 'com.github.ojilon.cooda.res'
     compileSdk {
         version = release(project.ext.compileSdkVersion){
             minorApiLevel = 1

@@ -57,9 +57,9 @@ import androidx.core.content.FileProvider;
 
 import com.eup.codeopsstudio.BuildConfig;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.AsyncTask;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.AsyncTask;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParser;
 
@@ -657,3 +657,4 @@ public class Wizard {
         return grantStatus == PackageManager.PERMISSION_GRANTED;
     }
 }
+

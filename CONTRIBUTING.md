@@ -4,10 +4,11 @@ Thank you for your interest in contributing to CodeOps Studio! By contributing, 
 your work under the [GNU GPLv3](./LICENSE) under same terms.
 
 We value your input and strive to make the contribution process straightforward and transparent.
-This project uses [semantic version `2.0.0` spec](https://semver.org/spec/v2.0.0.html) in the format
-`major.minor.patch(-prerelease)(+buildmetadata)`. When bumping `versionName` in `constants.gradle`
-file and when creating a tag for new releases on github, make sure to include the patch number as
-well, like `v1.1.0` instead of just `v1.1`. The `build.gradle` files for consistency.
+The canonical app version and development label are configured in [`constants.gradle`](./constants.gradle).
+Use a three-part `MAJOR.MINOR.PATCH` version for releases and tag releases as `vMAJOR.MINOR.PATCH`.
+Debug builds add the configured development label and, when available, a Git hash; APK filename labels
+are independently configurable. See [Build and release](./docs/BUILD_AND_RELEASE.md) for the current
+build, versioning, and release plan.
 
 ## Ways to Contribute
 
@@ -83,17 +84,16 @@ by [opening a new issue](https://github.com/euptron/CodeOps-Studio/issues). Incl
 to reproduce the bug, expected behavior, actual behavior observed, and any relevant code snippets.
 
 
-## Versioning Policy (Required)
+## Versioning Policy
 
-CodeOps Studio uses a **strict, enforced variation of Semantic Versioning** that is intentionally designed to support:
+Keep release versions in `MAJOR.MINOR.PATCH` form and update the canonical value in `constants.gradle`.
+Debug `versionName` values include the configured development label and may include the current Git hash;
+release `versionName` values use the base version only. Debug build identifiers are for development and
+must not be treated as public release versions. The APK filename suffix is a separate artifact label.
 
-* deterministic update checks
-* forced minimum-version enforcement
-* Android `versionCode` constraints
-* Git-based build traceability
-* reliable client/server version comparison
-
-This policy is **not optional**. Any deviation may cause update logic to fail silently or force incorrect downgrade/upgrade behavior.
+The app also contains a comparator for release maturity labels. Do not assume arbitrary development
+labels or Git-hash build identifiers are valid release labels. Review version comparison and upgrade
+behavior before changing release-version formats.
 
 ---
 

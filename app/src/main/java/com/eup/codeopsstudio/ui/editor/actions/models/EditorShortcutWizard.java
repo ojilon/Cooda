@@ -25,7 +25,7 @@ package com.eup.codeopsstudio.ui.editor.actions.models;
 
 import androidx.annotation.NonNull;
 
-import com.eup.codeopsstudio.common.Constants;
+import com.github.ojilon.cooda.common.Constants;
 import com.eup.codeopsstudio.editor.ContextualCodeEditor;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -120,3 +120,4 @@ public class EditorShortcutWizard {
     cachedLanguageSequences.clear();
   }
 }
+

@@ -65,4 +65,7 @@ dependencies {
     api(libs.other.sora.editor.textmate)
     implementation project(path: ":common")
     implementation project(path: ":shared-res")
+
+    // Native bridge: lets code-editor talk to native capabilities via Bridge
+    implementation project(path: ":native:bridge")
 }

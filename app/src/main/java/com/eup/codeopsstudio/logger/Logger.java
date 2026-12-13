@@ -32,8 +32,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStoreOwner;
 
 import com.eup.codeopsstudio.logger.model.LogModel;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
 import com.eup.codeopsstudio.domain.FormatDateUseCase;
 import com.eup.codeopsstudio.models.user.User;
 import com.eup.codeopsstudio.util.Wizard;
@@ -182,3 +182,4 @@ public class Logger {
     IDE
   }
 }
+

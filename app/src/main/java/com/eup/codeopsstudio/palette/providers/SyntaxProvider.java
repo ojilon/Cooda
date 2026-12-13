@@ -25,11 +25,11 @@ package com.eup.codeopsstudio.palette.providers;
 
 import android.content.Context;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
 import com.eup.codeopsstudio.editor.langs.textmate.provider.JsonLanguageInfoProvider;
 import com.eup.codeopsstudio.palette.PaletteItem;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.ui.editor.code.CodeEditorPane;
 import java.util.*;
 
@@ -118,3 +118,4 @@ public class SyntaxProvider implements CommandProvider {
     syntaxItems.sort((item1, item2) -> item1.getTitle().compareToIgnoreCase(item2.getTitle()));
   }
 }
+

@@ -90,22 +90,27 @@ This repository contains the open-source code for **CodeOps Studio** — a mobil
 
 ## Getting Started
 
-Current Software version is  `v1.1.1`
+The current development version is **0.1.0**. Release downloads will be published on this repository's
+[GitHub Releases](https://github.com/ojilon/Cooda/releases) page when available.
 
 > [!IMPORTANT]
-> - Before installing, ensure you have enabled **Install from Unknown Sources** in your device
-    settings.
-> - Please always install CodeOps Studio from trusted sources only.
+> - Before installing an APK, enable **Install from Unknown Sources** if Android requests it.
+> - Install APKs only from trusted sources.
 
-[<img src="https://github.com/Kunzisoft/Github-badge/raw/main/get-it-on-github.svg" alt="Get on GitHub" height="60">](https://github.com/euptron/CodeOps-Studio/releases/download/v1.1.1/CodeOps-Studio.v1.1.1.apk)
+### Build and install
 
-### Steps to Install
+Build a debug APK with the installed Gradle distribution:
 
-1. Visit the [GitHub Releases](https://github.com/euptron/CodeOps-Studio/releases) page or
-   the [GitHub Actions](https://github.com/euptron/CodeOps-Studio/actions) page.
-2. Download the latest CodeOps Studio APK.
-3. Install the APK on your device.
-4. Start coding anywhere anytime.
+```shell
+gradle :app:assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/` with a filename such as
+`Cooda-0.1.0-dev-debug.apk`. The Android debug `versionName` also includes the configured development
+label and, when available, the Git hash; release builds use the base version only. For installing a locally built APK from
+a computer, see [Install with ADB](./docs/INSTALL_WITH_ADB.md).
+
+For release automation, publishing, and signing plans, see [Build and Release](./docs/BUILD_AND_RELEASE.md).
 
 ## Contact Us
 

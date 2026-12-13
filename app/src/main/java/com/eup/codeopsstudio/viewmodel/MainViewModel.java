@@ -34,7 +34,7 @@ import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModel;
 import com.eup.codeopsstudio.IdeApplication;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.models.Event;
+import com.github.ojilon.cooda.common.models.Event;
 import com.eup.codeopsstudio.domain.events.PermissionEvent;
 import com.eup.codeopsstudio.logger.model.LogModel;
 import com.eup.codeopsstudio.models.ProgressModel;

@@ -25,7 +25,7 @@ package com.eup.codeopsstudio.editor.langs.textmate.provider;
 
 import androidx.annotation.NonNull;
 
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
@@ -115,3 +115,4 @@ public class JsonLanguageInfoProvider implements LanguageInfoProvider {
         return Collections.unmodifiableMap(scopeMap);
     }
 }
+

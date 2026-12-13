@@ -22,7 +22,7 @@
  */
 
 package com.eup.codeopsstudio.domain.events;
-import com.eup.codeopsstudio.common.models.BaseEvent;
+import com.github.ojilon.cooda.common.models.BaseEvent;
 
 /**
  * Decoupled event for permission handling.
@@ -57,3 +57,4 @@ public class PermissionEvent extends BaseEvent<PermissionEvent.Content> {
     }
   }
 }
+

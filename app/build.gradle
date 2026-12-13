@@ -43,7 +43,7 @@ android {
         }
     }
 
-    ndkVersion "29.0.14206865"
+    ndkVersion "30.0.16248370"
 
     // Explicit View Binding (matches Wayer / modern Android practice)
     buildFeatures {
@@ -56,9 +56,9 @@ android {
         minSdk 26
         targetSdk 34
 
-        //version since codebase modernisation
-        versionCode 1
-        versionName "0.0.1"
+        // The build-type-specific suffix is applied below; keep the base version centralized.
+        versionCode project.ext.appVersionCode
+        versionName project.ext.appBaseVersion
 
         // Flag to enable support for the new language APIs
         multiDexEnabled true
@@ -94,6 +94,7 @@ android {
 
     buildTypes {
         release {
+            versionNameSuffix ""
             minifyEnabled false
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
@@ -102,6 +103,7 @@ android {
             }
         }
         debug {
+            versionNameSuffix " ${project.ext.appVersionNameSuffix}"
             minifyEnabled false
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
@@ -112,24 +114,31 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
         coreLibraryDesugaringEnabled true
     }
 
-    // JNI backend (step D): multi-module CMake under src/main/cpp
-    externalNativeBuild {
-        cmake {
-            path file('src/main/cpp/CMakeLists.txt')
-            version '3.22.1'
-        }
-    }
+    // JNI backend: built by native/build-android.ps1 (Odin), output in jniLibs/
+    // CMake/externalNativeBuild removed — Odin replaces C++ JNI layer
 
     // jgit + jgit-ssh-jsch both ship plugin.properties (Eclipse metadata,
     // unused at runtime) — keep the first instead of failing the merge
     packagingOptions {
         resources {
             pickFirsts += ['plugin.properties']
+        }
+    }
+}
+
+// Keep generated APK names predictable. Override with -PapkSuffix=staging, etc.
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def apkSuffix = project.findProperty('apkSuffix') ?:
+                (variant.buildType == 'release' ? 'release' : 'dev')
+        variant.outputs.each { output ->
+            output.outputFileName.set(
+                    "Cooda-${project.ext.appBaseVersion}-${apkSuffix}-${variant.name}.apk")
         }
     }
 }
@@ -180,12 +189,16 @@ dependencies {
     implementation project(path: ":modules:share-layout")
     implementation project(path: ":modules:plugin-api:common")
     implementation project(path: ":modules:plugin-api:intellisense")
+
+    // Add dependency to the native bridge module.
+    implementation project(path: ":native:bridge")
 }
 
 // Print version task
 tasks.register('printVersion') {
     doLast {
-        println "VERSION_NAME=${project.ext.appVersionName}"
+        println "DEBUG_VERSION_NAME=${project.ext.appDebugVersionName}"
+        println "RELEASE_VERSION_NAME=${project.ext.appReleaseVersionName}"
         println "VERSION_CODE=${project.ext.appVersionCode}"
     }
 }

@@ -35,7 +35,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.Constants;
+import com.github.ojilon.cooda.common.Constants;
 import com.eup.codeopsstudio.databinding.LayoutAboutAppItemBinding;
 import com.eup.codeopsstudio.databinding.LayoutAboutNestedListItemBinding;
 import com.eup.codeopsstudio.databinding.LayoutBundleReleaseItemBinding;
@@ -227,3 +227,4 @@ public class AboutAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         }
     }
 }
+

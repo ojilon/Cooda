@@ -26,9 +26,9 @@ package com.eup.codeopsstudio.util;
 import android.content.Context;
 import android.graphics.Color;
 import android.os.Environment;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.MaterialColorKeys;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.MaterialColorKeys;
 import com.google.android.material.color.MaterialColors;
 import java.io.File;
 import java.io.FileWriter;
@@ -41,7 +41,7 @@ import java.io.IOException;
  * color attributes.
  *
  * <p>The exporter resolves each color attribute name provided by {@link
- * com.eup.codeopsstudio.common.MaterialColorKeys} by dynamically mapping it to the corresponding
+ * com.github.ojilon.cooda.common.MaterialColorKeys} by dynamically mapping it to the corresponding
  * field in {@code com.google.android.material.R.attr}. Each resolved attribute is then retrieved
  * using {@link MaterialColors#getColor(Context, int, Object)} and written to a standard Android
  * color XML definition.
@@ -125,3 +125,4 @@ public class ThemeExporter {
     return MaterialColors.getColor(ctx, getMaterialAttrId(name), Color.TRANSPARENT);
   }
 }
+

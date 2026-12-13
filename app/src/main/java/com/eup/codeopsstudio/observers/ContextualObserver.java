@@ -39,11 +39,11 @@ import androidx.lifecycle.DefaultLifecycleObserver;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.ViewModelProvider;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.models.MetaDocument;
-import com.eup.codeopsstudio.common.util.FileUriMediator;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.models.MetaDocument;
+import com.github.ojilon.cooda.common.util.FileUriMediator;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.common.util.UriUtils;
 import com.eup.codeopsstudio.ui.recents.domain.Recents;
 import com.eup.codeopsstudio.util.BaseUtil;
@@ -384,3 +384,4 @@ public class ContextualObserver implements DefaultLifecycleObserver {
     }
   }
 }
+

@@ -32,7 +32,7 @@ import android.net.NetworkInfo;
 import android.os.Build;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 import java.net.Inet4Address;
 import java.net.Inet6Address;
 import java.net.InetAddress;
@@ -202,3 +202,4 @@ public class IPProvider {
     return (zoneIndex != -1) ? ip.substring(0, zoneIndex) : ip;
   }
 }
+

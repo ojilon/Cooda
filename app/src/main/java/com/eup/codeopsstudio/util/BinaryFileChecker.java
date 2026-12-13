@@ -23,7 +23,7 @@
 
 package com.eup.codeopsstudio.util;
 
-import com.eup.codeopsstudio.common.util.FileUtil;
+import com.github.ojilon.cooda.common.util.FileUtil;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -984,3 +984,4 @@ public class BinaryFileChecker {
     return detectionAggressiveness;
   }
 }
+

@@ -34,7 +34,7 @@ import androidx.preference.PreferenceManager;
 import com.eup.codeopsstudio.common.Constants;
 import com.eup.codeopsstudio.common.ContextManager;
 import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.res.R;
+import com.github.ojilon.cooda.res.R;
 
 import java.util.HashSet;
 import java.util.Map;

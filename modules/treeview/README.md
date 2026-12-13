@@ -1,6 +1,6 @@
-# CodeOps Studio-File Tree View
+# File Tree View
 
-File based tree view adopted from Bogdan Melnychuk Android Tree View
+A file-based tree view adopted from Bogdan Melnychuk's Android Tree View and used by Cooda (originally CodeOps Studio).
 
 **To-do**
 

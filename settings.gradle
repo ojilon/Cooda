@@ -69,3 +69,7 @@ include(":modules:plugin-api:common")
 include(":modules:plugin-api:intellisense")
 include ':modules:plugin:sdk'
 include ':modules:plugin:runtime'
+
+// Include the native bridge module.
+include(":native:bridge")
+project(":native:bridge").projectDir = file("native/bridge")

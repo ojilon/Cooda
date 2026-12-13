@@ -43,10 +43,10 @@ import androidx.work.OneTimeWorkRequest;
 import androidx.work.WorkManager;
 import com.eup.codeopsstudio.MainActivity;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.AsyncTask;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.AsyncTask;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.models.user.DeviceInfo;
 import com.eup.codeopsstudio.service.fcm.FCMWorker;
 import com.eup.codeopsstudio.util.Wizard;
@@ -330,7 +330,7 @@ public class BackgroundMessagingService extends FirebaseMessagingService {
     Uri defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
     NotificationCompat.Builder notificationBuilder =
         new NotificationCompat.Builder(this, channelId)
-            .setSmallIcon(com.eup.codeopsstudio.res.R.drawable.ic_stat_name)
+            .setSmallIcon(com.github.ojilon.cooda.res.R.drawable.ic_stat_name)
             .setContentTitle(notificationTitle)
             .setContentText(notificationMessage)
             .setAutoCancel(true)
@@ -620,3 +620,4 @@ public class BackgroundMessagingService extends FirebaseMessagingService {
     return (int) (System.currentTimeMillis() % Integer.MAX_VALUE);
   }
 }
+

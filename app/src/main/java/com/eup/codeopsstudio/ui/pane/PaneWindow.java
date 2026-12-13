@@ -29,7 +29,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.PopupMenu.OnMenuItemClickListener;
 
-import com.eup.codeopsstudio.common.models.BooleanResult;
+import com.github.ojilon.cooda.common.models.BooleanResult;
 import com.eup.codeopsstudio.pane.Pane;
 import com.eup.codeopsstudio.pane.PaneFactory;
 import com.google.android.material.tabs.TabLayout;
@@ -416,3 +416,4 @@ public interface PaneWindow extends TabLayout.OnTabSelectedListener {
   @Nullable
   Pane getSelectedPane();
 }
+

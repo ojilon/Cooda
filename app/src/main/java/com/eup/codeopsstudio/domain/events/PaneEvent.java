@@ -24,7 +24,7 @@
 package com.eup.codeopsstudio.domain.events;
 
 import com.eup.codeopsstudio.MainFragment;
-import com.eup.codeopsstudio.common.models.BaseEvent;
+import com.github.ojilon.cooda.common.models.BaseEvent;
 import com.eup.codeopsstudio.pane.Pane;
 import com.eup.codeopsstudio.ui.editor.BaseFragment;
 
@@ -41,3 +41,4 @@ public class PaneEvent extends BaseEvent<Pane> {
         super(pane);
     }
 }
+

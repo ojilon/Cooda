@@ -36,7 +36,7 @@ import android.widget.ListView;
 
 import androidx.annotation.NonNull;
 
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 import com.eup.codeopsstudio.editor.ContextualCodeEditor;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.elevation.SurfaceColors;
@@ -208,3 +208,4 @@ public class ContextualCompletionLayout extends DefaultCompletionLayout {
     layoutCornerRadius = radius;
   }
 }
+

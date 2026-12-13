@@ -28,10 +28,10 @@ import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.eup.codeopsstudio.common.AsyncTask;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.util.EncodeUtils;
+import com.github.ojilon.cooda.common.AsyncTask;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.util.EncodeUtils;
 import com.eup.codeopsstudio.pane.Pane;
 import com.eup.codeopsstudio.pane.PaneFactory;
 import com.eup.codeopsstudio.ui.pane.PaneWindow;
@@ -338,3 +338,4 @@ public final class PaneContracts {
     }
   }
 }
+

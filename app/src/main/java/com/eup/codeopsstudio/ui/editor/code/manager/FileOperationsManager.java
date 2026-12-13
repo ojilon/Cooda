@@ -28,8 +28,8 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.AsyncTask;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.AsyncTask;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.editor.ContextualCodeEditor;
 import com.eup.codeopsstudio.logger.Logger;
 import com.eup.codeopsstudio.util.BinaryFileChecker;

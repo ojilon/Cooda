@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.github.ojilon.cooda.nativebridge'
+    compileSdk {
+        version = release(project.ext.compileSdkVersion) {
+            minorApiLevel = 1
+        }
+    }
+
+    defaultConfig {
+        minSdk project.ext.minSdkVersion
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+}
+
+dependencies {
+    // Facades expose and delegate to Java-side common operations.
+    api project(path: ":common")
+    implementation 'androidx.annotation:annotation:1.8.2'
+}

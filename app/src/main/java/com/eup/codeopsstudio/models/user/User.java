@@ -28,7 +28,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 
 import com.eup.codeopsstudio.IdeApplication;
-import com.eup.codeopsstudio.common.Constants;
+import com.github.ojilon.cooda.common.Constants;
 import com.eup.codeopsstudio.domain.FormatDateUseCase;
 import com.eup.codeopsstudio.util.Wizard;
 import com.google.firebase.analytics.FirebaseAnalytics;
@@ -142,3 +142,4 @@ public class User {
             Constants.DEFAULT_DATE_FORMAT);
     }
 }
+
