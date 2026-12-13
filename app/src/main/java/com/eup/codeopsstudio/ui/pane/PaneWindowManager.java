@@ -42,11 +42,11 @@ import androidx.appcompat.widget.TooltipCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.models.BooleanResult;
-import com.eup.codeopsstudio.common.util.EncodeUtils;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.models.BooleanResult;
+import com.github.ojilon.cooda.common.util.EncodeUtils;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.databinding.PaneWindowBinding;
 import com.eup.codeopsstudio.pane.Pane;
 import com.eup.codeopsstudio.pane.PaneFactory;
@@ -1108,3 +1108,4 @@ public class PaneWindowManager implements PaneWindow {
     TextView getTabTitleTextView(@NonNull View view);
   }
 }
+

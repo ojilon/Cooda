@@ -255,7 +255,7 @@ public final class ToolbarMenuController {
         MenuItem run = menu.findItem(R.id.menu_run);
         if (run != null) {
             // NATIVE_CANDIDATE: markup detection could move to native later
-            run.setVisible(com.eup.codeopsstudio.common.Constants.isMarkUp(editorPane.getFile()));
+            run.setVisible(com.github.ojilon.cooda.common.Constants.isMarkUp(editorPane.getFile()));
         }
         MenuItem save = menu.findItem(R.id.menu_save_file);
         if (save != null) {

@@ -31,12 +31,12 @@ import android.content.res.Resources;
 import android.net.ConnectivityManager;
 import android.os.Process;
 import androidx.annotation.NonNull;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ContextManager;
-import com.eup.codeopsstudio.common.FileLogListener;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.SystemArchitecture;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ContextManager;
+import com.github.ojilon.cooda.common.FileLogListener;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.SystemArchitecture;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.editor.ContextualCodeEditor;
 import com.github.ojilon.cooda.nativebridge.Bridge;
 import com.github.ojilon.cooda.nativebridge.NativeBackend;
@@ -268,3 +268,4 @@ public class IdeApplication extends Application implements Thread.UncaughtExcept
     return themeManager;
   }
 }
+

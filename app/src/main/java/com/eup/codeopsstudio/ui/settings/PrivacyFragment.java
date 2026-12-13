@@ -31,7 +31,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.Constants.SharedPreferenceKeys;
+import com.github.ojilon.cooda.common.Constants.SharedPreferenceKeys;
 import com.eup.codeopsstudio.models.user.DeviceInfo;
 import com.google.android.material.transition.MaterialSharedAxis;
 
@@ -115,3 +115,4 @@ public class PrivacyFragment extends PreferenceFragmentCompat {
         return new PrivacyFragment();
     }
 }
+

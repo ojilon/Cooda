@@ -35,8 +35,8 @@ import android.os.IBinder;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
 import com.eup.codeopsstudio.observers.FileWatcher;
 import com.eup.codeopsstudio.observers.FileWatcher.OnFileChangeListener;
 import java.io.File;
@@ -236,3 +236,4 @@ public class FileWatcherService extends Service {
     }
   }
 }
+

@@ -33,7 +33,7 @@ import android.net.NetworkInfo;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 
 import com.eup.codeopsstudio.server.provider.IPProvider;
 import java.io.File;
@@ -400,3 +400,4 @@ public class LiveServer {
     }
   }
 }
+

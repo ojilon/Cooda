@@ -25,7 +25,7 @@ package com.eup.codeopsstudio.util;
 
 import androidx.annotation.NonNull;
 
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 
 import org.apache.commons.io.IOUtils;
 import org.mozilla.universalchardet.UniversalDetector;
@@ -166,3 +166,4 @@ public class EncodingDetector {
         return Collections.unmodifiableList(list);
     }
 }
+

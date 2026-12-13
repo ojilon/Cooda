@@ -14,9 +14,9 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentManager;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.util.Wizard;
 import com.eup.codeopsstudio.util.versioning.VersionManager;
 
@@ -126,3 +126,4 @@ public final class AppUpdateCoordinator {
         bottomSheet.show(fragmentManager, UpdateBottomSheet.TAG);
     }
 }
+

@@ -38,7 +38,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.eup.codeopsstudio.R;
 import com.eup.codeopsstudio.ui.recents.adapter.ProjectAdapter;
 import com.eup.codeopsstudio.ui.recents.domain.Recents;
-import com.eup.codeopsstudio.common.Constants;
+import com.github.ojilon.cooda.common.Constants;
 import com.eup.codeopsstudio.databinding.FragmentRecentProjectsBottomSheetDialogBinding;
 import com.eup.codeopsstudio.domain.FormatDateUseCase;
 import com.eup.codeopsstudio.logger.Logger;

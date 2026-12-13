@@ -24,8 +24,8 @@
 package com.eup.codeopsstudio.plugin;
 
 import androidx.annotation.NonNull;
-import com.eup.codeopsstudio.common.io.comparator.AbstractComparator;
-import com.eup.codeopsstudio.common.io.comparator.ReverseComparator;
+import com.github.ojilon.cooda.common.io.comparator.AbstractComparator;
+import com.github.ojilon.cooda.common.io.comparator.ReverseComparator;
 import java.util.Comparator;
 import java.util.List;
 import org.apache.commons.io.IOCase;
@@ -71,3 +71,4 @@ public class PluginItemComparator extends AbstractComparator<PluginItem> {
     return super.sort(types);
   }
 }
+

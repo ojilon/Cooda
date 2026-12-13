@@ -27,9 +27,9 @@ import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.server.provider.IPProvider;
 import com.eup.codeopsstudio.util.Wizard;
 import java.io.BufferedReader;
@@ -162,3 +162,4 @@ public class FCMWorker extends Worker {
     prefs.edit().putLong(Constants.PREF_UPDATE_CHECK_TIME, System.currentTimeMillis()).apply();
   }
 }
+

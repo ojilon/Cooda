@@ -34,9 +34,9 @@ import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.SwitchPreferenceCompat;
 import com.eup.codeopsstudio.IdeApplication;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.AsyncTask;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.AsyncTask;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
 import com.eup.codeopsstudio.util.manager.ThemeManager;
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.materialswitch.MaterialSwitch;
@@ -133,3 +133,4 @@ public class GeneralConfigurationFragment extends PreferenceFragmentCompat
     }
   }
 }
+

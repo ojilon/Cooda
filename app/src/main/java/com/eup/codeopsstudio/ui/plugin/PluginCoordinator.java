@@ -13,10 +13,10 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.archive.ZIPArchive;
-import com.eup.codeopsstudio.common.util.FileUtil;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.archive.ZIPArchive;
+import com.github.ojilon.cooda.common.util.FileUtil;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 
 import java.io.File;
 import java.io.IOException;
@@ -51,3 +51,4 @@ public final class PluginCoordinator {
         }
     }
 }
+

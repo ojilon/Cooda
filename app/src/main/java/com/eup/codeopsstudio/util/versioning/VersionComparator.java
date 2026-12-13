@@ -23,7 +23,7 @@
 
 package com.eup.codeopsstudio.util.versioning;
 
-import com.eup.codeopsstudio.common.io.comparator.AbstractComparator;
+import com.github.ojilon.cooda.common.io.comparator.AbstractComparator;
 import java.util.Comparator;
 
 /**
@@ -88,3 +88,4 @@ public final class VersionComparator extends AbstractComparator<String> {
     return r1.getPriority() - r2.getPriority();
   }
 }
+

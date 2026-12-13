@@ -13,7 +13,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.eup.codeopsstudio.MainActivity;
 import com.eup.codeopsstudio.MainFragment;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.databinding.FragmentLandingBinding;
 import com.eup.codeopsstudio.ui.onboarding.adapter.OnboardingAdapter;
 import com.eup.codeopsstudio.ui.onboarding.model.OnboardingItem;
@@ -137,3 +137,4 @@ public class LandingFragment extends Fragment {
     return onboardingItems;
   }
 }
+

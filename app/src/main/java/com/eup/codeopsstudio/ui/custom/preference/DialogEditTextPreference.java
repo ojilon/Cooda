@@ -34,9 +34,9 @@ import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.databinding.LayoutDialogTextInputBinding;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -123,3 +123,4 @@ public class DialogEditTextPreference extends Preference {
         application.accept(editText);
     }
 }
+

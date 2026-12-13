@@ -30,7 +30,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentContainerView;
 import androidx.fragment.app.FragmentTransaction;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 
 /**
  * Represents a pane that hosts a {@link androidx.fragment.app.Fragment} within a {@link
@@ -111,3 +111,4 @@ public abstract class FragmentPane extends Pane {
     return fragment;
   }
 }
+

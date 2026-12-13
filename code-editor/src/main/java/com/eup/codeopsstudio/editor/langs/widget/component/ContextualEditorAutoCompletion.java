@@ -31,7 +31,7 @@ import android.widget.ListAdapter;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 import com.eup.codeopsstudio.editor.ContextualCodeEditor;
 
 import java.lang.ref.WeakReference;
@@ -410,3 +410,4 @@ public class ContextualEditorAutoCompletion extends EditorAutoCompletion {
         mMaxHeight = height;
     }
 }
+

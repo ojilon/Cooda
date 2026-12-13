@@ -37,9 +37,9 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.eup.codeopsstudio.common.ILog;
-import com.eup.codeopsstudio.common.models.BooleanResult;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.models.BooleanResult;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.databinding.ActivityMainBinding;
 import com.eup.codeopsstudio.domain.events.CurrentPaneEvent;
 import com.eup.codeopsstudio.observers.ContextualObserver;
@@ -199,3 +199,4 @@ public class MainActivity extends AppCompatActivity {
         return this.sessionId;
     }
 }
+

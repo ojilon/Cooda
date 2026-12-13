@@ -42,9 +42,9 @@ import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.AsyncTask;
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.AsyncTask;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
 import com.eup.codeopsstudio.databinding.FragmentChangeLogBinding;
 import com.eup.codeopsstudio.ui.settings.api.ChangelogAdapter;
 import com.eup.codeopsstudio.ui.settings.api.ChangelogItem;
@@ -302,3 +302,4 @@ public class ChangeLogFragment extends Fragment {
     void onDataLoaded(List<ChangelogItem> changelogList);
   }
 }
+

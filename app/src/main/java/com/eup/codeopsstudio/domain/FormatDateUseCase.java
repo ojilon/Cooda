@@ -26,7 +26,7 @@ package com.eup.codeopsstudio.domain;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.eup.codeopsstudio.common.Constants;
+import com.github.ojilon.cooda.common.Constants;
 import com.eup.codeopsstudio.models.user.User;
 import com.eup.codeopsstudio.util.Wizard;
 
@@ -84,3 +84,4 @@ public class FormatDateUseCase {
         return formatter.format(date);
     }
 }
+

@@ -34,7 +34,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.FragmentActivity;
 
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.util.FileUtil;
+import com.github.ojilon.cooda.common.util.FileUtil;
 import com.eup.codeopsstudio.databinding.LayoutDialogProgressBinding;
 import com.eup.codeopsstudio.databinding.LayoutDialogTextInputBinding;
 import com.eup.codeopsstudio.domain.FileAction;
@@ -322,3 +322,4 @@ public class FileManager {
         void onTaskComplete(Object object);
     }
 }
+

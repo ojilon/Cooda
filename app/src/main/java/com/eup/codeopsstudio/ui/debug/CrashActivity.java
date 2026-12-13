@@ -34,7 +34,7 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.Constants;
+import com.github.ojilon.cooda.common.Constants;
 import com.eup.codeopsstudio.databinding.ActivityCrashBinding;
 import com.eup.codeopsstudio.util.Wizard;
 import com.eup.codeopsstudio.util.manager.ExitOnBackPressed;
@@ -109,3 +109,4 @@ public class CrashActivity extends AppCompatActivity {
         binding = null;
     }
 }
+

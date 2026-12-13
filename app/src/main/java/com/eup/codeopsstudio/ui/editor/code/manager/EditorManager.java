@@ -23,8 +23,8 @@
 
 package com.eup.codeopsstudio.ui.editor.code.manager;
 
-import com.eup.codeopsstudio.common.AsyncTask;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.AsyncTask;
+import com.github.ojilon.cooda.common.ILog;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParser;
@@ -179,3 +179,4 @@ public class EditorManager {
         }
     }
 }
+

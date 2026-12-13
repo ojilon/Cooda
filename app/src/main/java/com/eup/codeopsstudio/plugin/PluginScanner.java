@@ -10,7 +10,7 @@ import com.eup.codeops.common.plugin.api.Contract;
 import com.eup.codeops.common.plugin.api.Type;
 import com.eup.codeops.common.plugin.api.sandbox.Plugin;
 import com.eup.codeops.intellisense.plugin.api.IntellisenseServiceConnection;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -290,3 +290,4 @@ public final class PluginScanner {
     }
   }
 }
+

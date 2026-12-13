@@ -35,7 +35,7 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.util.FileUtil;
+import com.github.ojilon.cooda.common.util.FileUtil;
 import com.eup.codeopsstudio.databinding.LayoutEmptyProjectsBinding;
 import com.eup.codeopsstudio.databinding.RecentProjectItemBinding;
 import com.eup.codeopsstudio.models.ExtensionTable;
@@ -182,3 +182,4 @@ public class ProjectAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         }
     }
 }
+

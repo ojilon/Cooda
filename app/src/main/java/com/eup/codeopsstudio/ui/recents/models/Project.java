@@ -26,7 +26,7 @@ package com.eup.codeopsstudio.ui.recents.models;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.ILog;
 
 import java.io.File;
 import java.util.Objects;
@@ -145,3 +145,4 @@ public class Project {
     return this.file.isFile();
   }
 }
+

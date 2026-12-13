@@ -38,9 +38,9 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.eup.codeopsstudio.MainActivity;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.util.FileUtil;
-import com.eup.codeopsstudio.common.util.PreferencesUtils;
-import com.eup.codeopsstudio.common.util.TextWatcherAdapter;
+import com.github.ojilon.cooda.common.util.FileUtil;
+import com.github.ojilon.cooda.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.util.TextWatcherAdapter;
 import com.eup.codeopsstudio.databinding.LayoutDialogTextInputBinding;
 import com.eup.codeopsstudio.logger.Logger;
 import com.eup.codeopsstudio.util.BaseUtil;
@@ -215,3 +215,4 @@ public class ZIPFilePickerDialogFragment extends DialogFragment {
     return fragment;
   }
 }
+

@@ -23,7 +23,7 @@
 
 package com.eup.codeopsstudio.domain.events;
 
-import com.eup.codeopsstudio.common.models.BaseEvent;
+import com.github.ojilon.cooda.common.models.BaseEvent;
 
 /**
  * Events requested when editor is modified
@@ -45,3 +45,4 @@ public class EditorModificationEvent extends BaseEvent<Boolean> {
         return peekContent();
     }
 }
+

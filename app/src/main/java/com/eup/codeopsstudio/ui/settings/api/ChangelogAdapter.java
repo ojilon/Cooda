@@ -38,7 +38,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.eup.codeopsstudio.IdeApplication;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.Constants;
+import com.github.ojilon.cooda.common.Constants;
 import com.eup.codeopsstudio.databinding.LayoutChangeLogItemBinding;
 import com.eup.codeopsstudio.domain.FormatDateUseCase;
 import com.eup.codeopsstudio.models.user.User;
@@ -174,3 +174,4 @@ public class ChangelogAdapter extends RecyclerView.Adapter<ChangelogAdapter.View
     }
   }
 }
+
