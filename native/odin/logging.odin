@@ -84,7 +84,7 @@ format_line :: proc(b: ^strings.Builder, level: LogLevel, tag, message: string,
 }
 
 // Writes a preformatted line to logcat on Android, or stderr when the
-// CAODA_NATIVE_STDERR define is set on a host build.
+// COODA_NATIVE_STDERR define is set on a host build.
 _raw_log :: proc(level: LogLevel, tag: string, text: string) {
 	when ODIN_OS == .Linux && ODIN_PLATFORM_SUBTARGET == .Android {
 		android_log_write(level, tag, text)
