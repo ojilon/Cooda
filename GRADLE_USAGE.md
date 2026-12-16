@@ -14,7 +14,7 @@ This project uses **Gradle** as its build tool. Two entry points exist:
 | Setting | Value | File |
 |---|---|---|
 | Gradle version | **9.9.3** | `gradle/wrapper/gradle-wrapper.properties` |
-| Minimum Java | **JDK 17+** (this repo uses JDK 21) | `JAVA_HOME` environment variable |
+| Minimum Java | **JDK 21** (source/target compatibility is 21) | `JAVA_HOME` environment variable |
 | Gradle user home / cache | Your existing Gradle cache directory | `GRADLE_USER_HOME` environment variable |
 
 The wrapper is pinned to Gradle 9.9.3 in `gradle/wrapper/gradle-wrapper.properties`:
@@ -31,7 +31,7 @@ Set these environment variables so Gradle uses the right JDK and reuses your exi
 
 | Variable | What to set | Example |
 |---|---|---|
-| `JAVA_HOME` | Path to your JDK 17+ installation | `D:\Dev\Java` |
+| `JAVA_HOME` | Path to your JDK 21 installation | `D:\Dev\Java` |
 | `GRADLE_USER_HOME` | Path to your existing Gradle cache folder | `D:\Dev\.gradle` |
 | `PATH` | Add your Gradle `bin` folder to the front | `D:\Dev\AndroidCLI\gradle\bin` |
 
@@ -121,7 +121,7 @@ Run once in **PowerShell as Administrator**. Replace the placeholder paths with 
 $gradleUserHome = "<YOUR_GRADLE_CACHE_PATH>"   # e.g. D:\Dev\.gradle
 [Environment]::SetEnvironmentVariable("GRADLE_USER_HOME", $gradleUserHome, "Machine")
 
-# 2. Use JDK 21 (or any JDK 17+)
+# 2. Use JDK 21
 $javaHome = "<YOUR_JAVA_HOME>"                 # e.g. D:\Dev\Java
 [Environment]::SetEnvironmentVariable("JAVA_HOME", $javaHome, "Machine")
 
@@ -189,7 +189,7 @@ Typical cache layout (illustrative):
 ## Adapting this guide to another machine
 
 1. Install **Gradle 9.9.3** (or confirm it is already installed).
-2. Install **JDK 17+** (JDK 21 recommended).
+2. Install **JDK 21** (required by `sourceCompatibility`/`targetCompatibility = 21`).
 3. Set `JAVA_HOME` to your JDK installation.
 4. Set `GRADLE_USER_HOME` to the folder that already holds your dependency cache (if you built this project before with Gradle 8.x, that folder already exists).
 5. Add your Gradle `bin` directory to `PATH` ahead of other Gradle installations.
