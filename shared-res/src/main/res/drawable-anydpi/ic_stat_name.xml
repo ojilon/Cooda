@@ -26,17 +26,23 @@
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
-    android:viewportHeight="24"
-    android:tint="#ffffff">
-  <group android:scaleX="0.63013697"
-      android:scaleY="0.63013697"
-      android:translateX="4.4383564"
-      android:translateY="4.4383564">
-
-      <path
-          android:fillColor="#ff000000"
-          android:pathData="M15,4V6H18V18H15V20H20V4M4,4V20H9V18H6V6H9V4H4Z" />
-
-  </group>
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.3361"
+        android:scaleY="0.3361"
+        android:translateX="-6.4034"
+        android:translateY="-6.1513">
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="11"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M63,33.5 H43 A12.5,12.5 0 0,0 30.5,46 V62 A12.5,12.5 0 0,0 43,74.5 H63" />
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M70,43 L80.5,54 L70,65" />
+    </group>
 </vector>
-
