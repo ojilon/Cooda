@@ -3299,7 +3299,7 @@
       {
         "path": "native/odin/cooda_core.odin",
         "package": "native (.odin)",
-        "lines": 98,
+        "lines": 97,
         "types": [],
         "flags": []
       },
@@ -3342,6 +3342,13 @@
         "path": "native/odin/versioning.odin",
         "package": "native (.odin)",
         "lines": 169,
+        "types": [],
+        "flags": []
+      },
+      {
+        "path": "native/selfcheck/check.odin",
+        "package": "native (.odin)",
+        "lines": 152,
         "types": [],
         "flags": []
       },
