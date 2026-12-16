@@ -16,7 +16,7 @@ All images are written to `docs/suggestions/assets/`:
 | `ui-source-control.png` | Source control rail panel (repo header, branch row, commit box, changes, history) | `ui/explore/vcs/` |
 | `ui-logs-panel.png` | IDE log panel with level filter chips and structured rows | `logger/ui/` |
 | `ui-editor-chrome.png` | Editor tab strip, breadcrumb and proposed Ln/Col · encoding status bar | `ui/editor/code/status/` |
-| `ui-welcome-home.png` | Welcome / home screen (light theme) with brand mark, palette entry, quick actions, recents | `ui/editor/pane/welcome/` |
+| `ui-welcome-home.png` | Welcome / home screen (light theme) with brand mark, palette entry, quick actions, recents | `ui/editor/panes/welcome/` |
 
 ## Render
 

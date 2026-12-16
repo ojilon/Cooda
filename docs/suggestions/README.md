@@ -27,6 +27,17 @@ The work already committed on this branch is described in:
 | 05 | [`05-odin-native-roadmap.md`](05-odin-native-roadmap.md) | What to move into Odin next, exact JNI signatures, build script fixes |
 | 06 | [`06-build-and-ci.md`](06-build-and-ci.md) | Gradle/CI: JDK 21 (done), unit test wiring, `tools/*.py --check` in CI, release checks |
 | 07 | [`07-package-migration-status.md`](07-package-migration-status.md) | What is left of `com.eup.*` vs `com.github.ojilon.cooda.*` and when to migrate each module |
+| 08 | [`08-ui-refresh.md`](08-ui-refresh.md) | UI refresh: concept images (palette, source control, logs, editor chrome, welcome), the five colocated package notes, cross-cutting theme/string/touch-target rules |
+
+## Concept images
+
+`docs/suggestions/assets/ui-*.png` (five images, 1736 × 3700, ~1.7 MB total)
+are hand-built mockups rendered with `sharp` from
+`tools/ui-concepts/render_concepts.mjs`; they are not screenshots. To change
+one, edit the renderer and re-run it (see
+[`tools/ui-concepts/README.md`](../../tools/ui-concepts/README.md)). The images
+are referenced from [`08-ui-refresh.md`](08-ui-refresh.md) and from the
+colocated stub READMEs.
 
 ## Ground rules used in these notes
 
@@ -36,10 +47,22 @@ The work already committed on this branch is described in:
    below delegates to an existing `logic-core` class — see the API table in
    `docs/LOGIC_CORE.md`.
 3. **Suggestions are snippets, not patches.** Where a document proposes a
-   *new package/directory* (currently only
-   `app/src/main/java/com/eup/codeopsstudio/logger/sink/`), a `README.md`
-   stub has been committed there so the path exists in the tree and points
-   back to the doc. Other proposed files (e.g. `native/odin/archive.odin`,
+   *new package/directory*, a `README.md` stub has been committed there so the
+   path exists in the tree and points back to the doc. The stubs are the only
+   files in those directories — no code, no layouts, no placeholder Java:
+
+   | Stub | Doc |
+   | --- | --- |
+   | `app/src/main/java/com/eup/codeopsstudio/logger/sink/README.md` | [`01-logging-redesign.md`](01-logging-redesign.md) |
+   | `app/src/main/java/com/eup/codeopsstudio/palette/ui/README.md` | [`08-ui-refresh.md`](08-ui-refresh.md) |
+   | `app/src/main/java/com/eup/codeopsstudio/logger/ui/README.md` | [`08-ui-refresh.md`](08-ui-refresh.md) |
+   | `app/src/main/java/com/eup/codeopsstudio/ui/explore/vcs/README.md` | [`08-ui-refresh.md`](08-ui-refresh.md) |
+   | `app/src/main/java/com/eup/codeopsstudio/ui/editor/code/status/README.md` | [`08-ui-refresh.md`](08-ui-refresh.md) |
+   | `app/src/main/java/com/eup/codeopsstudio/ui/editor/panes/welcome/README.md` | [`08-ui-refresh.md`](08-ui-refresh.md) |
+
+   Relative links in those stubs are ten levels deep from the repo root
+   (`app/src/main/java/com/eup/codeopsstudio/…`), so count the `../` segments
+   when adding one. Other proposed files (e.g. `native/odin/archive.odin`,
    `palette/registry/PaletteRouter.java`, `RingBufferSink.java`) live in
    existing packages and are shown only as snippets in the docs.
 4. **Verification when you apply them.** `./gradlew :modules:logic-core:test`
