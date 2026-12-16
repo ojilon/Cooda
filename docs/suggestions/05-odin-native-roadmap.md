@@ -362,9 +362,9 @@ For the native side, start with **listing** (names + sizes), not extraction:
 - Odin has no bundled zip reader in `core:`; you would either link zlib
   (NDK ships it, link with `-lz` in `build-android.ps1`) or keep zip parsing
   in Java until Odin's `core:archive` (if available in your Odin tag) has a
-  zip reader. Check `ls /tmp/Odin/core/archive` on your machine — dev-2026-12
-  ships `core:archive` with tar, gzip, zip-related helpers; if `core:archive/zip`
-  exists, use it.
+  zip reader. Check `core/archive/` in your Odin distribution
+  (`$ODIN_ROOT/core/archive`) — newer tags ship `core:archive` helpers; if a
+  zip reader is present, use it.
 
 Suggested JNI shape (file-backed, per the rules):
 
