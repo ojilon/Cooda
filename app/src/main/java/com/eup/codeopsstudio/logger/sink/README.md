@@ -3,7 +3,7 @@
 **Status: proposed — not created in code yet.** This directory exists only to
 hold this note so the suggested paths are obvious.
 
-The plan (see [`docs/suggestions/01-logging-redesign.md`](../../../../../../../../docs/suggestions/01-logging-redesign.md) §4):
+The plan (see [`docs/suggestions/01-logging-redesign.md`](../../../../../../../../../docs/suggestions/01-logging-redesign.md) §4):
 
 - `PanelSink.java` — a `com.github.ojilon.cooda.logic.logging.LogSink` that
   formats structured `LogEntry` values for the IDE log panel and filters
