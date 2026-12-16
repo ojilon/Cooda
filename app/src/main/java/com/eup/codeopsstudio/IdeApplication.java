@@ -43,7 +43,7 @@ import com.github.ojilon.cooda.nativebridge.NativeBackend;
 import com.eup.codeopsstudio.plugin.PluginScanner;
 import com.eup.codeopsstudio.ui.debug.CrashActivity;
 import com.eup.codeopsstudio.util.BinaryFileChecker;
-import com.eup.codeopsstudio.util.ThrowableUtils;
+import com.github.ojilon.cooda.logic.logging.ThrowableUtils;
 import com.eup.codeopsstudio.util.Wizard;
 import com.eup.codeopsstudio.util.manager.ThemeManager;
 import com.google.firebase.analytics.FirebaseAnalytics;

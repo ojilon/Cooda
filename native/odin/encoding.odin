@@ -105,7 +105,7 @@ binary_decode :: proc(input: string, allocator := context.allocator) -> string {
 
 // Lower-case hex encoding of arbitrary bytes.
 hex_encode :: proc(data: []byte, allocator := context.allocator) -> string {
-	HEX :: "0123456789abcdef"
+	HEX := [16]byte{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'}
 	b := strings.builder_make(allocator)
 	for v in data {
 		strings.write_byte(&b, HEX[v >> 4])

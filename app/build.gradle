@@ -183,6 +183,7 @@ dependencies {
     implementation project(path: ":shared-res")
     implementation project(path: ":code-editor")
     implementation project(path: ":modules:treeview")
+    implementation project(path: ":modules:logic-core")
     implementation project(path: ":modules:bidirectional-llm")
     implementation project(path: ":modules:plugin:runtime")
     implementation project(path: ":modules:ast-core")

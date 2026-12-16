@@ -160,10 +160,11 @@ Java_com_github_ojilon_cooda_nativebridge_NativeBackend_nativeIsBinary :: proc "
     }
 
     array_len := java.array_length(cast(^java.Object)sample)
-    if bytes_read > array_len {
-        bytes_read = array_len
+    actual_bytes := bytes_read
+    if actual_bytes > array_len {
+        actual_bytes = array_len
     }
-    if bytes_read <= 0 {
+    if actual_bytes <= 0 {
         return android.JNI_FALSE
     }
 
@@ -173,7 +174,7 @@ Java_com_github_ojilon_cooda_nativebridge_NativeBackend_nativeIsBinary :: proc "
     }
 
     // Copy the bounded sample into Odin memory (single JNI region copy).
-    buffer := make([]byte, bytes_read, context.temp_allocator)
+    buffer := make([]byte, actual_bytes, context.temp_allocator)
     exc := java.array_get_region(cast(^java.ByteArray)sample, 0, buffer)
     if exc != nil {
         java.delete_local(exc)
