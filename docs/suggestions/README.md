@@ -35,10 +35,13 @@ The work already committed on this branch is described in:
 2. **Pure logic first, then the facade.** Every facade that hides a snippet
    below delegates to an existing `logic-core` class — see the API table in
    `docs/LOGIC_CORE.md`.
-3. **Suggestions are snippets, not patches.** If a document names a file that
-   does not exist yet (e.g. `app/src/main/java/.../logger/LogEntryAdapter.java`
-   or `native/odin/archive.odin`), the directory/README stub has been created so
-   the path is obvious; the file content in the doc is the proposed code.
+3. **Suggestions are snippets, not patches.** Where a document proposes a
+   *new package/directory* (currently only
+   `app/src/main/java/com/eup/codeopsstudio/logger/sink/`), a `README.md`
+   stub has been committed there so the path exists in the tree and points
+   back to the doc. Other proposed files (e.g. `native/odin/archive.odin`,
+   `palette/registry/PaletteRouter.java`, `RingBufferSink.java`) live in
+   existing packages and are shown only as snippets in the docs.
 4. **Verification when you apply them.** `./gradlew :modules:logic-core:test`
    for the pure core, `./gradlew :app:compileDebugJavaWithJavac` for the app
    facades, `python3 tools/gen_odin_tables.py --check` and
