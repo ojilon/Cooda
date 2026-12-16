@@ -44,7 +44,7 @@ import com.github.ojilon.cooda.common.ILog;
 import com.github.ojilon.cooda.common.models.MetaDocument;
 import com.github.ojilon.cooda.common.util.FileUriMediator;
 import com.github.ojilon.cooda.common.util.PreferencesUtils;
-import com.eup.codeopsstudio.common.util.UriUtils;
+import com.github.ojilon.cooda.common.util.UriUtils;
 import com.eup.codeopsstudio.ui.recents.domain.Recents;
 import com.eup.codeopsstudio.util.BaseUtil;
 import com.eup.codeopsstudio.viewmodel.FileViewModel;

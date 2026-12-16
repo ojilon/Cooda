@@ -18,31 +18,26 @@
  * along with this program. If not, see https://www.gnu.org/licenses/
  *
  * If you have more questions, feel free to message Etido Peter if you have any
- * questions or need additional information. Email: euptron@gmail.com
+ * questions or need additional information. Email: etido.up@gmail.com
  */
 
-package com.eup.codeopsstudio.common.models;
+package com.github.ojilon.cooda.common.sync;
 
-import java.io.File;
+import android.content.SharedPreferences;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import java.util.Map;
 
 /**
  * @author Etido Peter
  */
-public class ProjectEvent extends BaseEvent<File> {
+public interface Sync {
 
-    /**
-     * Constructor for Event.
-     *
-     * @param content The content of the event.
-     */
-    public ProjectEvent(File content) {
-        super(content);
-    }
+    @NonNull
+    Map<String, ?> backup(@NonNull SharedPreferences prefs);
 
-    /**
-     * @return project directory
-     */
-    public File getFile() {
-        return peekContent();
-    }
+    @Nullable
+    SharedPreferences restore(@NonNull SharedPreferences prefs, @NonNull Map<String, ?> cues);
 }

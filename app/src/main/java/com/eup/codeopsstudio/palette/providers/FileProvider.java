@@ -25,6 +25,7 @@ package com.eup.codeopsstudio.palette.providers;
 
 import android.content.Context;
 import com.eup.codeopsstudio.palette.PaletteItem;
+import com.eup.codeopsstudio.palette.ast.CommandTrie;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,19 +33,21 @@ import java.util.List;
  * A command provider responsible for file navigation.
  *
  * <p>This provider is triggered by an empty string (default mode) and searches through the
- * project's file structure. It typically utilizes a {@link
- * com.eup.codeopsstudio.palette.utils.CommandTrie} for high-performance prefix searching across
- * large file sets.
+ * project's file structure, using {@link CommandTrie} for prefix lookup instead of a linear scan.
  *
  * @author Etido Peter
  */
 public class FileProvider implements CommandProvider {
   private final Context context;
   private final List<PaletteItem> allFiles = new ArrayList<>();
+  private final CommandTrie trie = new CommandTrie();
 
   public FileProvider(Context context) {
     this.context = context;
     seedFiles();
+    for (PaletteItem item : allFiles) {
+      trie.insert(item);
+    }
   }
 
   @Override
@@ -57,9 +60,19 @@ public class FileProvider implements CommandProvider {
     List<PaletteItem> results = new ArrayList<>();
     results.add(new PaletteItem("Files"));
 
-    String search = contentQuery.toLowerCase();
-    for (PaletteItem item : allFiles) {
-      if (item.getTitle().toLowerCase().contains(search)) {
+    String search = contentQuery == null ? "" : contentQuery.toLowerCase();
+    // Prefix hits first (trie, O(length)), then substring hits for fuzzy queries.
+    if (search.isEmpty()) {
+      results.addAll(allFiles);
+      return results;
+    }
+    for (PaletteItem item : trie.searchPrefix(search)) {
+      if (!results.contains(item)) {
+        results.add(item);
+      }
+    }
+    for (PaletteItem item : trie.searchContains(search)) {
+      if (!results.contains(item)) {
         results.add(item);
       }
     }

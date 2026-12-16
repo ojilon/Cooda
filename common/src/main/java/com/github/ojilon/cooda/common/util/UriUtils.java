@@ -21,7 +21,7 @@
  * questions or need additional information. Email: euptron@gmail.com
  */
 
-package com.eup.codeopsstudio.common.util;
+package com.github.ojilon.cooda.common.util;
 
 import android.content.ContentResolver;
 import android.content.Context;
@@ -36,8 +36,8 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
-import com.eup.codeopsstudio.common.Constants;
-import com.eup.codeopsstudio.common.ILog;
+import com.github.ojilon.cooda.common.Constants;
+import com.github.ojilon.cooda.common.ILog;
 
 import org.apache.commons.io.Charsets;
 import org.apache.commons.io.IOUtils;

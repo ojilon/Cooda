@@ -37,6 +37,7 @@ import androidx.core.content.ContextCompat;
 
 import com.github.ojilon.cooda.common.ContextManager;
 import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.logic.text.FileNames;
 
 import org.apache.commons.io.FileUtils;
 
@@ -144,33 +145,13 @@ public class FileUtil {
         return file != null && (file.exists() ? file.isDirectory() : file.mkdirs());
     }
 
+    /**
+     * Finds a free sibling file name by appending " (2)", " (3)"… before the
+     * extension. Pure naming logic lives in {@link FileNames#findFreeName}; only
+     * the existence check touches the filesystem.
+     */
     public static String findFreeFileName(String filename) {
-        if (filename == null) {
-            return null;
-        }
-
-        File f = new File(filename);
-        if (!f.exists()) {
-            return filename;
-        }
-        int dot = filename.lastIndexOf('.');
-
-        String name;
-        String ext;
-        if (dot != -1) {
-            name = filename.substring(0, dot);
-            ext = filename.substring(dot);
-        } else {
-            name = filename;
-            ext = "";
-        }
-
-        int num = 0;
-        do {
-            f = new File(name + (++num == 1 ? "" : " (" + num + ")") + ext);
-        } while (f.exists());
-
-        return name + (num == 1 ? "" : " (" + num + ")") + ext;
+        return FileNames.findFreeName(filename, candidate -> new File(candidate).exists());
     }
 
     /**
@@ -242,13 +223,18 @@ public class FileUtil {
         return getFileExtension(file.getPath());
     }
 
+    /**
+     * Returns the extension without the dot, or {@code ""}.
+     *
+     * <p>Delegates to {@link FileNames#extensionOf(String)} (pure logic,
+     * unit-tested). Note: the pure helper recognises both {@code /} and
+     * {@code \\} as path separators, so a file whose name literally contains a
+     * backslash is now treated as a path segment boundary; on Android storage
+     * that is effectively never the case.
+     */
     @NonNull
     public static String getFileExtension(final String filePath) {
-        if (isSpace(filePath)) return "";
-        int lastPoi = filePath.lastIndexOf('.');
-        int lastSep = filePath.lastIndexOf(File.separator);
-        if (lastPoi == -1 || lastSep >= lastPoi) return "";
-        return filePath.substring(lastPoi + 1);
+        return FileNames.extensionOf(filePath);
     }
 
     @NonNull
@@ -257,17 +243,9 @@ public class FileUtil {
         return getFileNameWithoutExtension(file.getPath());
     }
 
+    /** Delegate to {@link FileNames#nameWithoutExtension(String)} (pure logic). */
     public static String getFileNameWithoutExtension(String filePath) {
-        if (isSpace(filePath)) return "";
-        int lastPoi = filePath.lastIndexOf('.');
-        int lastSep = filePath.lastIndexOf(File.separator);
-        if (lastSep == -1) {
-            return (lastPoi == -1 ? filePath : filePath.substring(0, lastPoi));
-        }
-        if (lastPoi == -1 || lastSep > lastPoi) {
-            return filePath.substring(lastSep + 1);
-        }
-        return filePath.substring(lastSep + 1, lastPoi);
+        return FileNames.nameWithoutExtension(filePath);
     }
 
     @NonNull
@@ -364,7 +342,7 @@ public class FileUtil {
      * @return {@code true} if {@code null} or white space
      */
     public static boolean isSpace(final String s) {
-        return s == null || s.isBlank();
+        return FileNames.isBlank(s);
     }
 
     /**

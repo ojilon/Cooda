@@ -21,7 +21,7 @@
  * questions or need additional information. Email: euptron@gmail.com
  */
 
-package com.eup.codeopsstudio.common.util;
+package com.github.ojilon.cooda.common.util;
 
 import com.google.gson.Gson;
 

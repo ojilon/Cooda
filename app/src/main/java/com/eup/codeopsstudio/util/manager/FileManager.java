@@ -82,22 +82,17 @@ public class FileManager {
             + "|zip|jar|dex|odex|vdex|7z|apk|apks|xapk)$");
     }
 
+    /**
+     * True when the file name does not use one of the known binary extensions.
+     *
+     * <p><b>Fix:</b> the old implementation built a regex alternation from
+     * {@code BINARY_FILE_FORMATS} with {@code for (int i = 0; i <= len; i++)}
+     * and indexed {@code formats[i]} in both branches, throwing
+     * {@link ArrayIndexOutOfBoundsException} for every call (it had no callers).
+     * The logic now lives in {@link com.github.ojilon.cooda.logic.text.FileNames#isValidTextFile}.
+     */
     public static boolean isValidTextFile(String documentName) {
-        var sb = new StringBuilder();
-        int len = BinaryFileChecker.BINARY_FILE_FORMATS.length;
-        String[] formats = BinaryFileChecker.BINARY_FILE_FORMATS;
-
-        for (int i = 0; i <= len; i++) {
-            if (i != len) {
-                sb.append(formats[i]).append("|");
-            } else {
-                sb.append(formats[i]);
-            }
-        }
-
-        String regex = ".*\\.(" + sb + ")$";
-
-        return !documentName.matches(regex);
+        return com.github.ojilon.cooda.logic.text.FileNames.isValidTextFile(documentName);
     }
 
     public void startFileTask(final FileAction fileAction, final File file,

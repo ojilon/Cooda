@@ -34,7 +34,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.eup.codeopsstudio.IdeApplication;
 import com.eup.codeopsstudio.R;
-import com.eup.codeopsstudio.common.util.TextWatcherAdapter;
+import com.github.ojilon.cooda.common.util.TextWatcherAdapter;
 import com.eup.codeopsstudio.databinding.FragmentPluginBinding;
 import com.eup.codeopsstudio.plugin.PluginAdapter;
 import com.eup.codeopsstudio.plugin.PluginItem;
