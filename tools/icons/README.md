@@ -45,6 +45,7 @@ glyph scales the mark to 20 dp inside a 24 dp viewport.
 | `app/src/main/res/drawable/ic_launcher_monochrome.xml` | `cooda-mark-mono.svg` (all-black paths, tinted by the launcher for Android 13+ themed icons) |
 | `app/src/main/res/mipmap-*/ic_launcher.png`, `ic_launcher_round.png` | 48 dp at mdpi→xxxhdpi (48/72/96/144/192 px) |
 | `app/src/main/res/drawable/ic_splash_icon.png` | 288 px rounded tile (not referenced by XML yet; kept for the splash/preview slot) |
+| `app/src/main/res/drawable/ic_codeopsstudio.xml` | 24 dp tinted brand mark shown on the Welcome tab (file name kept; artwork is the Cooda mark) |
 | `shared-res/src/main/res/drawable-anydpi/ic_stat_name.xml` | 24 dp vector used by FCM / `BackgroundMessagingService` |
 | `shared-res/src/main/res/drawable-{m,h,xh,xxh,xxxh}dpi/ic_stat_name.png` | 24 dp white PNG fallbacks (24/36/48/72/96 px) |
 | `docs/assets/icon.png` | 1024 px README icon |

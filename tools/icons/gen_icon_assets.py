@@ -244,6 +244,30 @@ def stat_vector_xml() -> str:
     )
 
 
+def brand_tab_vector_xml() -> str:
+    """24dp in-app brand mark for the Welcome tab icon (tinted by the theme)."""
+    scale = 20.0 / MARK_WIDTH
+    tx, ty = placement(scale, 12, 12)
+    return (
+        GPL_XML_HEADER
+        + '\n<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
+        '    android:width="24dp"\n'
+        '    android:height="24dp"\n'
+        '    android:tint="?android:colorControlNormal"\n'
+        '    android:viewportWidth="24"\n'
+        '    android:viewportHeight="24">\n'
+        '    <group\n'
+        f'        android:scaleX="{fmt(scale)}"\n'
+        f'        android:scaleY="{fmt(scale)}"\n'
+        f'        android:translateX="{fmt(tx)}"\n'
+        f'        android:translateY="{fmt(ty)}">\n'
+        + stroke_path(MARK_C_PATH, MARK_C_WIDTH, "#FF000000")
+        + stroke_path(MARK_K_PATH, MARK_K_WIDTH, "#FF000000")
+        + '    </group>\n'
+        '</vector>\n'
+    )
+
+
 TARGETS = {
     ICON_DIR / "cooda-icon.svg": lambda: rounded_icon_svg(1024),
     ICON_DIR / "cooda-icon-round.svg": lambda: round_icon_svg(1024),
@@ -254,6 +278,7 @@ TARGETS = {
     ROOT / "app/src/main/res/drawable/ic_launcher_foreground.xml": adaptive_foreground_xml,
     ROOT / "app/src/main/res/drawable/ic_launcher_monochrome.xml": adaptive_monochrome_xml,
     ROOT / "shared-res/src/main/res/drawable-anydpi/ic_stat_name.xml": stat_vector_xml,
+    ROOT / "app/src/main/res/drawable/ic_codeopsstudio.xml": brand_tab_vector_xml,
 }
 
 
