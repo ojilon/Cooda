@@ -1,0 +1,25 @@
+/*
+ * This file is part of Cooda (formerly CodeOps Studio).
+ * Original CodeOps Studio: https://github.com/euptron/CodeOps-Studio
+ * Copyright (C) 2024-2026 Etido Peter / ojilon contributors
+ *
+ * Forked and modernised by ojilon (https://github.com/ojilon/Cooda).
+ *
+ * :modules:logic-core — pure Java 21 logic, no Android types.
+ *
+ * Everything that does not touch Context / View / android.* lives here:
+ * binary classification, version ordering, text codecs, file-name rules,
+ * stack-trace formatting and the logging core. It is a plain `java-library`,
+ * so it can be unit-tested on any JVM and (in principle) compiled for a
+ * desktop tool; the Android modules consume it as a normal project dependency.
+ */
+plugins {
+    id 'java-library'
+}
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+dependencies {
+    testImplementation libs.other.junit
+}

@@ -24,10 +24,16 @@
 package com.eup.codeopsstudio.util.versioning;
 
 import com.github.ojilon.cooda.common.io.comparator.AbstractComparator;
-import java.util.Comparator;
+import com.github.ojilon.cooda.logic.versioning.VersionOrder;
 
 /**
  * Compares application version strings using semantic rules.
+ *
+ * <p>Thin adapter over the pure {@link VersionOrder} comparator (in
+ * {@code :modules:logic-core}); the parsing/comparison logic lives there and is
+ * unit-tested. This class keeps the original type (extends
+ * {@link AbstractComparator}) so existing callers such as
+ * {@code VersionManager} compile unchanged.
  *
  * @author Etido Peter
  */
@@ -35,57 +41,6 @@ public final class VersionComparator extends AbstractComparator<String> {
 
   @Override
   public int compare(String v1, String v2) {
-    return compareVersions(v1, v2);
-  }
-
-  private int compareVersions(String v1, String v2) {
-    v1 = normalize(v1);
-    v2 = normalize(v2);
-
-    String[] p1 = v1.split("-", 2);
-    String[] p2 = v2.split("-", 2);
-
-    // compare numeric core (1.2.3)
-    int core = compareCore(p1[0], p2[0]);
-    if (core != 0) return core;
-
-    // compare labels (alpha < beta < rc < qa < stable)
-    String l1 = (p1.length > 1) ? p1[1] : "";
-    String l2 = (p2.length > 1) ? p2[1] : "";
-    return compareLabel(l1, l2);
-  }
-
-  private String normalize(String v) {
-    return v.trim().toLowerCase().replace(" ", "-");
-  }
-
-  private int compareCore(String c1, String c2) {
-    String[] a1 = c1.split("\\.");
-    String[] a2 = c2.split("\\.");
-
-    int max = Math.max(a1.length, a2.length);
-
-    for (int i = 0; i < max; i++) {
-      int x = (i < a1.length) ? parseInt(a1[i]) : 0;
-      int y = (i < a2.length) ? parseInt(a2[i]) : 0;
-
-      if (x != y) return x - y;
-    }
-    return 0;
-  }
-
-  private int parseInt(String s) {
-    try {
-      return Integer.parseInt(s);
-    } catch (Exception e) {
-      return 0;
-    }
-  }
-
-  private int compareLabel(String l1, String l2) {
-    ReleaseType r1 = ReleaseType.fromLabel(l1);
-    ReleaseType r2 = ReleaseType.fromLabel(l2);
-    return r1.getPriority() - r2.getPriority();
+    return VersionOrder.INSTANCE.compare(v1, v2);
   }
 }
-

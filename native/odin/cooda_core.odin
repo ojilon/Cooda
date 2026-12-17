@@ -1,11 +1,17 @@
 // =============================================================================
-// native/odin/cooda_core.odin — Minimal Odin core
+// native/odin/cooda_core.odin — Pure Odin core
 //
-// Pure, side-effect-free functions that are currently routed through JNI:
-// - ZIP detection
-// - file extension / filename
-// - whitespace detection
-// - archive type
+// Pure, side-effect-free logic that mirrors :modules:logic-core (Java) so the
+// native backend and the JVM can answer the same questions. Everything here is
+// allocator-free (inputs borrowed, results slice into the input) unless noted.
+//
+// Modules:
+//   - cooda_core.odin    ZIP detection, file names, whitespace  (existing)
+//   - tables.odin        generated magic/extension tables
+//   - classifier.odin    binary-vs-text classification (mirrors BinaryClassifier)
+//   - encoding.odin      base64 / hex / url helpers (mirrors TextCodec)
+//   - versioning.odin    semantic version ordering (mirrors VersionOrder)
+//   - logging.odin       log-line formatting (mirrors LogFormatter)
 // =============================================================================
 
 package cooda_core
@@ -23,7 +29,7 @@ is_zip_candidate :: proc(path_or_name: string, mime_type: string) -> bool {
         return false
     }
     for ext in ZIP_EXTENSIONS {
-        if strings.has_suffix(path_or_name, ext) {
+        if has_suffix_fold(path_or_name, ext) {
             return true
         }
     }

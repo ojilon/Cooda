@@ -23,99 +23,67 @@
 
 package com.eup.codeopsstudio.util.versioning;
 
-import com.eup.codeopsstudio.util.Wizard;
+import com.github.ojilon.cooda.logic.versioning.VersionOrder.ReleaseStage;
 
 /**
  * Defines the release types used by the app when comparing versions.
  *
- * <p>Each release type represents a stage in the app’s lifecycle, from early testing to stable
- * public release.
+ * <p>Defines ordering: ALPHA &lt; BETA &lt; RC &lt; PR &lt; STABLE.
  *
- * <p>Defines ordering: ALPHA < BETA < RC < PR < STABLE
+ * <p>Thin adapter over {@link ReleaseStage} (pure enum in
+ * {@code :modules:logic-core}); the table and lookup rules live there and are
+ * unit-tested. Existing call sites keep working unchanged.
  *
  * @author Etido Peter
  */
 public enum ReleaseType {
 
-  /**
-   * A version of the app that's in early development. It's usually not stable and might have
-   * several bugs.
-   */
-  ALPHA(1, "alpha"),
+  /** Early development build. */
+  ALPHA(ReleaseStage.ALPHA),
+  /** Limited testing build. */
+  BETA(ReleaseStage.BETA),
+  /** Near-final build. */
+  RELEASE_CANDIDATE(ReleaseStage.RELEASE_CANDIDATE),
+  /** Pre-release build. */
+  PRE_RELEASE(ReleaseStage.PRE_RELEASE),
+  /** Official public build. */
+  STABLE(ReleaseStage.STABLE);
 
-  /**
-   * A more polished version compared to alpha, released to a limited group of users for testing and
-   * feedback. Bugs are still expected
-   */
-  BETA(2, "beta"),
+  private final ReleaseStage stage;
 
-  /**
-   * A near-final version that's considered stable and ready for release unless any critical issues
-   * are found.
-   *
-   * <p>release-candidate
-   */
-  RELEASE_CANDIDATE(3, "rc"),
-
-  /**
-   * A version of the app that's released before the stable version.
-   *
-   * <p>pre-release
-   */
-  PRE_RELEASE(4, "pr"),
-
-  /**
-   * The official version of the app that's intended for the general public. It has undergone
-   * testing and bug fixing.
-   */
-  STABLE(5, "stable");
-
-  private final int priority;
-  private final String key;
-
-  ReleaseType(int priority, String key) {
-    this.priority = priority;
-    this.key = key;
+  ReleaseType(ReleaseStage stage) {
+    this.stage = stage;
   }
 
   public int getPriority() {
-    return priority;
+    return stage.priority();
   }
 
   public String getKey() {
-    return key;
+    return stage.key();
   }
 
   @Override
   public String toString() {
-    return key;
+    return stage.key();
   }
 
+  /** Lookup by enum-style name (case-insensitive); empty/unknown → ALPHA. */
   public static ReleaseType fromName(String name) {
-    if (Wizard.isEmpty(name)) {
-      return ALPHA;
-    }
+    return fromStage(ReleaseStage.fromName(name));
+  }
 
+  /** Lookup by version label prefix (e.g. "beta2" → BETA); empty/unknown → STABLE. */
+  public static ReleaseType fromLabel(String label) {
+    return fromStage(ReleaseStage.fromLabel(label));
+  }
+
+  private static ReleaseType fromStage(ReleaseStage stage) {
     for (ReleaseType type : values()) {
-      if (type.name().equalsIgnoreCase(name)) {
+      if (type.stage == stage) {
         return type;
       }
     }
     return ALPHA;
-  }
-
-  public static ReleaseType fromLabel(String label) {
-    if (Wizard.isEmpty(label)) {
-      return STABLE;
-    }
-
-    String lower = label.toLowerCase();
-
-    for (ReleaseType type : values()) {
-      if (lower.startsWith(type.key)) {
-        return type;
-      }
-    }
-    return STABLE;
   }
 }

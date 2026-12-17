@@ -111,6 +111,9 @@ label and, when available, the Git hash; release builds use the base version onl
 a computer, see [Install with ADB](./docs/INSTALL_WITH_ADB.md).
 
 For release automation, publishing, and signing plans, see [Build and Release](./docs/BUILD_AND_RELEASE.md).
+For the repository's own plumbing — git layout and line endings, encrypted secrets,
+the Gradle/JDK/NDK environment, generated assets, CI workflows, and how to swap any
+of them — see [Internal resources](./docs/INTERNAL_RESOURCES.md).
 
 ## Contact Us
 

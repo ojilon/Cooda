@@ -19,7 +19,7 @@
   ~ along with this program. If not, see https://www.gnu.org/licenses/
   ~
   ~ If you have more questions, feel free to message Etido Peter if you have any
-  ~ questions or need additional information. Email: euptron@gmail.com
+  ~ questions or need additional information. Email: etido.up@gmail.com
   -->
 
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
@@ -31,4 +31,3 @@
         android:fillColor="@color/ic_launcher_background"
         android:pathData="M0,0h108v108h-108z" />
 </vector>
-

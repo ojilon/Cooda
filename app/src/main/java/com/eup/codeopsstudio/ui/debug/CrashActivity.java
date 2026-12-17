@@ -83,7 +83,7 @@ public class CrashActivity extends AppCompatActivity {
             + getString(R.string.msg_crash_report) + ":" + Constants.NEXT_LINE
             + getString(R.string.app_version) + ":" + Wizard.getAppVersionName(this)
             + Constants.NEXT_LINE + getString(R.string.stacktrace) + ":" + Constants.NEXT_LINE
-            + getIntent().getStringExtra("error") + Constants.NEXT_LINE.repeat(4);
+            + getIntent().getStringExtra("error") + Constants.NEXT_LINE;
         binding.result.setText(error);
         binding.result.setTextIsSelectable(true);
         // support clickable links

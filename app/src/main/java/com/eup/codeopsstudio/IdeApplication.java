@@ -33,9 +33,9 @@ import android.os.Process;
 import androidx.annotation.NonNull;
 import com.github.ojilon.cooda.common.Constants;
 import com.github.ojilon.cooda.common.ContextManager;
-import com.eup.codeopsstudio.common.FileLogListener;
+import com.github.ojilon.cooda.common.FileLogListener;
 import com.github.ojilon.cooda.common.ILog;
-import com.eup.codeopsstudio.common.SystemArchitecture;
+import com.github.ojilon.cooda.common.SystemArchitecture;
 import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.editor.ContextualCodeEditor;
 import com.github.ojilon.cooda.nativebridge.Bridge;
@@ -43,7 +43,7 @@ import com.github.ojilon.cooda.nativebridge.NativeBackend;
 import com.eup.codeopsstudio.plugin.PluginScanner;
 import com.eup.codeopsstudio.ui.debug.CrashActivity;
 import com.eup.codeopsstudio.util.BinaryFileChecker;
-import com.eup.codeopsstudio.util.ThrowableUtils;
+import com.github.ojilon.cooda.logic.logging.ThrowableUtils;
 import com.eup.codeopsstudio.util.Wizard;
 import com.eup.codeopsstudio.util.manager.ThemeManager;
 import com.google.firebase.analytics.FirebaseAnalytics;
@@ -75,8 +75,6 @@ public class IdeApplication extends Application implements Thread.UncaughtExcept
     instance = this;
     Context appContext = getGlobalContext();
     ContextManager.initialize(appContext);
-    // Keep legacy-package callers working during the package migration.
-    com.eup.codeopsstudio.common.ContextManager.initialize(appContext);
 
     // JNI backend (libcooda_native) — load early; safe if unavailable
     if (Bridge.isNativeAvailable()) {

@@ -219,6 +219,11 @@ public class FileUriMediator {
                     }
                 }
             } else {
+                if (DocumentsContract.isDocumentUri(context, uri)) {
+                    // Existing tree-document handling above covers this; the legacy path
+                    // fallback only applies to file:// URIs.
+                    return null;
+                }
                 // TODO: Handle Storage access provider path instead
                 return new File(getDocumentId()).getPath();
             }

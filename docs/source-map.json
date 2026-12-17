@@ -1,0 +1,3614 @@
+{
+  "modules": {
+    "app": [
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/CodeOpsGlideModule.java",
+        "package": "com.eup.codeopsstudio",
+        "lines": 65,
+        "types": [
+          {
+            "name": "CodeOpsGlideModule",
+            "kind": "class",
+            "summary": "Glide Configuration Entry Point."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/IdeApplication.java",
+        "package": "com.eup.codeopsstudio",
+        "lines": 273,
+        "types": [
+          {
+            "name": "IdeApplication",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/MainActivity.java",
+        "package": "com.eup.codeopsstudio",
+        "lines": 203,
+        "types": [
+          {
+            "name": "MainActivity",
+            "kind": "class",
+            "summary": "Primary container activity that hosts either MainFragment (regular IDE use) or LandingFragment"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/MainFragment.java",
+        "package": "com.eup.codeopsstudio",
+        "lines": 566,
+        "types": [
+          {
+            "name": "MainFragment",
+            "kind": "class",
+            "summary": "Main IDE surface: lifecycle and ViewModel observers."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/adapters/ActionAdapter.java",
+        "package": "com.eup.codeopsstudio.adapters",
+        "lines": 185,
+        "types": [
+          {
+            "name": "ActionAdapter",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/adapters/holder/FileTreeViewHolder.java",
+        "package": "com.eup.codeopsstudio.adapters.holder",
+        "lines": 88,
+        "types": [
+          {
+            "name": "FileTreeViewHolder",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/domain/FileAction.java",
+        "package": "com.eup.codeopsstudio.domain",
+        "lines": 55,
+        "types": [
+          {
+            "name": "FileAction",
+            "kind": "enum",
+            "summary": "Enumeration of actions performed on file"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/domain/FormatDateUseCase.java",
+        "package": "com.eup.codeopsstudio.domain",
+        "lines": 100,
+        "types": [
+          {
+            "name": "FormatDateUseCase",
+            "kind": "class",
+            "summary": "Domain for formatting date."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/domain/events/CurrentPaneEvent.java",
+        "package": "com.eup.codeopsstudio.domain.events",
+        "lines": 62,
+        "types": [
+          {
+            "name": "CurrentPaneEvent",
+            "kind": "class",
+            "summary": "Event for managing panes"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/domain/events/EditorModificationEvent.java",
+        "package": "com.eup.codeopsstudio.domain.events",
+        "lines": 49,
+        "types": [
+          {
+            "name": "EditorModificationEvent",
+            "kind": "class",
+            "summary": "Events requested when editor is modified"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/domain/events/EditorReadyEvent.java",
+        "package": "com.eup.codeopsstudio.domain.events",
+        "lines": 50,
+        "types": [
+          {
+            "name": "EditorReadyEvent",
+            "kind": "class",
+            "summary": "Fired by CodeEditorPane when its internal editor is fully initialized, laid out, and ready to be"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/domain/events/PaneEvent.java",
+        "package": "com.eup.codeopsstudio.domain.events",
+        "lines": 45,
+        "types": [
+          {
+            "name": "PaneEvent",
+            "kind": "class",
+            "summary": "Event for managing panes"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/domain/events/PermissionEvent.java",
+        "package": "com.eup.codeopsstudio.domain.events",
+        "lines": 61,
+        "types": [
+          {
+            "name": "PermissionEvent",
+            "kind": "class",
+            "summary": "Decoupled event for permission handling."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/git/BatchProgressMonitor.java",
+        "package": "com.eup.codeopsstudio.git",
+        "lines": 198,
+        "types": [
+          {
+            "name": "BatchProgressMonitor",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/git/GitUI.java",
+        "package": "com.eup.codeopsstudio.git",
+        "lines": 386,
+        "types": [
+          {
+            "name": "GitUI",
+            "kind": "class",
+            "summary": "Represents the user interface for interacting with Git commands. This class provides methods to"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/git/RepoConfig.java",
+        "package": "com.eup.codeopsstudio.git",
+        "lines": 87,
+        "types": [
+          {
+            "name": "RepoConfig",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/git/UserConfig.java",
+        "package": "com.eup.codeopsstudio.git",
+        "lines": 33,
+        "types": [
+          {
+            "name": "UserConfig",
+            "kind": "record",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/git/auth/AuthProvider.java",
+        "package": "com.eup.codeopsstudio.git.auth",
+        "lines": 30,
+        "types": [
+          {
+            "name": "AuthProvider",
+            "kind": "interface",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/git/auth/SshAuthProvider.java",
+        "package": "com.eup.codeopsstudio.git.auth",
+        "lines": 81,
+        "types": [
+          {
+            "name": "SshAuthProvider",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/git/auth/UsernamePasswordAuthProvider.java",
+        "package": "com.eup.codeopsstudio.git.auth",
+        "lines": 44,
+        "types": [
+          {
+            "name": "UsernamePasswordAuthProvider",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/git/listeners/CloneListener.java",
+        "package": "com.eup.codeopsstudio.git.listeners",
+        "lines": 48,
+        "types": [
+          {
+            "name": "CloneListener",
+            "kind": "interface",
+            "summary": "Interface for listening to Git clone events."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/git/task/CloneTask.java",
+        "package": "com.eup.codeopsstudio.git.task",
+        "lines": 196,
+        "types": [
+          {
+            "name": "CloneTask",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/git/task/GitTask.java",
+        "package": "com.eup.codeopsstudio.git.task",
+        "lines": 53,
+        "types": [
+          {
+            "name": "GitTask",
+            "kind": "interface",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/logger/LogLevel.java",
+        "package": "com.eup.codeopsstudio.logger",
+        "lines": 81,
+        "types": [
+          {
+            "name": "LogLevel",
+            "kind": "enum",
+            "summary": "Enum representing the different log levels used throughout CodeOps Studio."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/logger/Logger.java",
+        "package": "com.eup.codeopsstudio.logger",
+        "lines": 247,
+        "types": [
+          {
+            "name": "Logger",
+            "kind": "class",
+            "summary": "UI-facing logger: writes to {@link MainViewModel}'s IDE/BUILD log lists (rendered by"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/logger/adapter/LogAdapter.java",
+        "package": "com.eup.codeopsstudio.logger.adapter",
+        "lines": 128,
+        "types": [
+          {
+            "name": "LogAdapter",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/logger/model/LogModel.java",
+        "package": "com.eup.codeopsstudio.logger.model",
+        "lines": 120,
+        "types": [
+          {
+            "name": "LogModel",
+            "kind": "class",
+            "summary": "Immutable data model representing a single log entry."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/models/ActionModel.java",
+        "package": "com.eup.codeopsstudio.models",
+        "lines": 167,
+        "types": [
+          {
+            "name": "ActionModel",
+            "kind": "class",
+            "summary": "Defines a List of actions"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/models/ExtensionTable.java",
+        "package": "com.eup.codeopsstudio.models",
+        "lines": 173,
+        "types": [
+          {
+            "name": "ExtensionTable",
+            "kind": "class",
+            "summary": "Manages associations between file extensions and their corresponding icons."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/models/ProgressModel.java",
+        "package": "com.eup.codeopsstudio.models",
+        "lines": 54,
+        "types": [
+          {
+            "name": "ProgressModel",
+            "kind": "class",
+            "summary": "A progress indicator domain"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/models/user/DeviceInfo.java",
+        "package": "com.eup.codeopsstudio.models.user",
+        "lines": 177,
+        "types": [
+          {
+            "name": "DeviceInfo",
+            "kind": "class",
+            "summary": "Model representing the device info required for analytical purposes"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/models/user/User.java",
+        "package": "com.eup.codeopsstudio.models.user",
+        "lines": 146,
+        "types": [
+          {
+            "name": "User",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/observers/ContextualObserver.java",
+        "package": "com.eup.codeopsstudio.observers",
+        "lines": 388,
+        "types": [
+          {
+            "name": "ContextualObserver",
+            "kind": "class",
+            "summary": "Lifecycle observer to monitor file"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/observers/FileWatcher.java",
+        "package": "com.eup.codeopsstudio.observers",
+        "lines": 142,
+        "types": [
+          {
+            "name": "FileWatcher",
+            "kind": "class",
+            "summary": "FileObserver subclass to monitor file changes"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/CommandPaletteDialog.java",
+        "package": "com.eup.codeopsstudio.palette",
+        "lines": 339,
+        "types": [
+          {
+            "name": "CommandPaletteDialog",
+            "kind": "class",
+            "summary": "A modal dialog fragment that serves as the CodeOps Studio command palette."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/PaletteAdapter.java",
+        "package": "com.eup.codeopsstudio.palette",
+        "lines": 130,
+        "types": [
+          {
+            "name": "PaletteAdapter",
+            "kind": "class",
+            "summary": "A specialized {@link androidx.recyclerview.widget.ListAdapter} for rendering palette items."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/PaletteItem.java",
+        "package": "com.eup.codeopsstudio.palette",
+        "lines": 137,
+        "types": [
+          {
+            "name": "PaletteItem",
+            "kind": "class",
+            "summary": "A data model representing a single row in the command palette."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/ast/CommandTrie.java",
+        "package": "com.eup.codeopsstudio.palette.ast",
+        "lines": 74,
+        "types": [
+          {
+            "name": "CommandTrie",
+            "kind": "class",
+            "summary": "Prefix tree (trie) for command-palette items."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/providers/ActionProvider.java",
+        "package": "com.eup.codeopsstudio.palette.providers",
+        "lines": 79,
+        "types": [
+          {
+            "name": "ActionProvider",
+            "kind": "class",
+            "summary": "A command provider that handles global editor actions."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/providers/CommandProvider.java",
+        "package": "com.eup.codeopsstudio.palette.providers",
+        "lines": 57,
+        "types": [
+          {
+            "name": "CommandProvider",
+            "kind": "interface",
+            "summary": "Defines the contract for a logic module that provides items to the command palette."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/providers/FileProvider.java",
+        "package": "com.eup.codeopsstudio.palette.providers",
+        "lines": 122,
+        "types": [
+          {
+            "name": "FileProvider",
+            "kind": "class",
+            "summary": "A command provider responsible for file navigation."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/providers/HelpProvider.java",
+        "package": "com.eup.codeopsstudio.palette.providers",
+        "lines": 94,
+        "types": [
+          {
+            "name": "HelpProvider",
+            "kind": "class",
+            "summary": "A command provider responsible for aiding navigation."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/providers/LineProvider.java",
+        "package": "com.eup.codeopsstudio.palette.providers",
+        "lines": 156,
+        "types": [
+          {
+            "name": "LineProvider",
+            "kind": "class",
+            "summary": "Line navigation provider for CodeOps Studio command palette."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/providers/RecentProvider.java",
+        "package": "com.eup.codeopsstudio.palette.providers",
+        "lines": 72,
+        "types": [
+          {
+            "name": "RecentProvider",
+            "kind": "class",
+            "summary": "A fallback provider that displays recently used commands."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/providers/SymbolProvider.java",
+        "package": "com.eup.codeopsstudio.palette.providers",
+        "lines": 151,
+        "types": [
+          {
+            "name": "SymbolProvider",
+            "kind": "class",
+            "summary": "A multi-functional provider handling symbol navigation and plugin management."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/providers/SyntaxProvider.java",
+        "package": "com.eup.codeopsstudio.palette.providers",
+        "lines": 122,
+        "types": [
+          {
+            "name": "SyntaxProvider",
+            "kind": "class",
+            "summary": "A command provider specialized in listing and filtering syntax highlighting languages."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/providers/WindowProvider.java",
+        "package": "com.eup.codeopsstudio.palette.providers",
+        "lines": 300,
+        "types": [
+          {
+            "name": "WindowProvider",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/palette/registry/PaletteRegistry.java",
+        "package": "com.eup.codeopsstudio.palette.registry",
+        "lines": 96,
+        "types": [
+          {
+            "name": "PaletteRegistry",
+            "kind": "class",
+            "summary": "The central registry and dispatcher for command palette queries."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/plugin/PluginAdapter.java",
+        "package": "com.eup.codeopsstudio.plugin",
+        "lines": 218,
+        "types": [
+          {
+            "name": "PluginAdapter",
+            "kind": "class",
+            "summary": "A {@link androidx.recyclerview.widget.ListAdapter} for rendering plugin items."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/plugin/PluginItem.java",
+        "package": "com.eup.codeopsstudio.plugin",
+        "lines": 99,
+        "types": [
+          {
+            "name": "PluginItem",
+            "kind": "class",
+            "summary": "Java port of PluginItem (was Kotlin). keeps the exact field/method surface"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/plugin/PluginItemComparator.java",
+        "package": "com.eup.codeopsstudio.plugin",
+        "lines": 75,
+        "types": [
+          {
+            "name": "PluginItemComparator",
+            "kind": "class",
+            "summary": "Compare the names of two {@link PluginItem}"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/plugin/PluginScanner.java",
+        "package": "com.eup.codeopsstudio.plugin",
+        "lines": 294,
+        "types": [
+          {
+            "name": "PluginScanner",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": [
+          "raw stack trace"
+        ]
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/plugin/connection/intellisense/UnifiedLanguageProvider.java",
+        "package": "com.eup.codeopsstudio.plugin.connection.intellisense",
+        "lines": 262,
+        "types": [
+          {
+            "name": "UnifiedLanguageProvider",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/plugin/connection/lsp/LSPConnectionProvider.java",
+        "package": "com.eup.codeopsstudio.plugin.connection.lsp",
+        "lines": 102,
+        "types": [
+          {
+            "name": "LSPConnectionProvider",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": [
+          "raw stack trace"
+        ]
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/service/BackgroundMessagingService.java",
+        "package": "com.eup.codeopsstudio.service",
+        "lines": 624,
+        "types": [
+          {
+            "name": "BackgroundMessagingService",
+            "kind": "class",
+            "summary": "Firebase Cloud Messaging service handler that processes push notifications with advanced"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/service/FileWatcherService.java",
+        "package": "com.eup.codeopsstudio.service",
+        "lines": 240,
+        "types": [
+          {
+            "name": "FileWatcherService",
+            "kind": "class",
+            "summary": "A foreground service that monitors file changes in a specified directory."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/service/FileWatcherServiceConnection.java",
+        "package": "com.eup.codeopsstudio.service",
+        "lines": 101,
+        "types": [
+          {
+            "name": "FileWatcherServiceConnection",
+            "kind": "class",
+            "summary": "Manages the connection between a client and the {@link FileWatcherService}."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/service/fcm/FCMWorker.java",
+        "package": "com.eup.codeopsstudio.service.fcm",
+        "lines": 166,
+        "types": [
+          {
+            "name": "FCMWorker",
+            "kind": "class",
+            "summary": "Worker class for performing background version checks triggered by FCM notifications."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/PrimaryDrawerLayout.java",
+        "package": "com.eup.codeopsstudio.ui",
+        "lines": 358,
+        "types": [
+          {
+            "name": "PrimaryDrawerLayout",
+            "kind": "class",
+            "summary": "A customized {@link DrawerLayout} implementation with Material Design enhancements for CodeOps"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/archive/UnzipDialogFragment.java",
+        "package": "com.eup.codeopsstudio.ui.archive",
+        "lines": 237,
+        "types": [
+          {
+            "name": "UnzipDialogFragment",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/archive/ZIPFilePickerDialogFragment.java",
+        "package": "com.eup.codeopsstudio.ui.archive",
+        "lines": 219,
+        "types": [
+          {
+            "name": "ZIPFilePickerDialogFragment",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/custom/preference/DefaultFileEncodingDialogPreference.java",
+        "package": "com.eup.codeopsstudio.ui.custom.preference",
+        "lines": 101,
+        "types": [
+          {
+            "name": "DefaultFileEncodingDialogPreference",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/custom/preference/DialogEditTextPreference.java",
+        "package": "com.eup.codeopsstudio.ui.custom.preference",
+        "lines": 127,
+        "types": [
+          {
+            "name": "DialogEditTextPreference",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/custom/preference/FontSeekBarDialogPreference.java",
+        "package": "com.eup.codeopsstudio.ui.custom.preference",
+        "lines": 107,
+        "types": [
+          {
+            "name": "FontSeekBarDialogPreference",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/custom/preference/TabSizeSeekBarDialogPreference.java",
+        "package": "com.eup.codeopsstudio.ui.custom.preference",
+        "lines": 110,
+        "types": [
+          {
+            "name": "TabSizeSeekBarDialogPreference",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/debug/CrashActivity.java",
+        "package": "com.eup.codeopsstudio.ui.debug",
+        "lines": 113,
+        "types": [
+          {
+            "name": "CrashActivity",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/drawer/DrawerCoordinator.java",
+        "package": "com.eup.codeopsstudio.ui.drawer",
+        "lines": 142,
+        "types": [
+          {
+            "name": "DrawerCoordinator",
+            "kind": "class",
+            "summary": "Owns primary side-drawer wiring so {@link com.eup.codeopsstudio.MainFragment}"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/BaseFragment.java",
+        "package": "com.eup.codeopsstudio.ui.editor",
+        "lines": 620,
+        "types": [
+          {
+            "name": "BaseFragment",
+            "kind": "class",
+            "summary": "Base fragment: A class that holds a functional editor Including its action sheets TES: Tabbed"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/actions/BuildActionFragment.java",
+        "package": "com.eup.codeopsstudio.ui.editor.actions",
+        "lines": 343,
+        "types": [
+          {
+            "name": "BuildActionFragment",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/actions/DiagnosticsFragment.java",
+        "package": "com.eup.codeopsstudio.ui.editor.actions",
+        "lines": 58,
+        "types": [
+          {
+            "name": "DiagnosticsFragment",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/actions/IdeLogsFragment.java",
+        "package": "com.eup.codeopsstudio.ui.editor.actions",
+        "lines": 141,
+        "types": [
+          {
+            "name": "IdeLogsFragment",
+            "kind": "class",
+            "summary": "Fragment for displaying IDE logs."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/actions/OutPutFragment.java",
+        "package": "com.eup.codeopsstudio.ui.editor.actions",
+        "lines": 143,
+        "types": [
+          {
+            "name": "OutPutFragment",
+            "kind": "class",
+            "summary": "Fragment for displaying Build output logs."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/actions/adapters/BuildActionPagerAdapter.java",
+        "package": "com.eup.codeopsstudio.ui.editor.actions.adapters",
+        "lines": 58,
+        "types": [
+          {
+            "name": "BuildActionPagerAdapter",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/actions/adapters/EditorShortcutAdapter.java",
+        "package": "com.eup.codeopsstudio.ui.editor.actions.adapters",
+        "lines": 142,
+        "types": [
+          {
+            "name": "EditorShortcutAdapter",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/actions/models/EditorAction.java",
+        "package": "com.eup.codeopsstudio.ui.editor.actions.models",
+        "lines": 94,
+        "types": [
+          {
+            "name": "EditorAction",
+            "kind": "class",
+            "summary": "A simple model for editor actions or shortcuts. Represents actions or shortcuts that users can"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/actions/models/EditorShortcutWizard.java",
+        "package": "com.eup.codeopsstudio.ui.editor.actions.models",
+        "lines": 124,
+        "types": [
+          {
+            "name": "EditorShortcutWizard",
+            "kind": "class",
+            "summary": "A language-aware editor shortcuts wizard"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/code/CodeEditorPane.java",
+        "package": "com.eup.codeopsstudio.ui.editor.code",
+        "lines": 1234,
+        "types": [
+          {
+            "name": "CodeEditorPane",
+            "kind": "class",
+            "summary": "A specialized pane implementation for code editing operations within CodeOps Studio."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/code/breadcrumb/BreadCrumbPanel.java",
+        "package": "com.eup.codeopsstudio.ui.editor.code.breadcrumb",
+        "lines": 106,
+        "types": [
+          {
+            "name": "BreadCrumbPanel",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/code/breadcrumb/adapter/BreadCrumbAdapter.java",
+        "package": "com.eup.codeopsstudio.ui.editor.code.breadcrumb.adapter",
+        "lines": 187,
+        "types": [
+          {
+            "name": "BreadCrumbAdapter",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/code/breadcrumb/model/BreadCrumb.java",
+        "package": "com.eup.codeopsstudio.ui.editor.code.breadcrumb.model",
+        "lines": 82,
+        "types": [
+          {
+            "name": "BreadCrumb",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/code/breadcrumb/pane/CrumbTreePane.java",
+        "package": "com.eup.codeopsstudio.ui.editor.code.breadcrumb.pane",
+        "lines": 224,
+        "types": [
+          {
+            "name": "CrumbTreePane",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/code/manager/EditorManager.java",
+        "package": "com.eup.codeopsstudio.ui.editor.code.manager",
+        "lines": 183,
+        "types": [
+          {
+            "name": "EditorManager",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/code/manager/FileOperationsManager.java",
+        "package": "com.eup.codeopsstudio.ui.editor.code.manager",
+        "lines": 123,
+        "types": [
+          {
+            "name": "FileOperationsManager",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/code/manager/SearchManager.java",
+        "package": "com.eup.codeopsstudio.ui.editor.code.manager",
+        "lines": 210,
+        "types": [
+          {
+            "name": "SearchManager",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/panes/EmptyPaneWindow.java",
+        "package": "com.eup.codeopsstudio.ui.editor.panes",
+        "lines": 123,
+        "types": [
+          {
+            "name": "EmptyPaneWindow",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/panes/WebViewPane.java",
+        "package": "com.eup.codeopsstudio.ui.editor.panes",
+        "lines": 388,
+        "types": [
+          {
+            "name": "WebViewPane",
+            "kind": "class",
+            "summary": "TODO: Implement {@link #goBack()} and {@link #goForward()}"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/panes/WelcomePane.java",
+        "package": "com.eup.codeopsstudio.ui.editor.panes",
+        "lines": 149,
+        "types": [
+          {
+            "name": "WelcomePane",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/explore/PluginFragment.java",
+        "package": "com.eup.codeopsstudio.ui.explore",
+        "lines": 188,
+        "types": [
+          {
+            "name": "PluginFragment",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/explore/PrimarySideBarFragment.java",
+        "package": "com.eup.codeopsstudio.ui.explore",
+        "lines": 142,
+        "types": [
+          {
+            "name": "PrimarySideBarFragment",
+            "kind": "class",
+            "summary": "A Fragment subclass responsible for displaying the primary side bar in the Explore section of the"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/explore/TreeViewFragment.java",
+        "package": "com.eup.codeopsstudio.ui.explore",
+        "lines": 687,
+        "types": [
+          {
+            "name": "TreeViewFragment",
+            "kind": "class",
+            "summary": "TODO: defer heavy task like loading the treeview because current impl causes lags since ui is not"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/explore/VersionSourceControlFragment.java",
+        "package": "com.eup.codeopsstudio.ui.explore",
+        "lines": 58,
+        "types": [
+          {
+            "name": "VersionSourceControlFragment",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/fcm/AppUpdateCoordinator.java",
+        "package": "com.eup.codeopsstudio.ui.fcm",
+        "lines": 130,
+        "types": [
+          {
+            "name": "AppUpdateCoordinator",
+            "kind": "class",
+            "summary": "Owns FCM/stored update payloads and {@link UpdateBottomSheet} display so"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/fcm/UpdateBottomSheet.java",
+        "package": "com.eup.codeopsstudio.ui.fcm",
+        "lines": 460,
+        "types": [
+          {
+            "name": "UpdateBottomSheet",
+            "kind": "class",
+            "summary": "In-App update UI"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/menu/ToolbarMenuController.java",
+        "package": "com.eup.codeopsstudio.ui.menu",
+        "lines": 364,
+        "types": [
+          {
+            "name": "ToolbarMenuController",
+            "kind": "class",
+            "summary": "Owns toolbar menu selection and preparation for the main IDE surface."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/onboarding/LandingFragment.java",
+        "package": "com.eup.codeopsstudio.ui.onboarding",
+        "lines": 141,
+        "types": [
+          {
+            "name": "LandingFragment",
+            "kind": "class",
+            "summary": "CodeOps Studio Onboarding"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/onboarding/adapter/OnboardingAdapter.java",
+        "package": "com.eup.codeopsstudio.ui.onboarding.adapter",
+        "lines": 63,
+        "types": [
+          {
+            "name": "OnboardingAdapter",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/onboarding/model/OnboardingItem.java",
+        "package": "com.eup.codeopsstudio.ui.onboarding.model",
+        "lines": 33,
+        "types": [
+          {
+            "name": "OnboardingItem",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/pane/PaneWindow.java",
+        "package": "com.eup.codeopsstudio.ui.pane",
+        "lines": 420,
+        "types": [
+          {
+            "name": "PaneWindow",
+            "kind": "interface",
+            "summary": "Defines the contract for managing {@link Pane} instances within a tabbed interface."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/pane/PaneWindowManager.java",
+        "package": "com.eup.codeopsstudio.ui.pane",
+        "lines": 1112,
+        "types": [
+          {
+            "name": "PaneWindowManager",
+            "kind": "class",
+            "summary": "A concrete implementation of the {@link PaneWindow} interface that manages the lifecycle,"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/pane/contract/PaneContract.java",
+        "package": "com.eup.codeopsstudio.ui.pane.contract",
+        "lines": 53,
+        "types": [
+          {
+            "name": "PaneContract",
+            "kind": "class",
+            "summary": "A contract that defines how a {@link PaneWindow} interacts with its panes."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/pane/contract/PaneContracts.java",
+        "package": "com.eup.codeopsstudio.ui.pane.contract",
+        "lines": 342,
+        "types": [
+          {
+            "name": "PaneContracts",
+            "kind": "class",
+            "summary": "A collection of contracts for managing panes within the {@code PaneWindow}"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/pane/factory/PaneFactoryImpl.java",
+        "package": "com.eup.codeopsstudio.ui.pane.factory",
+        "lines": 373,
+        "types": [
+          {
+            "name": "PaneFactoryImpl",
+            "kind": "class",
+            "summary": "Default implementation of {@link PaneFactory}."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/permission/PermissionCoordinator.java",
+        "package": "com.eup.codeopsstudio.ui.permission",
+        "lines": 206,
+        "types": [
+          {
+            "name": "PermissionCoordinator",
+            "kind": "class",
+            "summary": "Owns runtime storage and notification permission requests/dialogs so"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/plugin/PluginCoordinator.java",
+        "package": "com.eup.codeopsstudio.ui.plugin",
+        "lines": 55,
+        "types": [
+          {
+            "name": "PluginCoordinator",
+            "kind": "class",
+            "summary": "Owns bundled plugin install (currently Eruda) so"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/recents/RecentProjectsBottomSheetDialogFragment.java",
+        "package": "com.eup.codeopsstudio.ui.recents",
+        "lines": 241,
+        "types": [
+          {
+            "name": "RecentProjectsBottomSheetDialogFragment",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/recents/adapter/ProjectAdapter.java",
+        "package": "com.eup.codeopsstudio.ui.recents.adapter",
+        "lines": 186,
+        "types": [
+          {
+            "name": "ProjectAdapter",
+            "kind": "class",
+            "summary": "Adapter class for recent project recyclerview"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/recents/domain/Recents.java",
+        "package": "com.eup.codeopsstudio.ui.recents.domain",
+        "lines": 268,
+        "types": [
+          {
+            "name": "Recents",
+            "kind": "class",
+            "summary": "Manages a list of recently opened files and directories (projects)."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/recents/models/Project.java",
+        "package": "com.eup.codeopsstudio.ui.recents.models",
+        "lines": 149,
+        "types": [
+          {
+            "name": "Project",
+            "kind": "class",
+            "summary": "Represents a recent project in the CodeOps Studio application. This class encapsulates"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/recents/models/ProjectHistory.java",
+        "package": "com.eup.codeopsstudio.ui.recents.models",
+        "lines": 72,
+        "types": [
+          {
+            "name": "ProjectHistory",
+            "kind": "class",
+            "summary": "Model class for projects"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/settings/AboutFragment.java",
+        "package": "com.eup.codeopsstudio.ui.settings",
+        "lines": 117,
+        "types": [
+          {
+            "name": "AboutFragment",
+            "kind": "class",
+            "summary": "Activity component responsible for the about screen."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/settings/ChangeLogFragment.java",
+        "package": "com.eup.codeopsstudio.ui.settings",
+        "lines": 306,
+        "types": [
+          {
+            "name": "ChangeLogFragment",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/settings/CodeEditorConfigurationFragment.java",
+        "package": "com.eup.codeopsstudio.ui.settings",
+        "lines": 57,
+        "types": [
+          {
+            "name": "CodeEditorConfigurationFragment",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/settings/GeneralConfigurationFragment.java",
+        "package": "com.eup.codeopsstudio.ui.settings",
+        "lines": 137,
+        "types": [
+          {
+            "name": "GeneralConfigurationFragment",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/settings/PreferencesFragment.java",
+        "package": "com.eup.codeopsstudio.ui.settings",
+        "lines": 57,
+        "types": [
+          {
+            "name": "PreferencesFragment",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/settings/PrivacyFragment.java",
+        "package": "com.eup.codeopsstudio.ui.settings",
+        "lines": 119,
+        "types": [
+          {
+            "name": "PrivacyFragment",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/settings/SettingsPane.java",
+        "package": "com.eup.codeopsstudio.ui.settings",
+        "lines": 144,
+        "types": [
+          {
+            "name": "SettingsPane",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/settings/api/AboutAdapter.java",
+        "package": "com.eup.codeopsstudio.ui.settings.api",
+        "lines": 231,
+        "types": [
+          {
+            "name": "AboutAdapter",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/settings/api/AboutItems.java",
+        "package": "com.eup.codeopsstudio.ui.settings.api",
+        "lines": 76,
+        "types": [
+          {
+            "name": "AboutItems",
+            "kind": "class",
+            "summary": "A data class that holds all information related to an item inside the About section."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/settings/api/AboutListAdapter.java",
+        "package": "com.eup.codeopsstudio.ui.settings.api",
+        "lines": 135,
+        "types": [
+          {
+            "name": "AboutListAdapter",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/settings/api/ChangelogAdapter.java",
+        "package": "com.eup.codeopsstudio.ui.settings.api",
+        "lines": 178,
+        "types": [
+          {
+            "name": "ChangelogAdapter",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/ui/settings/api/ChangelogItem.java",
+        "package": "com.eup.codeopsstudio.ui.settings.api",
+        "lines": 165,
+        "types": [
+          {
+            "name": "ChangelogItem",
+            "kind": "class",
+            "summary": "A data class that defines a change log item"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/BaseUtil.java",
+        "package": "com.eup.codeopsstudio.util",
+        "lines": 776,
+        "types": [
+          {
+            "name": "BaseUtil",
+            "kind": "class",
+            "summary": "Utility class containing reusable methods for CodeOps Studio."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/BinaryFileChecker.java",
+        "package": "com.eup.codeopsstudio.util",
+        "lines": 159,
+        "types": [
+          {
+            "name": "BinaryFileChecker",
+            "kind": "class",
+            "summary": "Utility class to determine whether a file contains binary data."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/EncodingDetector.java",
+        "package": "com.eup.codeopsstudio.util",
+        "lines": 170,
+        "types": [
+          {
+            "name": "EncodingDetector",
+            "kind": "class",
+            "summary": "A class to detect the encoding of a file"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/FileTypeAdapter.java",
+        "package": "com.eup.codeopsstudio.util",
+        "lines": 54,
+        "types": [
+          {
+            "name": "FileTypeAdapter",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/MemoryOverlayView.java",
+        "package": "com.eup.codeopsstudio.util",
+        "lines": 113,
+        "types": [
+          {
+            "name": "MemoryOverlayView",
+            "kind": "class",
+            "summary": "A class to display the runtime memory usage."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/TapDetector.java",
+        "package": "com.eup.codeopsstudio.util",
+        "lines": 58,
+        "types": [
+          {
+            "name": "TapDetector",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/ThemeExporter.java",
+        "package": "com.eup.codeopsstudio.util",
+        "lines": 129,
+        "types": [
+          {
+            "name": "ThemeExporter",
+            "kind": "class",
+            "summary": "Utility class responsible for extracting Material Design 3 (M3) theme colors at runtime and"
+          }
+        ],
+        "flags": [
+          "raw stack trace"
+        ]
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/UninstallDialogFragment.java",
+        "package": "com.eup.codeopsstudio.util",
+        "lines": 231,
+        "types": [
+          {
+            "name": "UninstallDialogFragment",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/Wizard.java",
+        "package": "com.eup.codeopsstudio.util",
+        "lines": 661,
+        "types": [
+          {
+            "name": "Wizard",
+            "kind": "class",
+            "summary": "Main-Stream Utility class"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/manager/BackPressedManager.java",
+        "package": "com.eup.codeopsstudio.util.manager",
+        "lines": 53,
+        "types": [
+          {
+            "name": "BackPressedManager",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/manager/ExitOnBackPressed.java",
+        "package": "com.eup.codeopsstudio.util.manager",
+        "lines": 45,
+        "types": [
+          {
+            "name": "ExitOnBackPressed",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/manager/FileManager.java",
+        "package": "com.eup.codeopsstudio.util.manager",
+        "lines": 321,
+        "types": [
+          {
+            "name": "FileManager",
+            "kind": "class",
+            "summary": "A class for managing files globally."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/manager/ThemeManager.java",
+        "package": "com.eup.codeopsstudio.util.manager",
+        "lines": 97,
+        "types": [
+          {
+            "name": "ThemeManager",
+            "kind": "class",
+            "summary": "This class is used to manage the theme of the application."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/versioning/ReleaseType.java",
+        "package": "com.eup.codeopsstudio.util.versioning",
+        "lines": 90,
+        "types": [
+          {
+            "name": "ReleaseType",
+            "kind": "enum",
+            "summary": "Defines the release types used by the app when comparing versions."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/versioning/VersionComparator.java",
+        "package": "com.eup.codeopsstudio.util.versioning",
+        "lines": 47,
+        "types": [
+          {
+            "name": "VersionComparator",
+            "kind": "class",
+            "summary": "Compares application version strings using semantic rules."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/util/versioning/VersionManager.java",
+        "package": "com.eup.codeopsstudio.util.versioning",
+        "lines": 56,
+        "types": [
+          {
+            "name": "VersionManager",
+            "kind": "class",
+            "summary": "Handles versioning"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/viewmodel/FileViewModel.java",
+        "package": "com.eup.codeopsstudio.viewmodel",
+        "lines": 95,
+        "types": [
+          {
+            "name": "FileViewModel",
+            "kind": "class",
+            "summary": "View Model to monitor file changes"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/viewmodel/MainViewModel.java",
+        "package": "com.eup.codeopsstudio.viewmodel",
+        "lines": 433,
+        "types": [
+          {
+            "name": "MainViewModel",
+            "kind": "class",
+            "summary": "View Model managing the central state for CodeOps Studio."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "app/src/main/java/com/eup/codeopsstudio/viewmodel/SavedStateViewModel.java",
+        "package": "com.eup.codeopsstudio.viewmodel",
+        "lines": 80,
+        "types": [
+          {
+            "name": "SavedStateViewModel",
+            "kind": "class",
+            "summary": "ViewModel to persist data for later"
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "code-editor": [
+      {
+        "path": "code-editor/src/main/java/com/eup/codeopsstudio/editor/ContextualCodeEditor.java",
+        "package": "com.eup.codeopsstudio.editor",
+        "lines": 1030,
+        "types": [
+          {
+            "name": "ContextualCodeEditor",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "code-editor/src/main/java/com/eup/codeopsstudio/editor/event/IndexingEvent.java",
+        "package": "com.eup.codeopsstudio.editor.event",
+        "lines": 49,
+        "types": [
+          {
+            "name": "IndexingEvent",
+            "kind": "class",
+            "summary": "Report editor indexing"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "code-editor/src/main/java/com/eup/codeopsstudio/editor/langs/completion/ContextualCompletionItem.java",
+        "package": "com.eup.codeopsstudio.editor.langs.completion",
+        "lines": 80,
+        "types": [
+          {
+            "name": "ContextualCompletionItem",
+            "kind": "class",
+            "summary": "ContextualCompletionItem represents a replace action for auto-completion. {@code prefixLength} is"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "code-editor/src/main/java/com/eup/codeopsstudio/editor/langs/textmate/provider/JsonLanguageInfoProvider.java",
+        "package": "com.eup.codeopsstudio.editor.langs.textmate.provider",
+        "lines": 119,
+        "types": [
+          {
+            "name": "JsonLanguageInfoProvider",
+            "kind": "class",
+            "summary": "Provides language-scope mapping functionality for the code editor."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "code-editor/src/main/java/com/eup/codeopsstudio/editor/langs/textmate/provider/LanguageInfoProvider.java",
+        "package": "com.eup.codeopsstudio.editor.langs.textmate.provider",
+        "lines": 51,
+        "types": [
+          {
+            "name": "LanguageInfoProvider",
+            "kind": "interface",
+            "summary": "Interface for providing scope-related functionality."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "code-editor/src/main/java/com/eup/codeopsstudio/editor/langs/widget/component/ContextualCompletionLayout.java",
+        "package": "com.eup.codeopsstudio.editor.langs.widget.component",
+        "lines": 212,
+        "types": [
+          {
+            "name": "ContextualCompletionLayout",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "code-editor/src/main/java/com/eup/codeopsstudio/editor/langs/widget/component/ContextualEditorAutoCompletion.java",
+        "package": "com.eup.codeopsstudio.editor.langs.widget.component",
+        "lines": 414,
+        "types": [
+          {
+            "name": "ContextualEditorAutoCompletion",
+            "kind": "class",
+            "summary": "Auto complete window for editing code quicker"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "code-editor/src/main/java/com/eup/codeopsstudio/editor/langs/widget/component/ContextualEditorCompletionAdapter.java",
+        "package": "com.eup.codeopsstudio.editor.langs.widget.component",
+        "lines": 92,
+        "types": [
+          {
+            "name": "ContextualEditorCompletionAdapter",
+            "kind": "class",
+            "summary": "Completion mAdapter to display results"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "code-editor/src/main/java/com/eup/codeopsstudio/editor/langs/widget/component/ContextualEditorTextActionWindow.java",
+        "package": "com.eup.codeopsstudio.editor.langs.widget.component",
+        "lines": 377,
+        "types": [
+          {
+            "name": "ContextualEditorTextActionWindow",
+            "kind": "class",
+            "summary": "This window will show when selecting text to present text actions."
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "common": [
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/AsyncTask.java",
+        "package": "com.github.ojilon.cooda.common",
+        "lines": 261,
+        "types": [
+          {
+            "name": "AsyncTask",
+            "kind": "class",
+            "summary": "Asynchronous task executor optimized for Android. This class provides a comprehensive set of"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/Constants.java",
+        "package": "com.github.ojilon.cooda.common",
+        "lines": 299,
+        "types": [
+          {
+            "name": "Constants",
+            "kind": "class",
+            "summary": "A class containing common constants used by Cooda."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/ContextManager.java",
+        "package": "com.github.ojilon.cooda.common",
+        "lines": 63,
+        "types": [
+          {
+            "name": "ContextManager",
+            "kind": "class",
+            "summary": "Utility to expose the application context within the codebase"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/FileLogListener.java",
+        "package": "com.github.ojilon.cooda.common",
+        "lines": 119,
+        "types": [
+          {
+            "name": "FileLogListener",
+            "kind": "class",
+            "summary": "An ILog.LogListener that writes all received log messages to a file on a background thread. This"
+          }
+        ],
+        "flags": [
+          "android.util.Log"
+        ]
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/ILog.java",
+        "package": "com.github.ojilon.cooda.common",
+        "lines": 225,
+        "types": [
+          {
+            "name": "ILog",
+            "kind": "class",
+            "summary": "Static utility interface for logging application events using the standard Android"
+          }
+        ],
+        "flags": [
+          "android.util.Log"
+        ]
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/MaterialColorKeys.java",
+        "package": "com.github.ojilon.cooda.common",
+        "lines": 157,
+        "types": [
+          {
+            "name": "MaterialColorKeys",
+            "kind": "class",
+            "summary": "Provides a centralized list of Material Design 3 (M3) color attribute keys used throughout"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/SystemArchitecture.java",
+        "package": "com.github.ojilon.cooda.common",
+        "lines": 79,
+        "types": [
+          {
+            "name": "SystemArchitecture",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/archive/Archive.java",
+        "package": "com.github.ojilon.cooda.common.archive",
+        "lines": 88,
+        "types": [
+          {
+            "name": "Archive",
+            "kind": "interface",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/archive/ZIPArchive.java",
+        "package": "com.github.ojilon.cooda.common.archive",
+        "lines": 576,
+        "types": [
+          {
+            "name": "ZIPArchive",
+            "kind": "class",
+            "summary": "A utility class for asynchronously extracting ZIP archives with detailed progress reporting."
+          }
+        ],
+        "flags": [
+          "android.util.Log"
+        ]
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/io/comparator/AbstractComparator.java",
+        "package": "com.github.ojilon.cooda.common.io.comparator",
+        "lines": 58,
+        "types": [
+          {
+            "name": "AbstractComparator",
+            "kind": "class",
+            "summary": "Abstract {@link Comparator} which provides sorting for typed-object arrays and list."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/io/comparator/DefaultComparator.java",
+        "package": "com.github.ojilon.cooda.common.io.comparator",
+        "lines": 70,
+        "types": [
+          {
+            "name": "DefaultComparator",
+            "kind": "class",
+            "summary": "Default {@link Comparator} provides a foundation to build upon."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/io/comparator/DirectoryComparator.java",
+        "package": "com.github.ojilon.cooda.common.io.comparator",
+        "lines": 48,
+        "types": [
+          {
+            "name": "DirectoryComparator",
+            "kind": "class",
+            "summary": "Sort and compares two {@link MetaDocument}."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/io/comparator/NameComparator.java",
+        "package": "com.github.ojilon.cooda.common.io.comparator",
+        "lines": 70,
+        "types": [
+          {
+            "name": "NameComparator",
+            "kind": "class",
+            "summary": "Compare the names of two {@link MetaDocument} for order (see {@link"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/io/comparator/ReverseComparator.java",
+        "package": "com.github.ojilon.cooda.common.io.comparator",
+        "lines": 72,
+        "types": [
+          {
+            "name": "ReverseComparator",
+            "kind": "class",
+            "summary": "Reversed {@link Comparator} to compare two typed-objects using the delegate {@link Comparator}."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/models/BaseEvent.java",
+        "package": "com.github.ojilon.cooda.common.models",
+        "lines": 72,
+        "types": [
+          {
+            "name": "BaseEvent",
+            "kind": "class",
+            "summary": "Foundational event class."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/models/BooleanResult.java",
+        "package": "com.github.ojilon.cooda.common.models",
+        "lines": 52,
+        "types": [
+          {
+            "name": "BooleanResult",
+            "kind": "interface",
+            "summary": "An interface that returns a boolean value once the input is processed."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/models/Event.java",
+        "package": "com.github.ojilon.cooda.common.models",
+        "lines": 33,
+        "types": [
+          {
+            "name": "Event",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/models/MetaDocument.java",
+        "package": "com.github.ojilon.cooda.common.models",
+        "lines": 581,
+        "types": [
+          {
+            "name": "MetaDocument",
+            "kind": "class",
+            "summary": "A hybrid class that bridges the gap between traditional File objects and SAF DocumentFile"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/models/ProjectEvent.java",
+        "package": "com.github.ojilon.cooda.common.models",
+        "lines": 41,
+        "types": [
+          {
+            "name": "ProjectEvent",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/models/TrieNode.java",
+        "package": "com.github.ojilon.cooda.common.models",
+        "lines": 159,
+        "types": [
+          {
+            "name": "TrieNode",
+            "kind": "class",
+            "summary": "Represents a node in a trie (prefix tree) data structure. Each node can have multiple children,"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/sync/LocalSync.java",
+        "package": "com.github.ojilon.cooda.common.sync",
+        "lines": 105,
+        "types": [
+          {
+            "name": "LocalSync",
+            "kind": "class",
+            "summary": "TODO:"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/sync/Sync.java",
+        "package": "com.github.ojilon.cooda.common.sync",
+        "lines": 44,
+        "types": [
+          {
+            "name": "Sync",
+            "kind": "interface",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/util/EncodeUtils.java",
+        "package": "com.github.ojilon.cooda.common.util",
+        "lines": 113,
+        "types": [
+          {
+            "name": "EncodeUtils",
+            "kind": "class",
+            "summary": "original author: Blankj"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/util/FileUriMediator.java",
+        "package": "com.github.ojilon.cooda.common.util",
+        "lines": 516,
+        "types": [
+          {
+            "name": "FileUriMediator",
+            "kind": "class",
+            "summary": "Utility class to mediate between URIs and Files in the Android filesystem."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/util/FileUtil.java",
+        "package": "com.github.ojilon.cooda.common.util",
+        "lines": 396,
+        "types": [
+          {
+            "name": "FileUtil",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/util/LanguageInfoBuilder.java",
+        "package": "com.github.ojilon.cooda.common.util",
+        "lines": 115,
+        "types": [
+          {
+            "name": "LanguageInfoBuilder",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/util/PreferencesUtils.java",
+        "package": "com.github.ojilon.cooda.common.util",
+        "lines": 534,
+        "types": [
+          {
+            "name": "PreferencesUtils",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/util/RecyclerViewOnScrollListener.java",
+        "package": "com.github.ojilon.cooda.common.util",
+        "lines": 62,
+        "types": [
+          {
+            "name": "RecyclerViewOnScrollListener",
+            "kind": "class",
+            "summary": "Utility class if you want to only override one method of {@link RecyclerView.OnScrollListener}"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/util/TextWatcherAdapter.java",
+        "package": "com.github.ojilon.cooda.common.util",
+        "lines": 67,
+        "types": [
+          {
+            "name": "TextWatcherAdapter",
+            "kind": "class",
+            "summary": "Base class for scenarios where user wants to implement only one method of {@link TextWatcher}."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "common/src/main/java/com/github/ojilon/cooda/common/util/UriUtils.java",
+        "package": "com.github.ojilon.cooda.common.util",
+        "lines": 321,
+        "types": [
+          {
+            "name": "UriUtils",
+            "kind": "class",
+            "summary": "A class to handle the core functionalities of a {@code Uri}"
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "modules/ast-core": [
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/exception/InvalidRangeException.java",
+        "package": "com.eup.codeops.ast.core.exception",
+        "lines": 31,
+        "types": [
+          {
+            "name": "InvalidRangeException",
+            "kind": "class",
+            "summary": "Thrown when a program attempts to access a value outside the range or an indexable collection"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/exception/NodeNotFoundException.java",
+        "package": "com.eup.codeops.ast.core.exception",
+        "lines": 17,
+        "types": [
+          {
+            "name": "NodeNotFoundException",
+            "kind": "class",
+            "summary": "Thrown when code requests a {@link Node} that does not exist."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/filters/Filter.java",
+        "package": "com.eup.codeops.ast.core.filters",
+        "lines": 20,
+        "types": [
+          {
+            "name": "Filter",
+            "kind": "class",
+            "summary": "Base filter class"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/filters/RegexFilter.java",
+        "package": "com.eup.codeops.ast.core.filters",
+        "lines": 58,
+        "types": [
+          {
+            "name": "RegexFilter",
+            "kind": "class",
+            "summary": "A filter that uses regular expressions (Regex) to match strings."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/node/AbstractNode.java",
+        "package": "com.eup.codeops.ast.core.node",
+        "lines": 817,
+        "types": [
+          {
+            "name": "AbstractNode",
+            "kind": "class",
+            "summary": "Provides a foundational implementation of the {@link Node} interface, serving as a base class for"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/node/Node.java",
+        "package": "com.eup.codeops.ast.core.node",
+        "lines": 604,
+        "types": [
+          {
+            "name": "Node",
+            "kind": "interface",
+            "summary": "Represents a node in a tree data structure."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/node/TrieNode.java",
+        "package": "com.eup.codeops.ast.core.node",
+        "lines": 364,
+        "types": [
+          {
+            "name": "TrieNode",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": [
+          "System.out"
+        ]
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/transversal/BFS.java",
+        "package": "com.eup.codeops.ast.core.transversal",
+        "lines": 195,
+        "types": [
+          {
+            "name": "BFS",
+            "kind": "class",
+            "summary": "Implements a Breadth-First Search (BFS) traversal strategy for visiting nodes in a data"
+          }
+        ],
+        "flags": [
+          "System.out"
+        ]
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/transversal/DFS.java",
+        "package": "com.eup.codeops.ast.core.transversal",
+        "lines": 127,
+        "types": [
+          {
+            "name": "DFS",
+            "kind": "class",
+            "summary": "Implements a Depth-First Search (DFS) traversal strategy for visiting nodes in a data structure."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/transversal/IExit.java",
+        "package": "com.eup.codeops.ast.core.transversal",
+        "lines": 15,
+        "types": [
+          {
+            "name": "IExit",
+            "kind": "interface",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/transversal/INext.java",
+        "package": "com.eup.codeops.ast.core.transversal",
+        "lines": 24,
+        "types": [
+          {
+            "name": "INext",
+            "kind": "interface",
+            "summary": "Interface for determining if a node has a next node in a data structure traversal."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/transversal/Observer.java",
+        "package": "com.eup.codeops.ast.core.transversal",
+        "lines": 23,
+        "types": [
+          {
+            "name": "Observer",
+            "kind": "interface",
+            "summary": "Observes changes to a Node."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/transversal/Traversable.java",
+        "package": "com.eup.codeops.ast.core.transversal",
+        "lines": 48,
+        "types": [
+          {
+            "name": "Traversable",
+            "kind": "interface",
+            "summary": "Defines a contract for traversing a data structure, such as an Abstract Syntax Tree (AST). This"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/util/TreePrintStyle.java",
+        "package": "com.eup.codeops.ast.core.util",
+        "lines": 112,
+        "types": [
+          {
+            "name": "TreePrintStyle",
+            "kind": "class",
+            "summary": "Defines visual styles for tree structure display. Configures symbols and spacing for tree"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/util/TreePrintStyles.java",
+        "package": "com.eup.codeops.ast.core.util",
+        "lines": 43,
+        "types": [
+          {
+            "name": "TreePrintStyles",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/util/TreePrinter.java",
+        "package": "com.eup.codeops.ast.core.util",
+        "lines": 98,
+        "types": [
+          {
+            "name": "TreePrinter",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/util/UniqueNameBuilder.java",
+        "package": "com.eup.codeops.ast.core.util",
+        "lines": 177,
+        "types": [
+          {
+            "name": "UniqueNameBuilder",
+            "kind": "class",
+            "summary": "Generates unique shortened display names for file paths using a trie-based approach."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/ast-core/src/main/java/com/eup/codeops/ast/core/visitors/NodeVisitor.java",
+        "package": "com.eup.codeops.ast.core.visitors",
+        "lines": 23,
+        "types": [
+          {
+            "name": "NodeVisitor",
+            "kind": "interface",
+            "summary": "Interface for visiting nodes in a data structure, such as an Abstract Syntax Tree (AST)."
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "modules/bidirectional-llm": [
+      {
+        "path": "modules/bidirectional-llm/src/main/java/com/eup/codeops/bidirectionalllm/BidirectionalLayoutManager.java",
+        "package": "com.eup.codeops.bidirectionalllm",
+        "lines": 514,
+        "types": [
+          {
+            "name": "BidirectionalLayoutManager",
+            "kind": "class",
+            "summary": "A {@link RecyclerView.LayoutManager} that extends {@link LinearLayoutManager} to support"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/bidirectional-llm/src/main/java/com/eup/codeops/bidirectionalllm/BidirectionalSmoothScroller.java",
+        "package": "com.eup.codeops.bidirectionalllm",
+        "lines": 141,
+        "types": [
+          {
+            "name": "BidirectionalSmoothScroller",
+            "kind": "class",
+            "summary": "A {@link RecyclerView.SmoothScroller} implementation designed for use with {@link"
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "modules/logic-core": [
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/binary/BinaryClassifier.java",
+        "package": "com.github.ojilon.cooda.logic.binary",
+        "lines": 345,
+        "types": [
+          {
+            "name": "BinaryClassifier",
+            "kind": "class",
+            "summary": "Pure-Java binary/text classifier, extracted from"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/binary/BinaryTables.java",
+        "package": "com.github.ojilon.cooda.logic.binary",
+        "lines": 726,
+        "types": [
+          {
+            "name": "BinaryTables",
+            "kind": "class",
+            "summary": "Data tables for binary/text file classification."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/io/FileNameOrder.java",
+        "package": "com.github.ojilon.cooda.logic.io",
+        "lines": 92,
+        "types": [
+          {
+            "name": "FileNameOrder",
+            "kind": "class",
+            "summary": "Pure comparators for file/plugin lists. Extracted from"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/logging/CoodaLog.java",
+        "package": "com.github.ojilon.cooda.logic.logging",
+        "lines": 182,
+        "types": [
+          {
+            "name": "CoodaLog",
+            "kind": "class",
+            "summary": "Pure-JVM logging core: gate → origin capture → stack trace → sinks."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/logging/LogEntry.java",
+        "package": "com.github.ojilon.cooda.logic.logging",
+        "lines": 72,
+        "types": [
+          {
+            "name": "LogEntry",
+            "kind": "record",
+            "summary": "Immutable log record used by the pure logging core."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/logging/LogFormatter.java",
+        "package": "com.github.ojilon.cooda.logic.logging",
+        "lines": 94,
+        "types": [
+          {
+            "name": "LogFormatter",
+            "kind": "class",
+            "summary": "Pure formatting of {@link LogEntry} into the lines written to logcat, the"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/logging/LogGate.java",
+        "package": "com.github.ojilon.cooda.logic.logging",
+        "lines": 51,
+        "types": [
+          {
+            "name": "LogGate",
+            "kind": "class",
+            "summary": "Decides whether a log entry should be emitted."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/logging/LogSink.java",
+        "package": "com.github.ojilon.cooda.logic.logging",
+        "lines": 21,
+        "types": [
+          {
+            "name": "LogSink",
+            "kind": "interface",
+            "summary": "Destination for structured log entries (file, console, ring buffer, test spy…)."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/logging/OriginAware.java",
+        "package": "com.github.ojilon.cooda.logic.logging",
+        "lines": 38,
+        "types": [
+          {
+            "name": "OriginAware",
+            "kind": "class",
+            "summary": "Helper used by log facades to attach \"where did this log come from?\" to an"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/logging/StackTraces.java",
+        "package": "com.github.ojilon.cooda.logic.logging",
+        "lines": 229,
+        "types": [
+          {
+            "name": "StackTraces",
+            "kind": "class",
+            "summary": "Pure stack-trace formatting, extracted from {@code ThrowableUtils} and"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/logging/ThrowableUtils.java",
+        "package": "com.github.ojilon.cooda.logic.logging",
+        "lines": 45,
+        "types": [
+          {
+            "name": "ThrowableUtils",
+            "kind": "class",
+            "summary": "original author: Blankj"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/text/CommandIndex.java",
+        "package": "com.github.ojilon.cooda.logic.text",
+        "lines": 122,
+        "types": [
+          {
+            "name": "CommandIndex",
+            "kind": "class",
+            "summary": "Prefix index used by the command palette. The old"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/text/FileNames.java",
+        "package": "com.github.ojilon.cooda.logic.text",
+        "lines": 127,
+        "types": [
+          {
+            "name": "FileNames",
+            "kind": "class",
+            "summary": "Pure file-name helpers, extracted from {@code FileUtil} and"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/text/Slice.java",
+        "package": "com.github.ojilon.cooda.logic.text",
+        "lines": 117,
+        "types": [
+          {
+            "name": "Slice",
+            "kind": "class",
+            "summary": "Small, allocation-free-friendly helpers on char sequences, in the spirit of"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/text/TextCodec.java",
+        "package": "com.github.ojilon.cooda.logic.text",
+        "lines": 226,
+        "types": [
+          {
+            "name": "TextCodec",
+            "kind": "class",
+            "summary": "Pure text codecs (Base64, binary, HTML entities, URL), extracted from"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/time/DateFormats.java",
+        "package": "com.github.ojilon.cooda.logic.time",
+        "lines": 72,
+        "types": [
+          {
+            "name": "DateFormats",
+            "kind": "class",
+            "summary": "Pure java.time date formatting, replacing the stateless parts of"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/logic-core/src/main/java/com/github/ojilon/cooda/logic/versioning/VersionOrder.java",
+        "package": "com.github.ojilon.cooda.logic.versioning",
+        "lines": 145,
+        "types": [
+          {
+            "name": "VersionOrder",
+            "kind": "class",
+            "summary": "Pure semantic-version ordering, extracted from"
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "modules/plugin-api/common": [
+      {
+        "path": "modules/plugin-api/common/src/main/java/com/eup/codeops/common/plugin/api/Contract.java",
+        "package": "com.eup.codeops.common.plugin.api",
+        "lines": 19,
+        "types": [
+          {
+            "name": "Contract",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin-api/common/src/main/java/com/eup/codeops/common/plugin/api/Type.java",
+        "package": "com.eup.codeops.common.plugin.api",
+        "lines": 20,
+        "types": [
+          {
+            "name": "Type",
+            "kind": "enum",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin-api/common/src/main/java/com/eup/codeops/common/plugin/api/sandbox/Plugin.java",
+        "package": "com.eup.codeops.common.plugin.api.sandbox",
+        "lines": 174,
+        "types": [
+          {
+            "name": "Plugin",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "modules/plugin-api/intellisense": [
+      {
+        "path": "modules/plugin-api/intellisense/src/main/java/com/eup/codeops/intellisense/plugin/api/IntellisenseService.java",
+        "package": "com.eup.codeops.intellisense.plugin.api",
+        "lines": 219,
+        "types": [
+          {
+            "name": "IntellisenseService",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": [
+          "android.util.Log"
+        ]
+      },
+      {
+        "path": "modules/plugin-api/intellisense/src/main/java/com/eup/codeops/intellisense/plugin/api/IntellisenseServiceConnection.java",
+        "package": "com.eup.codeops.intellisense.plugin.api",
+        "lines": 168,
+        "types": [
+          {
+            "name": "IntellisenseServiceConnection",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": [
+          "android.util.Log"
+        ]
+      },
+      {
+        "path": "modules/plugin-api/intellisense/src/main/java/com/eup/codeops/intellisense/plugin/api/IntellisenseServiceHandler.java",
+        "package": "com.eup.codeops.intellisense.plugin.api",
+        "lines": 45,
+        "types": [
+          {
+            "name": "IntellisenseServiceHandler",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": [
+          "android.util.Log"
+        ]
+      },
+      {
+        "path": "modules/plugin-api/intellisense/src/main/java/com/eup/codeops/intellisense/plugin/api/LanguageServiceProvider.java",
+        "package": "com.eup.codeops.intellisense.plugin.api",
+        "lines": 10,
+        "types": [
+          {
+            "name": "LanguageServiceProvider",
+            "kind": "interface",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "modules/plugin/sdk": [
+      {
+        "path": "modules/plugin/sdk/src/main/java/com/codeops/plugin/sdk/Main.java",
+        "package": "com.codeops.plugin.sdk",
+        "lines": 3,
+        "types": [
+          {
+            "name": "Main",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin/sdk/src/main/java/com/codeops/plugin/sdk/PluginContext.java",
+        "package": "com.codeops.plugin.sdk",
+        "lines": 106,
+        "types": [
+          {
+            "name": "PluginContext",
+            "kind": "class",
+            "summary": "Immutable context object passed to every plugin at creation time."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin/sdk/src/main/java/com/codeops/plugin/sdk/api/IContract.java",
+        "package": "com.codeops.plugin.sdk.api",
+        "lines": 27,
+        "types": [
+          {
+            "name": "IContract",
+            "kind": "interface",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin/sdk/src/main/java/com/codeops/plugin/sdk/api/IPermission.java",
+        "package": "com.codeops.plugin.sdk.api",
+        "lines": 29,
+        "types": [
+          {
+            "name": "IPermission",
+            "kind": "interface",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin/sdk/src/main/java/com/codeops/plugin/sdk/api/IPlugin.java",
+        "package": "com.codeops.plugin.sdk.api",
+        "lines": 131,
+        "types": [
+          {
+            "name": "IPlugin",
+            "kind": "interface",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin/sdk/src/main/java/com/codeops/plugin/sdk/api/IPluginBridge.java",
+        "package": "com.codeops.plugin.sdk.api",
+        "lines": 185,
+        "types": [
+          {
+            "name": "IPluginBridge",
+            "kind": "interface",
+            "summary": "The API surface that CodeOps Studio exposes to ALL plugin types."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin/sdk/src/main/java/com/codeops/plugin/sdk/api/IPluginEngine.java",
+        "package": "com.codeops.plugin.sdk.api",
+        "lines": 95,
+        "types": [
+          {
+            "name": "IPluginEngine",
+            "kind": "interface",
+            "summary": "Execution engine contract."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin/sdk/src/main/java/com/codeops/plugin/sdk/api/IPluginLoader.java",
+        "package": "com.codeops.plugin.sdk.api",
+        "lines": 75,
+        "types": [
+          {
+            "name": "IPluginLoader",
+            "kind": "interface",
+            "summary": "Loader contract."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin/sdk/src/main/java/com/codeops/plugin/sdk/exception/PluginException.java",
+        "package": "com.codeops.plugin.sdk.exception",
+        "lines": 80,
+        "types": [
+          {
+            "name": "PluginException",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin/sdk/src/main/java/com/codeops/plugin/sdk/model/BasePlugin.java",
+        "package": "com.codeops.plugin.sdk.model",
+        "lines": 88,
+        "types": [
+          {
+            "name": "BasePlugin",
+            "kind": "record",
+            "summary": "Describes a plugin in the most abstracted way possible"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin/sdk/src/main/java/com/codeops/plugin/sdk/model/BasePluginDescriptor.java",
+        "package": "com.codeops.plugin.sdk.model",
+        "lines": 129,
+        "types": [
+          {
+            "name": "BasePluginDescriptor",
+            "kind": "class",
+            "summary": "Describes the current state of a registred/parsed plugin"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin/sdk/src/main/java/com/codeops/plugin/sdk/model/BasePluginManifest.java",
+        "package": "com.codeops.plugin.sdk.model",
+        "lines": 342,
+        "types": [
+          {
+            "name": "BasePluginManifest",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/plugin/sdk/src/main/java/com/codeops/plugin/sdk/model/BasePluginType.java",
+        "package": "com.codeops.plugin.sdk.model",
+        "lines": 90,
+        "types": [
+          {
+            "name": "BasePluginType",
+            "kind": "enum",
+            "summary": "Plugins are divided into :"
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "modules/share-layout": [
+      {
+        "path": "modules/share-layout/src/main/java/com/eup/libraries/sharelayout/ShareLayout.java",
+        "package": "com.eup.libraries.sharelayout",
+        "lines": 369,
+        "types": [
+          {
+            "name": "ShareLayout",
+            "kind": "class",
+            "summary": "A ShareLayout is a derivative of {@link LinearLayout} that displays information to the user. To"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/share-layout/src/main/java/com/eup/libraries/sharelayout/UiBuilder.java",
+        "package": "com.eup.libraries.sharelayout",
+        "lines": 66,
+        "types": [
+          {
+            "name": "UiBuilder",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "modules/treeview": [
+      {
+        "path": "modules/treeview/src/main/java/com/eup/codeopsstudio/tv/holder/SimpleViewHolder.java",
+        "package": "com.eup.codeopsstudio.tv.holder",
+        "lines": 48,
+        "types": [
+          {
+            "name": "SimpleViewHolder",
+            "kind": "class",
+            "summary": "Created by Bogdan Melnychuk on 2/11/15."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/treeview/src/main/java/com/eup/codeopsstudio/tv/model/TreeNode.java",
+        "package": "com.eup.codeopsstudio.tv.model",
+        "lines": 343,
+        "types": [
+          {
+            "name": "TreeNode",
+            "kind": "class",
+            "summary": "Created by Bogdan Melnychuk on 2/10/15."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/treeview/src/main/java/com/eup/codeopsstudio/tv/view/AndroidTreeView.java",
+        "package": "com.eup.codeopsstudio.tv.view",
+        "lines": 515,
+        "types": [
+          {
+            "name": "AndroidTreeView",
+            "kind": "class",
+            "summary": "Created by Bogdan Melnychuk on 2/10/15."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/treeview/src/main/java/com/eup/codeopsstudio/tv/view/TreeNodeWrapperView.java",
+        "package": "com.eup.codeopsstudio.tv.view",
+        "lines": 79,
+        "types": [
+          {
+            "name": "TreeNodeWrapperView",
+            "kind": "class",
+            "summary": "Created by Bogdan Melnychuk on 2/10/15."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "modules/treeview/src/main/java/com/eup/codeopsstudio/tv/view/TwoDScrollView.java",
+        "package": "com.eup.codeopsstudio.tv.view",
+        "lines": 1150,
+        "types": [
+          {
+            "name": "TwoDScrollView",
+            "kind": "class",
+            "summary": "Layout container for a view hierarchy that can be scrolled by the user, allowing it to be larger"
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "native/bridge": [
+      {
+        "path": "native/bridge/src/main/java/com/github/ojilon/cooda/nativebridge/ArchiveFacade.java",
+        "package": "com.github.ojilon.cooda.nativebridge",
+        "lines": 119,
+        "types": [
+          {
+            "name": "ArchiveFacade",
+            "kind": "class",
+            "summary": "Facade for archive operations."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "native/bridge/src/main/java/com/github/ojilon/cooda/nativebridge/Bridge.java",
+        "package": "com.github.ojilon.cooda.nativebridge",
+        "lines": 105,
+        "types": [
+          {
+            "name": "Bridge",
+            "kind": "class",
+            "summary": "Preferred entry point for the rest of the app when talking to native code."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "native/bridge/src/main/java/com/github/ojilon/cooda/nativebridge/EncodingFacade.java",
+        "package": "com.github.ojilon.cooda.nativebridge",
+        "lines": 137,
+        "types": [
+          {
+            "name": "EncodingFacade",
+            "kind": "class",
+            "summary": "Facade for pure encoding/decoding operations."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "native/bridge/src/main/java/com/github/ojilon/cooda/nativebridge/FileFacade.java",
+        "package": "com.github.ojilon.cooda.nativebridge",
+        "lines": 177,
+        "types": [
+          {
+            "name": "FileFacade",
+            "kind": "class",
+            "summary": "Facade for pure file operations that are candidates for Odin porting."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "native/bridge/src/main/java/com/github/ojilon/cooda/nativebridge/NativeBackend.java",
+        "package": "com.github.ojilon.cooda.nativebridge",
+        "lines": 216,
+        "types": [
+          {
+            "name": "NativeBackend",
+            "kind": "class",
+            "summary": "Lowest-level entry point to the native library."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "native/bridge/src/main/java/com/github/ojilon/cooda/nativebridge/ZipHeuristics.java",
+        "package": "com.github.ojilon.cooda.nativebridge",
+        "lines": 68,
+        "types": [
+          {
+            "name": "ZipHeuristics",
+            "kind": "class",
+            "summary": "Lightweight, side-effect-free helpers for recognising ZIP-like files."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "native/jni/cooda_jni.odin",
+        "package": "native (.odin)",
+        "lines": 289,
+        "types": [],
+        "flags": []
+      },
+      {
+        "path": "native/odin/classifier.odin",
+        "package": "native (.odin)",
+        "lines": 319,
+        "types": [],
+        "flags": []
+      },
+      {
+        "path": "native/odin/cooda_core.odin",
+        "package": "native (.odin)",
+        "lines": 97,
+        "types": [],
+        "flags": []
+      },
+      {
+        "path": "native/odin/encoding.odin",
+        "package": "native (.odin)",
+        "lines": 116,
+        "types": [],
+        "flags": []
+      },
+      {
+        "path": "native/odin/logging.odin",
+        "package": "native (.odin)",
+        "lines": 111,
+        "types": [],
+        "flags": []
+      },
+      {
+        "path": "native/odin/logging_android.odin",
+        "package": "native (.odin)",
+        "lines": 31,
+        "types": [],
+        "flags": []
+      },
+      {
+        "path": "native/odin/tables.odin",
+        "package": "native (.odin)",
+        "lines": 170,
+        "types": [],
+        "flags": []
+      },
+      {
+        "path": "native/odin/time_bridge.odin",
+        "package": "native (.odin)",
+        "lines": 29,
+        "types": [],
+        "flags": []
+      },
+      {
+        "path": "native/odin/versioning.odin",
+        "package": "native (.odin)",
+        "lines": 169,
+        "types": [],
+        "flags": []
+      },
+      {
+        "path": "native/selfcheck/check.odin",
+        "package": "native (.odin)",
+        "lines": 152,
+        "types": [],
+        "flags": []
+      },
+      {
+        "path": "native/build-android.ps1",
+        "package": "native (.ps1)",
+        "lines": 210,
+        "types": [],
+        "flags": []
+      }
+    ],
+    "pane": [
+      {
+        "path": "pane/src/main/java/com/eup/codeopsstudio/pane/EditorPane.java",
+        "package": "com.eup.codeopsstudio.pane",
+        "lines": 111,
+        "types": [
+          {
+            "name": "EditorPane",
+            "kind": "class",
+            "summary": "A pane designed for displaying editable text content."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "pane/src/main/java/com/eup/codeopsstudio/pane/FragmentPane.java",
+        "package": "com.eup.codeopsstudio.pane",
+        "lines": 115,
+        "types": [
+          {
+            "name": "FragmentPane",
+            "kind": "class",
+            "summary": "Represents a pane that hosts a {@link androidx.fragment.app.Fragment} within a {@link"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "pane/src/main/java/com/eup/codeopsstudio/pane/Pane.java",
+        "package": "com.eup.codeopsstudio.pane",
+        "lines": 967,
+        "types": [
+          {
+            "name": "Pane",
+            "kind": "class",
+            "summary": "A dynamic user interface element designed mainly for integration with {@code PaneWindow} to"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "pane/src/main/java/com/eup/codeopsstudio/pane/PaneFactory.java",
+        "package": "com.eup.codeopsstudio.pane",
+        "lines": 125,
+        "types": [
+          {
+            "name": "PaneFactory",
+            "kind": "interface",
+            "summary": "Creates and manages {@link Pane} instances from JSON or Map arguments. Provides type-safe"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "pane/src/main/java/com/eup/codeopsstudio/pane/PaneLayout.java",
+        "package": "com.eup.codeopsstudio.pane",
+        "lines": 80,
+        "types": [
+          {
+            "name": "PaneLayout",
+            "kind": "class",
+            "summary": "A custom FrameLayout designed to host panes or similar content, suitable for use"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "pane/src/main/java/com/eup/codeopsstudio/pane/RandomAccessPane.java",
+        "package": "com.eup.codeopsstudio.pane",
+        "lines": 132,
+        "types": [
+          {
+            "name": "RandomAccessPane",
+            "kind": "class",
+            "summary": "The {@code RandomAccessPane} class represents a {@link Pane} fundamentals."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "pane/src/main/java/com/eup/codeopsstudio/pane/TextPane.java",
+        "package": "com.eup.codeopsstudio.pane",
+        "lines": 118,
+        "types": [
+          {
+            "name": "TextPane",
+            "kind": "class",
+            "summary": "A pane designed for displaying non editable text content within a scrollable view."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "pane/src/main/java/com/eup/codeopsstudio/pane/exception/PaneAccessException.java",
+        "package": "com.eup.codeopsstudio.pane.exception",
+        "lines": 47,
+        "types": [
+          {
+            "name": "PaneAccessException",
+            "kind": "class",
+            "summary": "CodeOps Studio - Code anywhere anytime"
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "plugins/xml-lsp": [
+      {
+        "path": "plugins/xml-lsp/src/main/java/com/eup/codeops/plugin/xml/lsp/MainActivity.java",
+        "package": "com.eup.codeops.plugin.xml.lsp",
+        "lines": 13,
+        "types": [
+          {
+            "name": "MainActivity",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "plugins/xml-lsp/src/main/java/com/eup/codeops/plugin/xml/lsp/ServerApplication.java",
+        "package": "com.eup.codeops.plugin.xml.lsp",
+        "lines": 55,
+        "types": [
+          {
+            "name": "ServerApplication",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": [
+          "android.util.Log",
+          "raw stack trace"
+        ]
+      },
+      {
+        "path": "plugins/xml-lsp/src/main/java/com/eup/codeops/plugin/xml/lsp/XMLIntellisenseProvider.java",
+        "package": "com.eup.codeops.plugin.xml.lsp",
+        "lines": 56,
+        "types": [
+          {
+            "name": "XMLIntellisenseProvider",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": [
+          "android.util.Log"
+        ]
+      },
+      {
+        "path": "plugins/xml-lsp/src/main/java/com/eup/codeops/plugin/xml/lsp/logging/FileLogListener.java",
+        "package": "com.eup.codeops.plugin.xml.lsp.logging",
+        "lines": 90,
+        "types": [
+          {
+            "name": "FileLogListener",
+            "kind": "class",
+            "summary": "An ILog.LogListener that writes all received log messages to a file on a background thread. This"
+          }
+        ],
+        "flags": [
+          "android.util.Log"
+        ]
+      },
+      {
+        "path": "plugins/xml-lsp/src/main/java/com/eup/codeops/plugin/xml/lsp/logging/ILogObserver.java",
+        "package": "com.eup.codeops.plugin.xml.lsp.logging",
+        "lines": 8,
+        "types": [
+          {
+            "name": "ILogObserver",
+            "kind": "interface",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "plugins/xml-lsp/src/main/java/com/eup/codeops/plugin/xml/lsp/logging/LogInterceptor.java",
+        "package": "com.eup.codeops.plugin.xml.lsp.logging",
+        "lines": 213,
+        "types": [
+          {
+            "name": "LogInterceptor",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": [
+          "android.util.Log"
+        ]
+      },
+      {
+        "path": "plugins/xml-lsp/src/main/java/com/eup/codeops/plugin/xml/lsp/logging/LogManager.java",
+        "package": "com.eup.codeops.plugin.xml.lsp.logging",
+        "lines": 61,
+        "types": [
+          {
+            "name": "LogManager",
+            "kind": "class",
+            "summary": ""
+          }
+        ],
+        "flags": []
+      }
+    ],
+    "server": [
+      {
+        "path": "server/src/main/java/com/eup/codeopsstudio/server/LiveServer.java",
+        "package": "com.eup.codeopsstudio.server",
+        "lines": 404,
+        "types": [
+          {
+            "name": "LiveServer",
+            "kind": "class",
+            "summary": "A simple server for previewing and streaming contents."
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "server/src/main/java/com/eup/codeopsstudio/server/MimeTypes.java",
+        "package": "com.eup.codeopsstudio.server",
+        "lines": 134,
+        "types": [
+          {
+            "name": "MimeTypes",
+            "kind": "class",
+            "summary": "Utility class for determining MIME types from files or extensions. Provides a comprehensive"
+          }
+        ],
+        "flags": []
+      },
+      {
+        "path": "server/src/main/java/com/eup/codeopsstudio/server/provider/IPProvider.java",
+        "package": "com.eup.codeopsstudio.server.provider",
+        "lines": 206,
+        "types": [
+          {
+            "name": "IPProvider",
+            "kind": "class",
+            "summary": "Internet-Protocol provider"
+          }
+        ],
+        "flags": []
+      }
+    ]
+  },
+  "legacyPackageReferences": []
+}

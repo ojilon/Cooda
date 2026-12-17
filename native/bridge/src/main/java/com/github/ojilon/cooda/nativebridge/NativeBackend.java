@@ -15,8 +15,11 @@
  *    the path is returned. Never pass big strings or byte arrays through JNI.
  *  - Keep this class as thin as possible. Higher-level orchestration lives in Bridge.
  *
- * Future: the native methods declared here will be implemented by Odin code
- * compiled to a .so under native/odin/, then copied into native/jniLibs/.
+ * The native methods declared here are implemented by Odin code under
+ * native/odin/ and native/jni/, compiled to a .so and copied into
+ * native/jniLibs/. Every public helper falls back to the pure-Java logic in
+ * :modules:logic-core when the library is absent, so behaviour is identical
+ * with and without the native backend.
  */
 
 package com.github.ojilon.cooda.nativebridge;
@@ -107,6 +110,36 @@ public final class NativeBackend {
     static native String nativeArchiveGetType();
 
     // -------------------------------------------------------------------------
+    // Binary classification (mirrors logic-core BinaryClassifier)
+    // -------------------------------------------------------------------------
+
+    /**
+     * Native binary/text classification of a byte sample.
+     * Implemented in native/odin/classifier.odin.
+     */
+    private static native boolean nativeIsBinary(@NonNull byte[] sample, int bytesRead,
+                                                 @NonNull String fileName, boolean strictPolicy);
+
+    // -------------------------------------------------------------------------
+    // Version ordering (mirrors logic-core VersionOrder)
+    // -------------------------------------------------------------------------
+
+    /** Native semantic version comparison; negative, zero or positive. */
+    private static native int nativeVersionCompare(@NonNull String v1, @NonNull String v2);
+
+    // -------------------------------------------------------------------------
+    // Text codec (mirrors logic-core TextCodec base64)
+    // -------------------------------------------------------------------------
+
+    /** Native Base64 encode (padded, unwrapped). */
+    @Nullable
+    private static native String nativeBase64Encode(@Nullable byte[] data);
+
+    /** Native Base64 decode; null on invalid input. */
+    @Nullable
+    private static native byte[] nativeBase64Decode(@Nullable String text);
+
+    // -------------------------------------------------------------------------
     // Public helpers that hide the native / Java dual path
     // -------------------------------------------------------------------------
 
@@ -122,5 +155,61 @@ public final class NativeBackend {
             return isZipCandidateNative(path, mime);
         }
         return ZipHeuristics.isZipCandidate(path, mime);
+    }
+
+    /**
+     * Binary/text classification of a file sample. Uses the native classifier
+     * when available, otherwise the pure-Java {@code BinaryClassifier}.
+     */
+    public static boolean isBinary(@NonNull byte[] sample, int bytesRead,
+                                   @NonNull String fileName, boolean strictPolicy) {
+        if (LOADED) {
+            return nativeIsBinary(sample, bytesRead, fileName, strictPolicy);
+        }
+        return new com.github.ojilon.cooda.logic.binary.BinaryClassifier()
+            .isBinary(sample, bytesRead, fileName, strictPolicy);
+    }
+
+    /**
+     * Semantic version comparison (alpha &lt; beta &lt; rc &lt; pr &lt; stable).
+     * Native when available, otherwise {@code VersionOrder}.
+     */
+    public static int compareVersions(@Nullable String v1, @Nullable String v2) {
+        final String a = v1 != null ? v1 : "";
+        final String b = v2 != null ? v2 : "";
+        if (LOADED) {
+            return nativeVersionCompare(a, b);
+        }
+        return com.github.ojilon.cooda.logic.versioning.VersionOrder.INSTANCE.compare(a, b);
+    }
+
+    /** Base64 encode with native code when available. */
+    @Nullable
+    public static String base64Encode(@Nullable byte[] data) {
+        if (data == null) {
+            return "";
+        }
+        if (LOADED) {
+            String nativeResult = nativeBase64Encode(data);
+            if (nativeResult != null) {
+                return nativeResult;
+            }
+        }
+        return com.github.ojilon.cooda.logic.text.TextCodec.base64Encode2String(data);
+    }
+
+    /** Base64 decode with native code when available; empty array on invalid input. */
+    @NonNull
+    public static byte[] base64Decode(@Nullable String text) {
+        if (text == null) {
+            return new byte[0];
+        }
+        if (LOADED) {
+            byte[] nativeResult = nativeBase64Decode(text);
+            if (nativeResult != null) {
+                return nativeResult;
+            }
+        }
+        return com.github.ojilon.cooda.logic.text.TextCodec.base64Decode(text);
     }
 }

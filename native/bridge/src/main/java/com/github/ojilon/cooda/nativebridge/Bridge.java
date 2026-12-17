@@ -63,6 +63,33 @@ public final class Bridge {
         return NativeBackend.isZipCandidate(pathOrName, mimeType);
     }
 
+    /**
+     * Binary/text classification of a file sample.
+     * Prefers Odin ({@code native/odin/classifier.odin}); falls back to the pure
+     * Java {@code BinaryClassifier} in {@code :modules:logic-core} — same weights
+     * and thresholds in both implementations.
+     */
+    public static boolean isBinary(@NonNull byte[] sample, int bytesRead,
+                                   @NonNull String fileName, boolean strictPolicy) {
+        return NativeBackend.isBinary(sample, bytesRead, fileName, strictPolicy);
+    }
+
+    /** Semantic version comparison (negative / zero / positive). */
+    public static int compareVersions(@Nullable String v1, @Nullable String v2) {
+        return NativeBackend.compareVersions(v1, v2);
+    }
+
+    /** Base64 encode; padded, unwrapped output. */
+    public static String base64Encode(@Nullable byte[] data) {
+        return NativeBackend.base64Encode(data);
+    }
+
+    /** Base64 decode; returns an empty array for invalid input. */
+    @NonNull
+    public static byte[] base64Decode(@Nullable String text) {
+        return NativeBackend.base64Decode(text);
+    }
+
     /*
      * Future methods will follow the pattern:
      *

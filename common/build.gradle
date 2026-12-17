@@ -75,4 +75,6 @@ dependencies {
 
     implementation project(path: ":shared-res")
     implementation project(path: ":modules:ast-core")
+    // Pure-Java logic (no Android types) shared with any JVM-side tool.
+    api project(path: ":modules:logic-core")
 }

@@ -23,5 +23,7 @@ android {
 dependencies {
     // Facades expose and delegate to Java-side common operations.
     api project(path: ":common")
+    // Pure-Java logic shared with the Odin core (fallbacks for every native call).
+    implementation project(path: ":modules:logic-core")
     implementation 'androidx.annotation:annotation:1.8.2'
 }

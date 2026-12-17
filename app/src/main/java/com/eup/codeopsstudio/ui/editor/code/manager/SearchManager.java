@@ -34,7 +34,7 @@ import androidx.appcompat.widget.PopupMenu;
 
 import com.eup.codeopsstudio.R;
 import com.github.ojilon.cooda.common.ILog;
-import com.eup.codeopsstudio.common.util.TextWatcherAdapter;
+import com.github.ojilon.cooda.common.util.TextWatcherAdapter;
 import com.eup.codeopsstudio.databinding.LayoutCodeEditorBinding;
 import com.eup.codeopsstudio.databinding.LayoutReplaceInFileBinding;
 import com.eup.codeopsstudio.util.BaseUtil;

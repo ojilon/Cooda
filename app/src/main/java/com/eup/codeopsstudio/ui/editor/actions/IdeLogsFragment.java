@@ -33,7 +33,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 import com.eup.codeops.bidirectionalllm.BidirectionalLayoutManager;
-import com.eup.codeopsstudio.common.util.RecyclerViewOnScrollListener;
+import com.github.ojilon.cooda.common.util.RecyclerViewOnScrollListener;
 import com.eup.codeopsstudio.databinding.FragmentIdeLogsBinding;
 import com.eup.codeopsstudio.logger.Logger;
 import com.eup.codeopsstudio.logger.adapter.LogAdapter;

@@ -26,6 +26,7 @@ package com.eup.codeopsstudio.models.user;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.eup.codeopsstudio.IdeApplication;
 import com.github.ojilon.cooda.common.Constants;
@@ -73,7 +74,9 @@ public class User {
     }
 
     public String getPreferredDateFormat() {
-        return this.preferredDateFormat;
+        return preferredDateFormat == null || preferredDateFormat.isBlank()
+            ? Constants.DEFAULT_DATE_FORMAT
+            : preferredDateFormat;
     }
 
     /**
@@ -95,10 +98,25 @@ public class User {
         var context = IdeApplication.getGlobalContext();
         var info = new DeviceInfo(context);
         var uniqueID = Wizard.getUserID(context);
-        var userPreferredLocale = new Locale(info.getLocaleLanguage(), info.getLocaleLanguage());
+
+        String language = info.getLocaleLanguage();
+        String country = info.getLocaleCountry();
+        var userPreferredLocale = country == null || country.isEmpty() ? Locale.forLanguageTag(language) : new Locale(language, country);
 
         return new User(uniqueID, Wizard.getInstallUserID(context), info, userPreferredLocale,
             dateFormat);
+    }
+
+    private static Locale localeOf(@Nullable String language, @Nullable String country) {
+        if(language == null || language.isEmpty()){
+            return Locale.getDefault();
+        }
+
+        if(country == null || country.length() != 2){
+            return Locale.forLanguageTag(language);
+        }
+
+        return Locale.forLanguageTag(language + "-" + country.toUpperCase(Locale.ROOT));
     }
 
     public static void registerSession() {
@@ -137,7 +155,7 @@ public class User {
         var context = IdeApplication.getGlobalContext();
         var info = new DeviceInfo(context);
         var uniqueID = Wizard.getUserID(context);
-        var userPreferredLocale = new Locale(info.getLocaleLanguage(), info.getLocaleLanguage());
+        var userPreferredLocale = localeOf(info.getLocaleLanguage(), info.getLocaleCountry());
         return new User(uniqueID, Wizard.getInstallUserID(context), info, userPreferredLocale,
             Constants.DEFAULT_DATE_FORMAT);
     }

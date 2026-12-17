@@ -8,61 +8,74 @@
  * copyright header above. Contributions after the fork are by ojilon.
  *
  * Static utility interface for logging application events using the standard Android
- * {@link android.util.Log} framework.
+ * {@link android.util.Log} framework, backed by the pure-JVM logging core
+ * {@code com.github.ojilon.cooda.logic.logging.CoodaLog} (in
+ * {@code :modules:logic-core}).
  *
- * <p>Package renamed from {@code com.eup.codeopsstudio.common}
- * to {@code com.github.ojilon.cooda.common}.
+ * <h2>What changed (logging redesign)</h2>
+ * <ul>
+ *   <li><b>Errors are never dropped.</b> Previously {@code logInternal()} returned early
+ *       whenever {@code mode(false)} was active (every release build), so logcat, the
+ *       in-app log panel and the log file were all silent. Now WARN and ERROR always
+ *       pass the gate; VERBOSE/DEBUG/INFO still require debug mode.</li>
+ *   <li><b>Stack traces survive.</b> {@code error(tag, msg, throwable)} and
+ *       {@code warning(tag, msg, throwable)} format the full cause chain (common frames
+ *       removed) and append it to the listener message. The old code also did this for
+ *       listeners, but the app's {@code Logger} UI threw the trace away; see Logger.</li>
+ *   <li><b>Origin is recorded.</b> Every listener line now ends with
+ *       {@code (at File.java:line)} pointing to the caller outside the logging classes.</li>
+ *   <li><b>Thread-safety without locks.</b> Timestamp formatting moved to
+ *       {@code java.time.DateTimeFormatter} (immutable) — the old
+ *       {@code android.icu.text.SimpleDateFormat} needed a {@code synchronized} block.</li>
+ * </ul>
+ *
+ * <p>Usage: call the static methods directly, e.g. {@code ILog.info("MyTag", "User logged in");}.
+ * Register {@link LogListener} instances via {@link #addLogListener(LogListener)} to forward
+ * logs to files or UI components.
+ *
+ * @author Etido Peter
+ * @since 1.0.3 beta
  */
-
 package com.github.ojilon.cooda.common;
 
-import android.icu.text.SimpleDateFormat;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import java.util.Date;
+import com.github.ojilon.cooda.logic.logging.CoodaLog;
+import com.github.ojilon.cooda.logic.logging.LogEntry;
+import com.github.ojilon.cooda.logic.logging.LogFormatter;
+import com.github.ojilon.cooda.logic.logging.LogSink;
+
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/**
- * Also known as Interface-Log, this class provides a static utility interface for logging
- * application events using the standard Android {@link android.util.Log} framework.
- *
- * <p>This class enhances the default logging by:
- *
- * <ul>
- *   <li>Offering standard logging methods (verbose, debug, info, warning, error).
- *   <li>Providing the ability to register {@link LogListener} instances to receive formatted log
- *       messages, which include a timestamp, log level, tag, and the message content.
- *   <li>Ensuring thread-safe addition, removal, and notification of listeners.
- * </ul>
- *
- * <p>Usage involves calling the static methods directly, e.g., {@code Logger.info("MyTag", "User
- * logged in");}. Listeners can be added via {@link #addLogListener(LogListener)} to forward logs to
- * other destinations like files or UI components.
- *
- * @author Etido Peter
- * @since 1.0.3 beta
- */
 public final class ILog {
 
     public static final String TAG = "CodeOps-Studio:Logger";
-    private static final SimpleDateFormat DATE_FORMAT;
     private static final List<LogListener> logListeners = new CopyOnWriteArrayList<>();
-    private static boolean isInDebugMode = false;
+
+    /** Pure logging core: gate, origin capture, stack-trace formatting, sinks. */
+    private static final CoodaLog CORE = new CoodaLog(com.github.ojilon.cooda.logic.logging.LogGate.release());
+
+    private static final LogFormatter FORMATTER = new LogFormatter(
+        Constants.DEBUG_LOGS_DATE_FORMAT, java.util.Locale.ROOT, java.time.ZoneId.systemDefault());
 
     static {
-        DATE_FORMAT = new SimpleDateFormat(Constants.DEBUG_LOGS_DATE_FORMAT, Locale.getDefault());
+        // Forward accepted entries to android.util.Log (logcat).
+        CORE.setInterceptor(ILog::logcat);
+        // Fan out to registered LogListeners (file log, in-app panel bridge).
+        CORE.addSink(entriesToListeners());
     }
 
     private ILog() {
         throw new UnsupportedOperationException(
-            "This is a utility class and cannot be " + "instantiated");
+            "This is a utility class and cannot be instantiated");
     }
+
+    // ------------------------------------------------------------------ listeners
 
     public static void addLogListener(@NonNull LogListener listener) {
         if (!logListeners.contains(Objects.requireNonNull(listener))) {
@@ -70,8 +83,43 @@ public final class ILog {
         }
     }
 
+    public static void removeLogListener(@NonNull LogListener listener) {
+        logListeners.remove(Objects.requireNonNull(listener));
+    }
+
     public static void clearLogListeners() {
         logListeners.clear();
+    }
+
+    public static int getLogListenersCount() {
+        return logListeners.size();
+    }
+
+    // ------------------------------------------------------------------ mode
+
+    /**
+     * Switches verbose logging on/off. Even when {@code false} (release build),
+     * WARN and ERROR entries are still logged so failures remain visible in logcat
+     * and in log files.
+     */
+    public static void mode(boolean isInDebugMode) {
+        CORE.setDebugMode(isInDebugMode);
+    }
+
+    /** True when verbose logging is enabled (debug build). */
+    public static boolean isDebugMode() {
+        return CORE.isDebugMode();
+    }
+
+    // ------------------------------------------------------------------ levels
+
+    public static void verbose(@NonNull String tag, @NonNull String msg) {
+        verbose(tag, msg, null);
+    }
+
+    public static void verbose(@NonNull String tag, @NonNull String msg,
+        @Nullable Throwable throwable) {
+        CORE.log(LogEntry.Level.VERBOSE, tag, msg, throwable);
     }
 
     public static void debug(@NonNull String tag, @NonNull String msg) {
@@ -80,20 +128,7 @@ public final class ILog {
 
     public static void debug(@NonNull String tag, @NonNull String msg,
         @Nullable Throwable throwable) {
-        logInternal(Log.DEBUG, tag, msg, throwable);
-    }
-
-    public static void error(@NonNull String tag, @NonNull String msg) {
-        error(tag, msg, null);
-    }
-
-    public static void error(@NonNull String tag, @NonNull String msg,
-        @Nullable Throwable throwable) {
-        logInternal(Log.ERROR, tag, msg, throwable);
-    }
-
-    public static int getLogListenersCount() {
-        return logListeners.size();
+        CORE.log(LogEntry.Level.DEBUG, tag, msg, throwable);
     }
 
     public static void info(@NonNull String tag, @NonNull String msg) {
@@ -102,102 +137,7 @@ public final class ILog {
 
     public static void info(@NonNull String tag, @NonNull String msg,
         @Nullable Throwable throwable) {
-        logInternal(Log.INFO, tag, msg, throwable);
-    }
-
-    public static void mode(boolean isInDebugMode) {
-        ILog.isInDebugMode = isInDebugMode;
-    }
-
-    public static void removeLogListener(@NonNull LogListener listener) {
-        logListeners.remove(Objects.requireNonNull(listener));
-    }
-
-    public static void verbose(@NonNull String tag, @NonNull String msg) {
-        verbose(tag, msg, null);
-    }
-
-    public static void verbose(@NonNull String tag, @NonNull String msg,
-        @Nullable Throwable throwable) {
-        logInternal(Log.VERBOSE, tag, msg, throwable);
-    }
-
-    private static void logInternal(int priority, @NonNull String tag, @NonNull String message,
-        @Nullable Throwable throwable) {
-        if (!isInDebugMode) return;
-
-        String timestamp;
-        synchronized (DATE_FORMAT) {
-            timestamp = DATE_FORMAT.format(new Date());
-        }
-
-        String level = logAndGetPriority(priority, tag, message, throwable);
-        if (!logListeners.isEmpty()) {
-            String messageForListeners = String.format(Locale.ROOT, "[%s] [%s/%s] %s%s",
-                timestamp, level, tag, message, (
-                throwable == null ? "" : "\n" + Log.getStackTraceString(throwable)));
-            try {
-                for (LogListener listener : logListeners) {
-                    listener.onLog(messageForListeners);
-                }
-            } catch (Exception e) {
-                // Catch exceptions from logListeners to prevent one bad listener
-                // from crashing the app or stopping other listeners.
-                Log.e(TAG, "Failure executing LogListener: " + e.getMessage(), e);
-            }
-        }
-    }
-
-    @NonNull
-    private static String logAndGetPriority(int priority, @NonNull String tag,
-        @NonNull String message, @Nullable Throwable throwable) {
-        return switch (priority) {
-            case Log.VERBOSE -> {
-                if (throwable == null) {
-                    Log.v(tag, message);
-                } else {
-                    Log.v(tag, message, throwable);
-                }
-                yield "VERBOSE";
-            }
-            case Log.DEBUG -> {
-                if (throwable == null) {
-                    Log.d(tag, message);
-                } else {
-                    Log.d(tag, message, throwable);
-                }
-                yield "DEBUG";
-            }
-            case Log.INFO -> {
-                if (throwable == null) {
-                    Log.i(tag, message);
-                } else {
-                    Log.i(tag, message, throwable);
-                }
-                yield "INFO";
-            }
-            case Log.WARN -> {
-                if (throwable == null) {
-                    Log.w(tag, message);
-                } else {
-                    Log.w(tag, message, throwable);
-                }
-                yield "WARNING";
-            }
-            case Log.ERROR -> {
-                if (throwable == null) {
-                    Log.e(tag, message);
-                } else {
-                    Log.e(tag, message, throwable);
-                }
-                yield "ERROR";
-            }
-            default -> {
-                Log.w(tag, "Attempted to log with unknown priority " + priority + ": "
-                    + message, throwable);
-                yield "UNKNOWN";
-            }
-        };
+        CORE.log(LogEntry.Level.INFO, tag, msg, throwable);
     }
 
     public static void warning(@NonNull String tag, @NonNull String msg) {
@@ -206,14 +146,78 @@ public final class ILog {
 
     public static void warning(@NonNull String tag, @NonNull String msg,
         @Nullable Throwable throwable) {
-        logInternal(Log.WARN, tag, msg, throwable);
+        CORE.log(LogEntry.Level.WARN, tag, msg, throwable);
+    }
+
+    public static void error(@NonNull String tag, @NonNull String msg) {
+        error(tag, msg, null);
+    }
+
+    public static void error(@NonNull String tag, @NonNull String msg,
+        @Nullable Throwable throwable) {
+        CORE.log(LogEntry.Level.ERROR, tag, msg, throwable);
+    }
+
+    // ------------------------------------------------------------------ internals
+
+    /** Mirrors an accepted entry to android.util.Log. */
+    private static void logcat(LogEntry entry) {
+        String text = entry.origin().isEmpty()
+            ? entry.message()
+            : entry.message() + " (at " + entry.origin() + ")";
+        switch (entry.level()) {
+            case VERBOSE -> logcatVerbose(entry.tag(), text, entry.trace());
+            case DEBUG -> logcatDebug(entry.tag(), text, entry.trace());
+            case INFO -> logcatInfo(entry.tag(), text, entry.trace());
+            case WARN -> logcatWarn(entry.tag(), text, entry.trace());
+            case ERROR -> logcatError(entry.tag(), text, entry.trace());
+        }
+    }
+
+    private static void logcatVerbose(String tag, String text, String trace) {
+        if (trace.isEmpty()) Log.v(tag, text); else Log.v(tag, text + "\n" + trace);
+    }
+
+    private static void logcatDebug(String tag, String text, String trace) {
+        if (trace.isEmpty()) Log.d(tag, text); else Log.d(tag, text + "\n" + trace);
+    }
+
+    private static void logcatInfo(String tag, String text, String trace) {
+        if (trace.isEmpty()) Log.i(tag, text); else Log.i(tag, text + "\n" + trace);
+    }
+
+    private static void logcatWarn(String tag, String text, String trace) {
+        if (trace.isEmpty()) Log.w(tag, text); else Log.w(tag, text + "\n" + trace);
+    }
+
+    private static void logcatError(String tag, String text, String trace) {
+        if (trace.isEmpty()) Log.e(tag, text); else Log.e(tag, text + "\n" + trace);
+    }
+
+    /** Formats each entry once and passes it to every registered listener. */
+    private static LogSink entriesToListeners() {
+        return entry -> {
+            if (logListeners.isEmpty()) {
+                return;
+            }
+            String line = FORMATTER.formatListenerLine(entry);
+            for (LogListener listener : logListeners) {
+                try {
+                    listener.onLog(line);
+                } catch (Exception e) {
+                    // A bad listener must not crash the app or stop other listeners.
+                    Log.e(TAG, "Failure executing LogListener: " + e.getMessage(), e);
+                }
+            }
+        };
     }
 
     public interface LogListener {
         /**
          * Called when the ILog generates a log entry.
          *
-         * @param formattedMessage The complete log message
+         * @param formattedMessage The complete log message, including
+         *     {@code (at File.java:line)} origin and, for errors, the stack trace.
          */
         void onLog(@NonNull String formattedMessage);
     }
