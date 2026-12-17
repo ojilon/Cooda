@@ -57,7 +57,7 @@ _Totals: 278 files · 267 top-level types · 50353 lines across 15 modules._
 | `com.eup.codeopsstudio.git.auth` | `AuthProvider`, `SshAuthProvider`, `UsernamePasswordAuthProvider` | 3 |
 | `com.eup.codeopsstudio.git.listeners` | `CloneListener` | 1 |
 | `com.eup.codeopsstudio.git.task` | `CloneTask`, `GitTask` | 2 |
-| `com.eup.codeopsstudio.logger` | `Logger`, `LogLevel` | 2 |
+| `com.eup.codeopsstudio.logger` | `LogLevel`, `Logger` | 2 |
 | `com.eup.codeopsstudio.logger.adapter` | `LogAdapter` | 1 |
 | `com.eup.codeopsstudio.logger.model` | `LogModel` | 1 |
 | `com.eup.codeopsstudio.models` | `ActionModel`, `ExtensionTable`, `ProgressModel` | 3 |
@@ -139,7 +139,7 @@ _Totals: 278 files · 267 top-level types · 50353 lines across 15 modules._
 | `com.eup.codeops.ast.core.filters` | `Filter`, `RegexFilter` | 2 |
 | `com.eup.codeops.ast.core.node` | `AbstractNode`, `Node`, `TrieNode` | 3 |
 | `com.eup.codeops.ast.core.transversal` | `BFS`, `DFS`, `IExit`, `INext`, `Observer`, `Traversable` | 6 |
-| `com.eup.codeops.ast.core.util` | `TreePrinter`, `TreePrintStyle`, `TreePrintStyles`, `UniqueNameBuilder` | 4 |
+| `com.eup.codeops.ast.core.util` | `TreePrintStyle`, `TreePrintStyles`, `TreePrinter`, `UniqueNameBuilder` | 4 |
 | `com.eup.codeops.ast.core.visitors` | `NodeVisitor` | 1 |
 
 ### `modules/bidirectional-llm` — 2 Java files, 655 lines
