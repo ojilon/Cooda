@@ -298,7 +298,7 @@ public class UriUtils {
     public static void writeStringToDocument(final Context context, final Uri uri,
         final String data, final Charset charset, final boolean append) throws IOException {
 
-        String mode = (append) ? "wa" : " w";
+        String mode = (append) ? "wa" : "w";
 
         try (OutputStream out = context.getContentResolver().openOutputStream(uri, mode)) {
             IOUtils.write(data, out, charset);

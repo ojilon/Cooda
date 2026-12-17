@@ -117,7 +117,7 @@ public class ThemeExporter {
       writer.write(content);
       writer.close();
     } catch (IOException e) {
-      e.printStackTrace();
+        ILog.error(TAG, "ThemeExporter: ", e);
     }
   }
 

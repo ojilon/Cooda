@@ -59,7 +59,13 @@ public class LocalSync implements Sync {
 
         preferences.forEach((key, value) -> {
             ILog.debug("Preferences ", String.format("%s -> %s", key, value));
-            preferencesCache.put(key, value);
+            if (value instanceof Set<?> set) {
+                @SuppressWarnings("unchecked")
+                Set<String> strings = (Set<String>) set;
+                preferencesCache.put(key, new HashSet<>(strings));
+            } else {
+                preferencesCache.put(key, value);
+            }
         });
         return Collections.unmodifiableMap(preferencesCache);
     }
@@ -68,7 +74,9 @@ public class LocalSync implements Sync {
     @Override
     public SharedPreferences restore(@NonNull SharedPreferences prefs,
         @NonNull Map<String, ?> cues) {
-        cues.forEach((key, value) -> writeToEditor(prefs.edit(), key, value));
+        SharedPreferences.Editor editor = prefs.edit();
+        cues.forEach((key, value) -> writeToEditor(editor, key, value));
+        editor.apply();
         return prefs;
     }
 
@@ -77,7 +85,7 @@ public class LocalSync implements Sync {
         ILog.debug("Preferences ", String.format(" Restored: %s -> %s", key, value));
 
         if (value instanceof Boolean o) {
-            editor.putBoolean(key, o).apply();
+            editor.putBoolean(key, o);
         } else if (value instanceof Float o) {
             editor.putFloat(key, o);
         } else if (value instanceof String o) {
@@ -91,12 +99,10 @@ public class LocalSync implements Sync {
             for (Object object : o) {
                 if (object instanceof String s) {
                     set.add(s);
-                    editor.putStringSet(key, set);
                 }
             }
+            editor.putStringSet(key, set);
         }
-
-        editor.apply();
     }
 
     public static LocalSync IO() {

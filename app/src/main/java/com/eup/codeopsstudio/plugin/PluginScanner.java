@@ -199,7 +199,7 @@ public final class PluginScanner {
       try {
         Thread.sleep(1000); // ms
       } catch (InterruptedException e) {
-        e.printStackTrace();
+        ILog.error(TAG, "PluginScanner: ", e);
       }
 
       var connection = new IntellisenseServiceConnection(callback);

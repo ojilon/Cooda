@@ -63,17 +63,6 @@ android {
         // Flag to enable support for the new language APIs
         multiDexEnabled true
 
-        // JNI: ABI filters + CMake args for libcooda_native
-        ndk {
-            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
-        }
-
-        externalNativeBuild {
-            cmake {
-                cppFlags '-std=c++23'
-                arguments '-DANDROID_STL=c++_shared'
-            }
-        }
     }
 
     if (secretsPropertiesFile.exists() && secretsPropertiesFile.text.trim()) {

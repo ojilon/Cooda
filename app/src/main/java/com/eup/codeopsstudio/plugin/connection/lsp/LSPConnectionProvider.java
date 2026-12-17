@@ -1,5 +1,6 @@
 package com.eup.codeopsstudio.plugin.connection.lsp;
 
+import com.github.ojilon.cooda.common.ILog;
 import io.github.rosemoe.sora.lsp.client.connection.StreamConnectionProvider;
 import java.io.IOException;
 import java.io.InputStream;
@@ -10,6 +11,7 @@ import java.net.Socket;
 import java.util.function.Supplier;
 
 public class LSPConnectionProvider implements StreamConnectionProvider {
+  private static final String TAG = "LSPConnectionProvider";
   private static final String DEFAULT_HOST = "127.0.0.1";
 
   private Socket socket;
@@ -73,7 +75,7 @@ public class LSPConnectionProvider implements StreamConnectionProvider {
     try {
       return socket.getInputStream();
     } catch (Exception e) {
-      e.printStackTrace();
+      ILog.error(TAG, "LSPConnectionProvider: ", e);
     }
     return null;
   }
@@ -83,7 +85,7 @@ public class LSPConnectionProvider implements StreamConnectionProvider {
     try {
       return socket.getOutputStream();
     } catch (Exception e) {
-      e.printStackTrace();
+      ILog.error(TAG, "LSPConnectionProvider: ", e);
     }
     return null;
   }
@@ -93,7 +95,7 @@ public class LSPConnectionProvider implements StreamConnectionProvider {
     try {
       socket.close();
     } catch (Exception e) {
-      e.printStackTrace();
+      ILog.error(TAG, "LSPConnectionProvider: ", e);
     } finally {
       closed = true;
     }

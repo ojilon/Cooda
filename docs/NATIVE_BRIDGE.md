@@ -84,9 +84,9 @@ false, so behaviour is identical with and without the library.
   -minimum-os-version:29`, then links the object(s) with the NDK `clang++`
   (`-shared -llog -landroid`) into `native/build/<abi>/libcooda_native.so`
   and copies it to `app/src/main/jniLibs/<abi>/`.
-- CMake is no longer used; `app/build.gradle` keeps only the `ndk.abiFilters`
-  block (the leftover `externalNativeBuild { cmake { … } }` block can be
-  deleted — see `docs/suggestions/06-build-and-ci.md`).
+- CMake is no longer used; `app/build.gradle` has had the `externalNativeBuild { cmake { … } }`
+  block removed. The Odin `.so` is built by `native/build-android.ps1` and packaged via
+  `ndk.abiFilters`.
 - Every native method has a pure-Java fallback in `:modules:logic-core`, so
   the app runs on hosts without the `.so` (unit tests, CI, ABIs not built).
 - Generated data tables (`native/odin/tables.odin`) mirror

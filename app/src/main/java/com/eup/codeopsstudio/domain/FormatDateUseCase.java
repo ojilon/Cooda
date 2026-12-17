@@ -74,8 +74,8 @@ public class FormatDateUseCase {
 
     public FormatDateUseCase(@NonNull String datePattern, @NonNull Locale dateLocale,
         @Nullable String timeZone) {
-        this.pattern = datePattern;
-        this.locale = dateLocale;
+        this.pattern = datePattern; // "this" can be removed, no clash of names
+        this.locale = dateLocale; // "this" can be removed, no clash of names
         this.timeZone = timeZone == null || timeZone.isEmpty() ? null : timeZone;
     }
 
