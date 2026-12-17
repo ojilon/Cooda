@@ -26,7 +26,9 @@ android {
     if (secretsPropertiesFile.exists() && secretsPropertiesFile.text.trim()) {
         signingEnabled = true
         secretsProperties.load(new FileInputStream(secretsPropertiesFile))
-    } else if (System.getenv("KEYSTORE_PASSWORD") != null) {
+    } else if (System.getenv("KEYSTORE_PASSWORD")?.trim() &&
+            System.getenv("KEY_ALIAS")?.trim() &&
+            System.getenv("KEY_PASSWORD")?.trim()) {
         signingEnabled = true
     }
 
