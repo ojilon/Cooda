@@ -63,6 +63,17 @@ android {
         // Flag to enable support for the new language APIs
         multiDexEnabled true
 
+        // JNI: ABI filters for libcooda_native are handled by the splits block below
+        // Build a separate APK per ABI so users can download the one matching their device
+        splits {
+            abi {
+                enable true
+                reset()
+                include 'armeabi-v7a', 'arm64-v8a', 'x86_64'
+                universalApk false
+            }
+        }
+
     }
 
     if (secretsPropertiesFile.exists() && secretsPropertiesFile.text.trim()) {
@@ -126,8 +137,10 @@ androidComponents {
         def apkSuffix = project.findProperty('apkSuffix') ?:
                 (variant.buildType == 'release' ? 'release' : 'dev')
         variant.outputs.each { output ->
+            def abi = output.filters.find { it.filterType.name() == 'ABI' }?.identifier
+            def abiPart = abi ? "-${abi}" : ""
             output.outputFileName.set(
-                    "Cooda-${project.ext.appBaseVersion}-${apkSuffix}-${variant.name}.apk")
+                    "Cooda-${project.ext.appBaseVersion}${abiPart}-${apkSuffix}.apk")
         }
     }
 }

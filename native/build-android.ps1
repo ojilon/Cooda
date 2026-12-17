@@ -1,22 +1,24 @@
 # =============================================================================
 # native/build-android.ps1 — Odin-based Android native build (replaces CMake)
-#
-# Builds libcooda_native.so for Android arm64-v8a using:
+# #
+# Builds libcooda_native.so for Android ABIs using:
 #   * odin build          — for all *.odin sources (Odin packages + C ABI exports)
 #   * NDK clang (clang++) — for linking only (no more .cpp)
-#
+# #
 # Usage (from repo root):
-#   powershell -File native/build-android.ps1
-#
+#   powershell -File native/build-android.ps1 -Abi "arm64-v8a"
+#   powershell -File native/build-android.ps1 -Abi "arm64-v8a,armeabi-v7a,x86,x86_64"
+# #
 # Configuration is read from native/build-android.cfg (gitignored, local only).
 # Fallback order: cfg file → environment variable → hardcoded default.
-#
-# Output:
-#   native/build/arm64-v8a/libcooda_native.so
+# #
+# Output per ABI:
+#   native/build/<abi>/libcooda_native.so
+#   copied to app/src/main/jniLibs/<abi>/libcooda_native.so
 # =============================================================================
 
 param(
-    [string]$Abi = "arm64-v8a",
+    [string]$Abi = "arm64-v8a,armeabi-v7a,x86_64",
     [int]$MinApi = 29,
     [string]$BuildDir = "native/build"
 )
@@ -60,6 +62,9 @@ if ($PSBoundParameters.ContainsKey("Abi") -eq $false -and $CfgAbi) {
 if ($PSBoundParameters.ContainsKey("MinApi") -eq $false -and $CfgMinApi) {
     $MinApi = [int]$CfgMinApi
 }
+
+# Parse comma-separated ABI list
+$Abis = $Abi.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" }
 
 # --------------------------------------------------
 # 1. Tools
@@ -112,98 +117,114 @@ foreach ($Tool in @($Clang, $ClangPP)) {
 $Root = (Get-Location).Path
 $Native = Join-Path $Root "native"
 
-$ObjDir = Join-Path $BuildDir "obj"
-$OutDir = Join-Path $BuildDir $Abi
-
-New-Item -ItemType Directory -Force -Path $ObjDir, $OutDir | Out-Null
-
-$ObjDir = (Resolve-Path $ObjDir).Path
-$OutDir = (Resolve-Path $OutDir).Path
-
-$Output = Join-Path $OutDir "libcooda_native.so"
-
-# Clean previous objects
-Get-ChildItem $ObjDir -Filter "*.o" -File | Remove-Item -Force -ErrorAction SilentlyContinue
+# Map ABI → (Odin target, Clang target)
+function Get-AbiTargets($abi) {
+    switch ($abi) {
+        "arm64-v8a" { return @{ odin = "linux_arm64"; clang = "aarch64-linux-android$MinApi" } }
+        "armeabi-v7a" { return @{ odin = "linux_arm32"; clang = "arm-linux-androideabi$MinApi" } }
+        "x86_64" { return @{ odin = "linux_amd64"; clang = "x86_64-linux-android$MinApi" } }
+        default { throw "Unsupported ABI: $abi" }
+    }
+}
 
 # --------------------------------------------------
-# 3. Odin compilation
+# 3. Build each ABI
 # --------------------------------------------------
 
-Write-Host "`n[1/3] Building Odin..."
+foreach ($SingleAbi in $Abis) {
+    $targets = Get-AbiTargets -abi $SingleAbi
+    $OdinTarget = $targets.odin
+    $ClangTarget = $targets.clang
 
-# odin.exe must run from its own directory (LLVM loads relative resources).
-Push-Location $OdinDir
-try {
-    $OdinArgs = @(
-        "build",
-        "$Native/jni",
-        "-build-mode:obj",
-        "-target:linux_arm64",
-        "-subtarget:android",
-        "-reloc-mode:pic",
-        "-no-entry-point",
-        "-out:$ObjDir/cooda_native"
+    $ObjDir = Join-Path $BuildDir "obj_$SingleAbi"
+    $OutDir = Join-Path $BuildDir $SingleAbi
+
+    New-Item -ItemType Directory -Force -Path $ObjDir, $OutDir | Out-Null
+
+    $ObjDir = (Resolve-Path $ObjDir).Path
+    $OutDir = (Resolve-Path $OutDir).Path
+
+    $Output = Join-Path $OutDir "libcooda_native.so"
+
+    # Clean previous objects
+    Get-ChildItem $ObjDir -Filter "*.o" -File | Remove-Item -Force -ErrorAction SilentlyContinue
+
+    # --------------------------------------------------
+    # 3a. Odin compilation
+    # --------------------------------------------------
+
+    Write-Host "`n=== Building Odin for $SingleAbi ==="
+    Write-Host "[1/3] Building Odin..."
+
+    Push-Location $OdinDir
+    try {
+        $OdinArgs = @(
+            "build",
+            "$Native/jni",
+            "-build-mode:obj",
+            "-target:$OdinTarget",
+            "-subtarget:android",
+            "-reloc-mode:pic",
+            "-no-entry-point",
+            "-out:$ObjDir/cooda_native"
+        )
+        $OdinCmdLine = $OdinArgs -join ' '
+        Write-Host "  odin $OdinCmdLine"
+        cmd /c "odin $OdinCmdLine" 2>&1
+    }
+    finally {
+        Pop-Location
+    }
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Odin compilation failed for $SingleAbi."
+    }
+
+    $OdinObjects = @(
+        Get-ChildItem $ObjDir -File | Where-Object { $_.Name -like "cooda_native*.o" }
     )
-    $OdinCmdLine = $OdinArgs -join ' '
-    Write-Host "  odin $OdinCmdLine"
-    cmd /c "odin $OdinCmdLine" 2>&1
+
+    if ($OdinObjects.Count -eq 0) {
+        throw "Odin produced no object files for $SingleAbi."
+    }
+
+    # --------------------------------------------------
+    # 3b. Link shared library
+    # --------------------------------------------------
+
+    Write-Host "[2/2] Linking shared library for $SingleAbi..."
+
+    $Sysroot = Join-Path $Ndk "toolchains\llvm\prebuilt\windows-x86_64\sysroot"
+
+    $ObjectPaths = $OdinObjects | ForEach-Object { $_.FullName }
+
+    & $ClangPP `
+        -shared `
+        -target $ClangTarget `
+        "--sysroot=$Sysroot" `
+        -o $Output `
+        $ObjectPaths `
+        -llog `
+        -landroid
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Shared library linking failed for $SingleAbi."
+    }
+
+    # --------------------------------------------------
+    # 3c. Copy .so to Gradle jniLibs
+    # --------------------------------------------------
+
+    $JniLibsDir = Join-Path (Resolve-Path "app/src/main") "jniLibs/$SingleAbi"
+    if (-not (Test-Path $JniLibsDir)) {
+        New-Item -ItemType Directory -Force -Path $JniLibsDir | Out-Null
+    }
+    Get-ChildItem -Path $JniLibsDir -Filter "lib*cooda*.so" -ErrorAction SilentlyContinue | Remove-Item -Force
+    $DestSo = Join-Path $JniLibsDir "libcooda_native.so"
+    Copy-Item -Path $Output -Destination $DestSo -Force
+    Write-Host "Copied .so to: $DestSo"
 }
-finally {
-    Pop-Location
-}
-
-if ($LASTEXITCODE -ne 0) {
-    throw "Odin compilation failed."
-}
-
-$OdinObjects = @(
-    Get-ChildItem $ObjDir -File | Where-Object { $_.Name -like "cooda_native*.o" }
-)
-
-if ($OdinObjects.Count -eq 0) {
-    throw "Odin produced no object files."
-}
-
-# --------------------------------------------------
-# 4. Link shared library
-# --------------------------------------------------
-
-Write-Host "`n[2/2] Linking shared library..."
-
-$Sysroot = Join-Path $Ndk "toolchains\llvm\prebuilt\windows-x86_64\sysroot"
-
-$ObjectPaths = $OdinObjects | ForEach-Object { $_.FullName }
-
-& $ClangPP `
-    -shared `
-    -target "aarch64-linux-android$MinApi" `
-    "--sysroot=$Sysroot" `
-    -o $Output `
-    $ObjectPaths `
-    -llog `
-    -landroid
-
-if ($LASTEXITCODE -ne 0) {
-    throw "Shared library linking failed."
-}
-
-# --------------------------------------------------
-# 3. Copy .so to Gradle jniLibs (for APK packaging)
-# --------------------------------------------------
-
-$JniLibsDir = Join-Path (Resolve-Path "app/src/main") "jniLibs/$Abi"
-if (-not (Test-Path $JniLibsDir)) {
-    New-Item -ItemType Directory -Force -Path $JniLibsDir | Out-Null
-}
-# Remove any stale variants
-Get-ChildItem -Path $JniLibsDir -Filter "lib*cooda*.so" -ErrorAction SilentlyContinue | Remove-Item -Force
-$DestSo = Join-Path $JniLibsDir "libcooda_native.so"
-Copy-Item -Path $Output -Destination $DestSo -Force
-Write-Host "Copied .so to: $DestSo"
 
 Write-Host "`n=================================="
-Write-Host "Build successful"
-Write-Host "ABI:    $Abi"
-Write-Host "Output: $Output"
-Write-Host "Copied to: $DestSo"
+Write-Host "Build successful for all ABIs: $Abis"
 Write-Host "=================================="
