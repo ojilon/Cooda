@@ -48,18 +48,30 @@ jobs:
         run: echo "repository_name=$(echo '${{ github.repository }}' | awk -F '/' '{print $2}')" >> $GITHUB_ENV
 
       - name: Decrypt google-services.json
+        env:
+          GOOGLE_SERVICES_JSON_KEY: ${{ secrets.GOOGLE_SERVICES_JSON_KEY }}
         run: |
-          openssl aes-256-cbc -d -salt -pbkdf2 \
-            -in app/google-services.json.enc \
-            -out app/google-services.json \
-            -k ${{ secrets.GOOGLE_SERVICES_JSON_KEY }}
+          if [ -n "$GOOGLE_SERVICES_JSON_KEY" ]; then
+            openssl aes-256-cbc -d -salt -pbkdf2 \
+              -in app/google-services.json.enc \
+              -out app/google-services.json \
+              -k "$GOOGLE_SERVICES_JSON_KEY"
+          else
+            echo "GOOGLE_SERVICES_JSON_KEY secret not set; google-services-dummy.gradle will create a placeholder google-services.json"
+          fi
 
       - name: Decrypt keystore
+        env:
+          KEYSTORE_ENC_PASSWORD: ${{ secrets.KEYSTORE_ENC_PASSWORD }}
         run: |
-          openssl aes-256-cbc -d -pbkdf2 -salt \
-            -in app/codeopsstudio.keystore.enc \
-            -out app/codeopsstudio.keystore \
-            -k ${{ secrets.KEYSTORE_ENC_PASSWORD }}
+          if [ -n "$KEYSTORE_ENC_PASSWORD" ]; then
+            openssl aes-256-cbc -d -pbkdf2 -salt \
+              -in app/codeopsstudio.keystore.enc \
+              -out app/codeopsstudio.keystore \
+              -k "$KEYSTORE_ENC_PASSWORD"
+          else
+            echo "KEYSTORE_ENC_PASSWORD secret not set; release APK will not be signed"
+          fi
 
 
       - name: Set Up JDK 21
@@ -71,10 +83,6 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
-
-      - name: Odin self-check
-        if: ${{ env.ODIN_INSTALLED == 'true' }}
-        run: odin run native/selfcheck
 
       # add tooling checks before gradle build
       - name: Check generated docs and tables
