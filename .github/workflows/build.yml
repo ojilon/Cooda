@@ -72,6 +72,12 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
 
+      # add tooling checks before gradle build
+      - name: Check generated docs and tables
+        run: |
+          python3 tools/gen_odin_tables.py --check
+          python3 tools/map_sources.py --check
+
       - name: Grant Permissions for Gradle
         run: chmod +x ./gradlew
 
