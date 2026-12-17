@@ -26,14 +26,20 @@ android {
     if (secretsPropertiesFile.exists() && secretsPropertiesFile.text.trim()) {
         signingEnabled = true
         secretsProperties.load(new FileInputStream(secretsPropertiesFile))
-    } else if (System.getenv("KEYSTORE_PASSWORD") != null) {
+    } else if (System.getenv("KEYSTORE_PASSWORD")?.trim() &&
+            System.getenv("KEY_ALIAS")?.trim() &&
+            System.getenv("KEY_PASSWORD")?.trim()) {
         signingEnabled = true
     }
+
+    def keystorePath = System.getenv("KEYSTORE_FILE")?.trim() ?:
+            secretsProperties['KEYSTORE_FILE']?.trim() ?:
+            "app/codeopsstudio.keystore"
 
     // Plugin APK may be signed using same signature as the host application
     signingConfigs {
         global {
-            storeFile rootProject.file("app/codeopsstudio.keystore")
+            storeFile rootProject.file(keystorePath)
             keyAlias System.getenv("KEY_ALIAS") ?: secretsProperties['KEY_ALIAS']
             keyPassword System.getenv("KEY_PASSWORD") ?: secretsProperties['KEY_PASSWORD']
             storePassword System.getenv("KEYSTORE_PASSWORD") ?: secretsProperties['STORE_PASSWORD']

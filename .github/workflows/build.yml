@@ -3,6 +3,8 @@ name: Build CI
 env:
   main_project_module: app
   playstore_name: CodeOps Studio
+  ODIN_VERSION: dev-2026-12
+  NDK_VERSION: 30.0.16248370
   KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
   KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
   KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
@@ -11,14 +13,14 @@ env:
 on:
 
   push:
-    branches: [ "main", "dev" ]
+    branches: [ "main"] # branches that trigger the action on pushing
     paths-ignore:
       - '**.md'
       - '**.txt'
       - 'docs/**'
       - 'images/**'
   pull_request:
-    branches: [ "dev" ]
+    branches: [ "main" ] # <- when targetting main
     
   # Allows this workflow run manually from the Actions tab
   workflow_dispatch:
@@ -48,19 +50,58 @@ jobs:
         run: echo "repository_name=$(echo '${{ github.repository }}' | awk -F '/' '{print $2}')" >> $GITHUB_ENV
 
       - name: Decrypt google-services.json
+        env:
+          GOOGLE_SERVICES_JSON_KEY: ${{ secrets.GOOGLE_SERVICES_JSON_KEY }}
         run: |
-          openssl aes-256-cbc -d -salt -pbkdf2 \
-            -in app/google-services.json.enc \
-            -out app/google-services.json \
-            -k ${{ secrets.GOOGLE_SERVICES_JSON_KEY }}
+          if [ -n "$GOOGLE_SERVICES_JSON_KEY" ]; then
+            openssl aes-256-cbc -d -salt -pbkdf2 \
+              -in app/google-services.json.enc \
+              -out app/google-services.json \
+              -k "$GOOGLE_SERVICES_JSON_KEY"
+          else
+            echo "GOOGLE_SERVICES_JSON_KEY secret not set; google-services-dummy.gradle will create a placeholder google-services.json"
+          fi
 
       - name: Decrypt keystore
+        env:
+          KEYSTORE_ENC_PASSWORD: ${{ secrets.KEYSTORE_ENC_PASSWORD }}
         run: |
-          openssl aes-256-cbc -d -pbkdf2 -salt \
-            -in app/codeopsstudio.keystore.enc \
-            -out app/codeopsstudio.keystore \
-            -k ${{ secrets.KEYSTORE_ENC_PASSWORD }}
+          if [ -n "$KEYSTORE_ENC_PASSWORD" ]; then
+            openssl aes-256-cbc -d -pbkdf2 -salt \
+              -in app/codeopsstudio.keystore.enc \
+              -out app/codeopsstudio.keystore \
+              -k "$KEYSTORE_ENC_PASSWORD"
+          else
+            echo "KEYSTORE_ENC_PASSWORD secret not set; release APK will not be signed"
+          fi
 
+
+      - name: Install Android NDK r30
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          fi
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install "ndk;${NDK_VERSION}"
+          echo "ANDROID_NDK_HOME=$SDK_ROOT/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Install Odin ${{ env.ODIN_VERSION }}
+        run: |
+          mkdir -p "$HOME/odin"
+          curl -fsSL "https://github.com/odin-lang/Odin/releases/download/${ODIN_VERSION}/odin-linux-amd64-${ODIN_VERSION}.tar.gz" \
+            | tar -xz -C "$HOME/odin" --strip-components=1
+          echo "$HOME/odin" >> "$GITHUB_PATH"
+          "$HOME/odin/odin" version
+
+      - name: Odin self-check
+        run: odin run native/selfcheck
+
+      - name: Build native libraries (all ABIs)
+        run: |
+          chmod +x native/build-android.sh
+          ./native/build-android.sh
 
       - name: Set Up JDK 21
         uses: actions/setup-java@v4
@@ -72,12 +113,18 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
 
+      # add tooling checks before gradle build
+      - name: Check generated docs and tables
+        run: |
+          python3 tools/gen_odin_tables.py --check
+          python3 tools/map_sources.py --check
+
       - name: Grant Permissions for Gradle
         run: chmod +x ./gradlew
 
-        # Run Tests Build
-        # - name: Run gradle tests
-        # run: ./gradlew test
+      # Run Tests Build
+      - name: Run gradle tests
+        run: ./gradlew test
 
         # Run Build Project
         # - name: Build gradle project
@@ -86,37 +133,60 @@ jobs:
       # Extract versionName from Gradle.
       - name: Extract versionName from Gradle
         run: |
-          VERSION_NAME=$(./gradlew printVersion --quiet | grep VERSION_NAME | cut -d '=' -f2)
+          VERSION_NAME=$(./gradlew printVersion --quiet | grep '^RELEASE_VERSION_NAME=' | cut -d '=' -f2)
           echo "VERSION_NAME=$VERSION_NAME" >> $GITHUB_ENV
 
 
-      # Create APK Debug
+      # Create APK Debug (one split APK per ABI)
       - name: Build apk debug project (APK) - ${{ env.main_project_module }} module
         run: ./gradlew assembleDebug
 
-      # Create APK Release
+      # Create APK Release (one split APK per ABI)
       - name: Build apk release project (APK) - ${{ env.main_project_module }} module
-        run: ./gradlew assemble
+        run: ./gradlew assembleRelease
 
       # Create Bundle AAB Release
       # Noted for main module build [main_project_module]:bundleRelease
       - name: Build app bundle release (AAB) - ${{ env.main_project_module }} module
         run: ./gradlew ${{ env.main_project_module }}:bundleRelease
 
-      # Upload Artifact Build
-      # Noted For Output [main_project_module]/build/outputs/apk/debug/
-      - name: Upload APK Debug - ${{ env.repository_name }}
+      # Upload Artifact Build — one artifact per ABI so each device can download
+      # the exact APK matching its CPU architecture.
+      - name: Upload APK Debug arm64-v8a
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.date_today }} - ${{ env.playstore_name }} - ${{ env.repository_name }} - APK(s) debug - ${{ env.VERSION_NAME }}
-          path: ${{ env.main_project_module }}/build/outputs/apk/debug/
+          name: ${{ env.date_today }} - ${{ env.playstore_name }} - APK debug arm64-v8a - ${{ env.VERSION_NAME }}
+          path: ${{ env.main_project_module }}/build/outputs/apk/debug/*arm64-v8a*.apk
 
-      # Noted For Output [main_project_module]/build/outputs/apk/release/
-      - name: Upload APK Release - ${{ env.repository_name }}
+      - name: Upload APK Debug armeabi-v7a
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.date_today }} - ${{ env.playstore_name }} - ${{ env.repository_name }} - APK(s) release - ${{ env.VERSION_NAME }}
-          path: ${{ env.main_project_module }}/build/outputs/apk/release/
+          name: ${{ env.date_today }} - ${{ env.playstore_name }} - APK debug armeabi-v7a - ${{ env.VERSION_NAME }}
+          path: ${{ env.main_project_module }}/build/outputs/apk/debug/*armeabi-v7a*.apk
+
+      - name: Upload APK Debug x86_64
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.date_today }} - ${{ env.playstore_name }} - APK debug x86_64 - ${{ env.VERSION_NAME }}
+          path: ${{ env.main_project_module }}/build/outputs/apk/debug/*x86_64*.apk
+
+      - name: Upload APK Release arm64-v8a
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.date_today }} - ${{ env.playstore_name }} - APK release arm64-v8a - ${{ env.VERSION_NAME }}
+          path: ${{ env.main_project_module }}/build/outputs/apk/release/*arm64-v8a*.apk
+
+      - name: Upload APK Release armeabi-v7a
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.date_today }} - ${{ env.playstore_name }} - APK release armeabi-v7a - ${{ env.VERSION_NAME }}
+          path: ${{ env.main_project_module }}/build/outputs/apk/release/*armeabi-v7a*.apk
+
+      - name: Upload APK Release x86_64
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.date_today }} - ${{ env.playstore_name }} - APK release x86_64 - ${{ env.VERSION_NAME }}
+          path: ${{ env.main_project_module }}/build/outputs/apk/release/*x86_64*.apk
 
       # Noted For Output [main_project_module]/build/outputs/bundle/release/
       - name: Upload AAB (App Bundle) Release - ${{ env.repository_name }}

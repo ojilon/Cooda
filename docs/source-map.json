@@ -407,7 +407,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/models/user/User.java",
         "package": "com.eup.codeopsstudio.models.user",
-        "lines": 146,
+        "lines": 164,
         "types": [
           {
             "name": "User",
@@ -675,9 +675,7 @@
             "summary": ""
           }
         ],
-        "flags": [
-          "raw stack trace"
-        ]
+        "flags": []
       },
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/plugin/connection/intellisense/UnifiedLanguageProvider.java",
@@ -695,7 +693,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/plugin/connection/lsp/LSPConnectionProvider.java",
         "package": "com.eup.codeopsstudio.plugin.connection.lsp",
-        "lines": 102,
+        "lines": 104,
         "types": [
           {
             "name": "LSPConnectionProvider",
@@ -703,9 +701,7 @@
             "summary": ""
           }
         ],
-        "flags": [
-          "raw stack trace"
-        ]
+        "flags": []
       },
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/service/BackgroundMessagingService.java",
@@ -1667,9 +1663,7 @@
             "summary": "Utility class responsible for extracting Material Design 3 (M3) theme colors at runtime and"
           }
         ],
-        "flags": [
-          "raw stack trace"
-        ]
+        "flags": []
       },
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/util/UninstallDialogFragment.java",
@@ -2217,7 +2211,7 @@
       {
         "path": "common/src/main/java/com/github/ojilon/cooda/common/sync/LocalSync.java",
         "package": "com.github.ojilon.cooda.common.sync",
-        "lines": 105,
+        "lines": 111,
         "types": [
           {
             "name": "LocalSync",
@@ -2256,7 +2250,7 @@
       {
         "path": "common/src/main/java/com/github/ojilon/cooda/common/util/FileUriMediator.java",
         "package": "com.github.ojilon.cooda.common.util",
-        "lines": 516,
+        "lines": 521,
         "types": [
           {
             "name": "FileUriMediator",
@@ -3285,7 +3279,7 @@
       {
         "path": "native/jni/cooda_jni.odin",
         "package": "native (.odin)",
-        "lines": 289,
+        "lines": 290,
         "types": [],
         "flags": []
       },
@@ -3306,14 +3300,14 @@
       {
         "path": "native/odin/encoding.odin",
         "package": "native (.odin)",
-        "lines": 116,
+        "lines": 182,
         "types": [],
         "flags": []
       },
       {
         "path": "native/odin/logging.odin",
         "package": "native (.odin)",
-        "lines": 111,
+        "lines": 114,
         "types": [],
         "flags": []
       },
@@ -3355,7 +3349,7 @@
       {
         "path": "native/build-android.ps1",
         "package": "native (.ps1)",
-        "lines": 210,
+        "lines": 237,
         "types": [],
         "flags": []
       }

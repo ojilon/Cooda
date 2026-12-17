@@ -251,7 +251,7 @@ def scan_module(module_root: str) -> list[FileInfo]:
     result: list[FileInfo] = []
     if not base.exists():
         return result
-    for path in sorted(base.rglob("*.java")):
+    for path in sorted(base.rglob("*.java"), key=lambda p: p.relative_to(ROOT).as_posix()):
         posix = path.as_posix()
         if "/build/" in posix or "/test/" in posix or "/androidTest/" in posix:
             continue
@@ -284,7 +284,8 @@ def scan_module(module_root: str) -> list[FileInfo]:
 def scan_native() -> list[FileInfo]:
     result: list[FileInfo] = []
     for ext in ("*.odin", "*.ps1"):
-        for path in sorted((ROOT / "native").rglob(ext)):
+        for path in sorted((ROOT / "native").rglob(ext),
+                           key=lambda p: p.relative_to(ROOT).as_posix()):
             if "/build/" in path.as_posix():
                 continue
             source = path.read_text(encoding="utf-8", errors="replace")
@@ -307,7 +308,7 @@ def legacy_package_hits() -> list[str]:
     """
     hits: list[str] = []
     pattern = re.compile(r"\bcom\.eup\.codeopsstudio\.common\b")
-    for path in sorted(ROOT.rglob("*.java")):
+    for path in sorted(ROOT.rglob("*.java"), key=lambda p: p.relative_to(ROOT).as_posix()):
         posix = path.as_posix()
         if "/build/" in posix or "/.git/" in posix:
             continue
@@ -476,8 +477,8 @@ def main() -> int:
         print("source map is up to date")
         return 0
 
-    DOC_MD.write_text(markdown, encoding="utf-8")
-    DOC_JSON.write_text(json_text, encoding="utf-8")
+    DOC_MD.write_text(markdown, encoding="utf-8", newline="\n")
+    DOC_JSON.write_text(json_text, encoding="utf-8", newline="\n")
     print(f"wrote {DOC_MD.relative_to(ROOT)} and {DOC_JSON.relative_to(ROOT)}")
     return 0
 

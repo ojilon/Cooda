@@ -145,8 +145,8 @@ project.ext {
     def gitHash = getGitCommitHash(project)
     def gitCommitCount = getGitCommitCount(project)
 
-    def baseVersion = "0.1.0"
-    def suffix = "dev"
+    def baseVersion = "0.3.0"
+    def suffix = project.findProperty('versionSuffix') ?: "dev"
     def debugVersionParts = [baseVersion]
 
     if (suffix && !suffix.isEmpty()) {

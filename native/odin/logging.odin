@@ -83,12 +83,15 @@ format_line :: proc(b: ^strings.Builder, level: LogLevel, tag, message: string,
 	}
 }
 
+@(private = "file")
+COODA_NATIVE_STDERR :: #config(COODA_NATIVE_STDERR, false)
+
 // Writes a preformatted line to logcat on Android, or stderr when the
 // COODA_NATIVE_STDERR define is set on a host build.
 _raw_log :: proc(level: LogLevel, tag: string, text: string) {
 	when ODIN_OS == .Linux && ODIN_PLATFORM_SUBTARGET == .Android {
 		android_log_write(level, tag, text)
-	} else when defined(COODA_NATIVE_STDERR) {
+	} else when COODA_NATIVE_STDERR {
 		fmt.eprintfln("[%s/%s] %s", level_label(level), tag, text)
 	} else {
 		_ = level
