@@ -14,6 +14,7 @@ package cooda_core
 import "core:encoding/base64"
 import "core:strings"
 import "core:mem"
+import "core:unicode/utf8"
 
 // Base64 decodes into a newly allocated byte slice.
 // Tolerates missing trailing padding and surrounding whitespace (like
@@ -58,47 +59,112 @@ base64_encode :: proc(data: []byte, allocator := context.allocator) -> string {
 	return encoded
 }
 
-// Encodes each byte as 8 binary digits separated by spaces ("hi" → "1101000 1101001").
+// Encodes each UTF-16 code unit as binary digits separated by spaces ("hi" → "1101000 1101001").
 // Mirrors TextCodec.binaryEncode(String).
+@(private = "file")
+write_utf16_unit_binary :: proc(b: ^strings.Builder, unit: u16) {
+	// Minimal binary representation without leading zeros, matching
+	// Java's Integer.toBinaryString(char) (zero still encodes as "0").
+	if unit == 0 {
+		strings.write_byte(b, '0')
+		return
+	}
+	started := false
+	for bit := 15; bit >= 0; bit -= 1 {
+		if ((unit >> uint(bit)) & 1) != 0 {
+			started = true
+		}
+		if started {
+			strings.write_byte(b, '1' if ((unit >> uint(bit)) & 1) != 0 else '0')
+		}
+	}
+}
+
+@(private = "file")
+write_rune_utf8 :: proc(b: ^strings.Builder, r: rune) {
+	buf, size := utf8.encode_rune(r)
+	for i in 0..<size {
+		strings.write_byte(b, buf[i])
+	}
+}
+
+// Encodes each UTF-16 code unit as its binary digits separated by spaces
+// ("hi" -> "1101000 1101001"). Mirrors TextCodec.binaryEncode(String).
 binary_encode :: proc(input: string, allocator := context.allocator) -> string {
 	b := strings.builder_make(allocator)
-	for i in 0..<len(input) {
-		if i > 0 {
-			strings.write_byte(&b, ' ')
+	first := true
+	i := 0
+	for i < len(input) {
+		r, size := utf8.decode_rune_in_string(input[i:])
+		if size <= 0 {
+			size = 1
 		}
-		v := input[i]
-		for bit := 7; bit >= 0; bit -= 1 {
-			if (v & (1 << uint(bit))) != 0 {
-				strings.write_byte(&b, '1')
-			} else {
-				strings.write_byte(&b, '0')
+		i += size
+		if r <= 0xFFFF {
+			if !first {
+				strings.write_byte(&b, ' ')
 			}
+			first = false
+			write_utf16_unit_binary(&b, u16(r))
+		} else {
+			// Non-BMP rune -> UTF-16 surrogate pair (two Java chars).
+			v := u32(r) - 0x10000
+			hi := u16(0xD800 + (v >> 10))
+			lo := u16(0xDC00 + (v & 0x3FF))
+			if !first {
+				strings.write_byte(&b, ' ')
+			}
+			first = false
+			write_utf16_unit_binary(&b, hi)
+			strings.write_byte(&b, ' ')
+			write_utf16_unit_binary(&b, lo)
 		}
 	}
 	return strings.to_string(b)
 }
 
-// Decodes space-separated 8-bit groups back into bytes.
-// Stops at invalid input and returns what was decoded so far.
+// Decodes space-separated binary groups (each group is one UTF-16 code unit)
+// back into a UTF-8 string. Stops at invalid input.
 binary_decode :: proc(input: string, allocator := context.allocator) -> string {
 	b := strings.builder_make(allocator)
-	acc := 0
-	bits := 0
-	for i in 0..<len(input) {
-		c := input[i]
-		if c == ' ' || c == '\t' || c == '\n' || c == '\r' {
-			continue
+	pending_hi := -1
+	i := 0
+	n := len(input)
+	for i < n {
+		for i < n && (input[i] == ' ' || input[i] == '\t' || input[i] == '\n' || input[i] == '\r') {
+			i += 1
 		}
-		if c != '0' && c != '1' {
+		if i >= n {
 			break
 		}
-		acc = (acc << 1) | (1 if c == '1' else 0)
-		bits += 1
-		if bits == 8 {
-			strings.write_byte(&b, byte(acc))
-			acc = 0
-			bits = 0
+		if input[i] != '0' && input[i] != '1' {
+			break
 		}
+		acc := 0
+		for i < n && (input[i] == '0' || input[i] == '1') {
+			acc = (acc << 1) | (1 if input[i] == '1' else 0)
+			i += 1
+		}
+		unit := u16(acc & 0xFFFF)
+		if unit >= 0xD800 && unit <= 0xDBFF {
+			if pending_hi >= 0 {
+				write_rune_utf8(&b, utf8.RUNE_ERROR)
+			}
+			pending_hi = int(unit)
+		} else if unit >= 0xDC00 && unit <= 0xDFFF && pending_hi >= 0 {
+			r := rune(0x10000 + ((pending_hi - 0xD800) << 10) + (int(unit) - 0xDC00))
+			write_rune_utf8(&b, r)
+			pending_hi = -1
+		} else {
+			if pending_hi >= 0 {
+				write_rune_utf8(&b, utf8.RUNE_ERROR)
+				pending_hi = -1
+			}
+			write_rune_utf8(&b, rune(unit))
+		}
+	}
+	if pending_hi >= 0 {
+		write_rune_utf8(&b, utf8.RUNE_ERROR)
 	}
 	return strings.to_string(b)
 }

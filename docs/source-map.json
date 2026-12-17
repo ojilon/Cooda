@@ -3300,14 +3300,14 @@
       {
         "path": "native/odin/encoding.odin",
         "package": "native (.odin)",
-        "lines": 116,
+        "lines": 182,
         "types": [],
         "flags": []
       },
       {
         "path": "native/odin/logging.odin",
         "package": "native (.odin)",
-        "lines": 111,
+        "lines": 114,
         "types": [],
         "flags": []
       },
