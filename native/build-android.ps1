@@ -110,6 +110,12 @@ foreach ($Tool in @($Clang, $ClangPP)) {
     }
 }
 
+# Odin's -subtarget:android requires these environment variables.
+$env:ODIN_ANDROID_NDK = $Ndk
+if (-not $env:ODIN_ANDROID_SDK -and $Sdk) {
+    $env:ODIN_ANDROID_SDK = $Sdk
+}
+
 # --------------------------------------------------
 # 2. Directories
 # --------------------------------------------------

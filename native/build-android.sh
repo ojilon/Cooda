@@ -72,6 +72,15 @@ if [[ ! -x "$CLANG_PP" ]]; then
   exit 1
 fi
 
+# Odin's -subtarget:android requires these environment variables.
+export ODIN_ANDROID_NDK="$NDK"
+if [[ -z "${ODIN_ANDROID_SDK:-}" ]]; then
+  SDK="${ODIN_ANDROID_SDK:-${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}}"
+  if [[ -n "$SDK" ]]; then
+    export ODIN_ANDROID_SDK="$SDK"
+  fi
+fi
+
 cd "$ROOT"
 
 # --------------------------------------------------

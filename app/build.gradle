@@ -85,9 +85,13 @@ android {
         signingEnabled = true
     }
 
+    def keystorePath = System.getenv("KEYSTORE_FILE")?.trim() ?:
+            secretsProperties['KEYSTORE_FILE']?.trim() ?:
+            "codeopsstudio.keystore"
+
     signingConfigs {
         global {
-            storeFile file("codeopsstudio.keystore")
+            storeFile file(keystorePath)
             keyAlias System.getenv("KEY_ALIAS") ?: secretsProperties['KEY_ALIAS']
             keyPassword System.getenv("KEY_PASSWORD") ?: secretsProperties['KEY_PASSWORD']
             storePassword System.getenv("KEYSTORE_PASSWORD") ?: secretsProperties['STORE_PASSWORD']
