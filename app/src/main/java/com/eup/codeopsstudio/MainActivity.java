@@ -59,7 +59,8 @@ import org.greenrobot.eventbus.ThreadMode;
 public class MainActivity extends AppCompatActivity {
 
     public static final String TAG = MainActivity.class.getSimpleName();
-
+    
+    //declare
     private String sessionId;
     private MainViewModel mainViewModel;
     private Pane selectedPane;
