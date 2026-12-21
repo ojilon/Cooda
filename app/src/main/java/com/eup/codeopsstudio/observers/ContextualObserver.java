@@ -34,6 +34,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.ActivityResultRegistry;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.documentfile.provider.DocumentFile;
 import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.DefaultLifecycleObserver;
 import androidx.lifecycle.LifecycleOwner;
@@ -190,27 +192,24 @@ public class ContextualObserver implements DefaultLifecycleObserver {
     if (isInValidUri(uri)) return;
 
     try {
-      boolean isTreeUri = DocumentsContract.isTreeUri(uri);
-      FileUriMediator mediator = FileUriMediator.resolveTree(uri, context);
-
-      if (!isTreeUri) {
+      if (!DocumentsContract.isTreeUri(uri)) {
         toast(context.getString(R.string.msg_directory_not_tree));
         return;
       }
+      FileUriMediator mediator = FileUriMediator.resolveTree(uri, context);
 
       if (isInValidUriAuthority(mediator.getAuthority())) return;
-      String storageType = mediator.getStorageType();
+      if (!isModifiableStorage(mediator)) return;
 
-      // only allow internal storage to be modified for now until doc api is ready
-      if (!Constants.MODIFIABLE_EXTERNAL_STORAGE_IDS.contains(storageType)) {
-        toast(context.getString(R.string.msg_internal_storage_only));
-        return;
-      }
+      boolean isExternal =
+          FileUriMediator.isExternalStorageAuthority(mediator.getAuthority());
+      // External-storage document IDs encode "<volume>:<path>"; other DocumentsProviders
+      // (e.g. Termux) use provider-specific IDs and must be passed through untouched.
+      Uri plausibleRoot = isExternal
+          ? UriUtils.revertPathToRoot(uri, mediator.getStorageType() + ":")
+          : uri;
 
-      var documentID = storageType + ":";
-      Uri plausibleRoot = UriUtils.revertPathToRoot(uri, documentID);
-
-      if (mustBeRoot) {
+      if (mustBeRoot && isExternal) {
         if (plausibleRoot.equals(uri)) {
           requestFolderPermissionLauncher.launch(plausibleRoot);
         } else {
@@ -234,13 +233,32 @@ public class ContextualObserver implements DefaultLifecycleObserver {
   }
 
   private boolean isInValidUriAuthority(String authority) {
-    if (FileUriMediator.isAllowedAuthority(authority)) {
+    if (FileUriMediator.isAllowedAuthority(context, authority)) {
       return false;
     } else {
       toast(context.getString(R.string.msg_unsupported_authority_generic));
       return true;
     }
   }
+
+  /**
+   * The internal-storage restriction only applies to the platform external-storage provider,
+   * whose document IDs start with a volume name such as "primary:" or "home:". Other SAF
+   * providers (Termux, cloud drives, etc.) are gated by the URI permission grant instead.
+   */
+  private boolean isModifiableStorage(FileUriMediator mediator) {
+    if (!FileUriMediator.isExternalStorageAuthority(mediator.getAuthority())) {
+      return true;
+    }
+    String storageType = mediator.getStorageType();
+    if (!Constants.MODIFIABLE_EXTERNAL_STORAGE_IDS.contains(storageType)) {
+      toast(context.getString(R.string.msg_internal_storage_only));
+      return false;
+    }
+    return true;
+  }
+
+
 
   public void saveFileAs(@NonNull String name, @NonNull Uri uri) {
     try {
@@ -257,38 +275,34 @@ public class ContextualObserver implements DefaultLifecycleObserver {
   }
 
   private void mediateFileCreation(Uri uri) {
-    // if (isInValidUri(uri)) return;
-
-    if (isInValidUri(uri)) {
-      toast("Invalid URI");
-      return;
-    }
+    if (isInValidUri(uri)) return;
 
     try {
+      int flags =
+          Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+      UriUtils.tryTakePersistableUriPermission(context, uri, flags);
+
       FileUriMediator mediator = FileUriMediator.resolveDocument(uri, context);
 
-      if (isInValidUriAuthority(mediator.getAuthority())) {
-        toast("Invalid URI authority");
-        return;
-      }
-      String storageType = mediator.getStorageType();
-
-      // only allow internal storage to be modified for now until doc api is ready
-      if (!Constants.MODIFIABLE_EXTERNAL_STORAGE_IDS.contains(storageType)) {
-        toast(context.getString(R.string.msg_internal_storage_only));
-        return;
-      }
+      if (isInValidUriAuthority(mediator.getAuthority())) return;
+      if (!isModifiableStorage(mediator)) return;
 
       File createdFile = mediator.getFile();
-
-      if (createdFile == null || !createdFile.exists() || !createdFile.isFile()) {
-        toast(context.getString(R.string.msg_invalid_file_created));
-        return;
+      if (createdFile != null) {
+        if (!createdFile.exists() || !createdFile.isFile()) {
+          toast(context.getString(R.string.msg_invalid_file_created));
+          return;
+        }
+        recentProjects.recordFileCreation(createdFile);
+        fileViewModel.setPickedFile(createdFile);
+      } else {
+        DocumentFile documentFile = mediator.getDocumentFile();
+        if (documentFile == null || !documentFile.exists() || !documentFile.isFile()) {
+          toast(context.getString(R.string.msg_invalid_file_created));
+          return;
+        }
+        fileViewModel.setPickedDocumentFile(new MetaDocument(documentFile, context));
       }
-
-      recentProjects.recordFileCreation(createdFile);
-
-      fileViewModel.setPickedFile(createdFile);
     } catch (Exception e) {
       notifyError(new IOException(context.getString(R.string.msg_file_creation), e));
     }
@@ -302,31 +316,36 @@ public class ContextualObserver implements DefaultLifecycleObserver {
     if (isInValidUri(uri)) return;
 
     try {
+      int flags =
+          Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+      // GetContent results are not always persistable; ignore failures here, the temporary
+      // grant is enough to open the file now and tree grants are persisted by mediateFolderUri.
+      UriUtils.tryTakePersistableUriPermission(context, uri, flags);
+
       FileUriMediator mediator = FileUriMediator.resolveDocument(uri, context);
 
-      if (!FileUriMediator.isAllowedAuthority(mediator.getAuthority())) {
+      if (!FileUriMediator.isAllowedAuthority(context, mediator.getAuthority())) {
         toast(invalidAuthMsg);
         return;
       }
-
-      if (isInValidUriAuthority(mediator.getAuthority())) return;
-      String storageType = mediator.getStorageType();
-
-      // only allow internal storage to be modified for now until doc api is ready
-      if (!Constants.MODIFIABLE_EXTERNAL_STORAGE_IDS.contains(storageType)) {
-        toast(context.getString(R.string.msg_internal_storage_only));
-        return;
-      }
+      if (!isModifiableStorage(mediator)) return;
 
       File pickedFile = mediator.getFile();
-
-      if (pickedFile == null || !pickedFile.exists() || !pickedFile.isFile()) {
-        toast(context.getString(R.string.msg_invalid_file_selected));
-        return;
+      if (pickedFile != null) {
+        if (!pickedFile.exists() || !pickedFile.isFile()) {
+          toast(context.getString(R.string.msg_invalid_file_selected));
+          return;
+        }
+        recentProjects.recordFileOpening(pickedFile);
+        fileViewModel.setPickedFile(pickedFile);
+      } else {
+        DocumentFile documentFile = mediator.getDocumentFile();
+        if (documentFile == null || !documentFile.exists() || !documentFile.isFile()) {
+          toast(context.getString(R.string.msg_invalid_file_selected));
+          return;
+        }
+        fileViewModel.setPickedDocumentFile(new MetaDocument(documentFile, context));
       }
-
-      recentProjects.recordFileOpening(pickedFile);
-      fileViewModel.setPickedFile(pickedFile);
     } catch (Exception e) {
       notifyError(new IOException(context.getString(R.string.msg_file_access_violation), e));
     }
@@ -336,29 +355,46 @@ public class ContextualObserver implements DefaultLifecycleObserver {
     if (isInValidUri(uri)) return;
 
     int flags = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
-    UriUtils.takePersistableUriPermission(context, uri, flags);
 
     try {
       FileUriMediator mediator = FileUriMediator.resolveTree(uri, context);
 
       if (isInValidUriAuthority(mediator.getAuthority())) return;
-      String storageType = mediator.getStorageType();
+      if (!isModifiableStorage(mediator)) return;
 
-      // only allow internal storage to be modified for now until doc api is ready
-      if (!Constants.MODIFIABLE_EXTERNAL_STORAGE_IDS.contains(storageType)) {
-        toast(context.getString(R.string.msg_internal_storage_only));
+      boolean permissionTaken = UriUtils.takePersistableUriPermission(context, uri, flags);
+      if (!permissionTaken
+          && !UriUtils.hasPersistedReadPermission(context, uri)
+          && context.checkCallingOrSelfUriPermission(
+              uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+              != android.content.pm.PackageManager.PERMISSION_GRANTED) {
         return;
       }
 
       File pickedFolder = mediator.getFile();
-
-      if (pickedFolder == null || !pickedFolder.exists() || !pickedFolder.isDirectory()) {
-        toast(context.getString(R.string.msg_invalid_folder_selected));
-        return;
+      if (pickedFolder != null) {
+        if (!pickedFolder.exists() || !pickedFolder.isDirectory()) {
+          toast(context.getString(R.string.msg_invalid_folder_selected));
+          return;
+        }
+        recentProjects.recordFolderCreation(pickedFolder);
+        fileViewModel.setPickedFolder(pickedFolder);
+      } else {
+        DocumentFile documentFile = mediator.getDocumentFile();
+        if (documentFile == null || !documentFile.exists() || !documentFile.isDirectory()) {
+          toast(context.getString(R.string.msg_invalid_folder_selected));
+          return;
+        }
+        // Persist the tree Uri immediately so the project can be restored even if the
+        // activity is killed before onStop runs.
+        PreferencesUtils.getLastOpenedProjectPreferences()
+            .edit()
+            .putString(Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT_URI,
+                uri.toString())
+            .remove(Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT)
+            .apply();
+        fileViewModel.setPickedDocumentFolder(new MetaDocument(documentFile, context));
       }
-
-      recentProjects.recordFolderCreation(pickedFolder);
-      fileViewModel.setPickedFolder(pickedFolder);
     } catch (Exception e) {
       notifyError(new IOException(context.getString(R.string.msg_folder_access_violation), e));
     }

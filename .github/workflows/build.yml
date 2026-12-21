@@ -13,7 +13,7 @@ env:
 on:
 
   push:
-    branches: [ "main"] # branches that trigger the action on pushing
+    branches: [ "main", "feature/termux-saf-access" ] # branches that trigger the action on pushing
     paths-ignore:
       - '**.md'
       - '**.txt'

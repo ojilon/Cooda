@@ -24,12 +24,16 @@
 package com.eup.codeopsstudio.ui.editor.code.manager;
 
 import android.content.Context;
+import android.net.Uri;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.eup.codeopsstudio.R;
 import com.github.ojilon.cooda.common.AsyncTask;
+import com.github.ojilon.cooda.common.models.MetaDocument;
 import com.github.ojilon.cooda.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.util.UriUtils;
 import com.eup.codeopsstudio.editor.ContextualCodeEditor;
 import com.eup.codeopsstudio.logger.Logger;
 import com.eup.codeopsstudio.util.BinaryFileChecker;
@@ -39,6 +43,7 @@ import org.apache.commons.io.FileUtils;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.Charset;
 import java.util.function.Consumer;
 
@@ -118,5 +123,91 @@ public class FileOperationsManager {
     public void saveEditorContent(File file, String content) throws IOException {
         Charset encoding = EncodingDetector.getEncoding(PreferencesUtils.getDefaultFileEncoding());
         FileUtils.writeStringToFile(file, content, encoding);
+    }
+
+    public void readFileWithCharset(@NonNull Uri uri, @NonNull Charset charset,
+        @NonNull Runnable onError, @NonNull Consumer<String> onSuccess) {
+        AsyncTask.runNonCancelable(() -> {
+            try {
+                return UriUtils.readDocumentToString(context, uri, charset);
+            } catch (IOException e) {
+                throw new RuntimeException("Failed to read document: " + uri, e);
+            }
+        }, (result, throwable) -> {
+            if (throwable != null) {
+                logger.e(TAG, "Error reading document: " + throwable.getMessage());
+                onError.run();
+            } else {
+                onSuccess.accept(result);
+            }
+        });
+    }
+
+    public void readFile(@NonNull Uri uri, @Nullable String fileName,
+        @NonNull Runnable binaryRunnable, @NonNull Consumer<String> result) {
+        int bufferSize = PreferencesUtils.getCurrentBufferSize();
+        Charset encoding = java.nio.charset.StandardCharsets.UTF_8;
+        try (InputStream in = UriUtils.getInputStream(context, uri)) {
+            encoding = EncodingDetector.detectFileEncoding(bufferSize, in);
+            boolean binary = !EncodingDetector.isSupportedEncoding(encoding)
+                || isBinaryDocument(uri, fileName, bufferSize);
+            if (binary) {
+                logger.d(TAG, "Unsupported charset or binary document: " + encoding.name()
+                    + " for " + uri);
+                binaryRunnable.run();
+            }
+        } catch (Exception e) {
+            logger.e(TAG, e.getMessage());
+        }
+
+        final Charset selectedEncoding = encoding;
+        AsyncTask.runNonCancelable(
+            () -> UriUtils.readDocumentToString(context, uri, selectedEncoding),
+            (content, throwable) -> {
+                if (throwable != null) {
+                    String errorMessage = String.format("%s %s%n%s",
+                        context.getString(R.string.alrt_text_parsing_error), uri,
+                        throwable.getLocalizedMessage());
+                    logger.e(TAG, errorMessage);
+                } else if (content != null) {
+                    result.accept(content);
+                }
+            });
+    }
+
+    private boolean isBinaryDocument(Uri uri, String fileName, int bufferSize)
+        throws IOException {
+        String name = fileName != null ? fileName : uri.getLastPathSegment();
+        try (InputStream in = UriUtils.getInputStream(context, uri)) {
+            return BinaryFileChecker.isBinaryFile(in, name, false, bufferSize);
+        }
+    }
+
+    public void saveEditorContent(Uri uri, String content) throws IOException {
+        Charset encoding = EncodingDetector.getEncoding(PreferencesUtils.getDefaultFileEncoding());
+        UriUtils.writeStringToDocument(context, uri, content, encoding, false);
+    }
+
+    /**
+     * Synchronously reads a document's text using charset detection. Used for dirty-state
+     * detection where the file may be backed by a SAF ContentResolver stream.
+     */
+    @NonNull
+    public String readFileContent(@NonNull MetaDocument document, int bufferSize)
+        throws IOException {
+        File file = document.toFile();
+        if (file != null) {
+            Charset charset = EncodingDetector.detectFileEncoding(bufferSize, file);
+            return FileUtils.readFileToString(file, charset);
+        }
+        Uri uri = document.getUri();
+        if (uri == null) {
+            throw new IOException("Document has no URI: " + document.getDisplayPath());
+        }
+        Charset charset;
+        try (InputStream in = UriUtils.getInputStream(context, uri)) {
+            charset = EncodingDetector.detectFileEncoding(bufferSize, in);
+        }
+        return UriUtils.readDocumentToString(context, uri, charset);
     }
 }

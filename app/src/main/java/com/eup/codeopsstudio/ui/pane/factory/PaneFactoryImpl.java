@@ -24,6 +24,7 @@
 package com.eup.codeopsstudio.ui.pane.factory;
 
 import android.content.Context;
+import android.net.Uri;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -32,6 +33,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.LifecycleOwner;
 
 import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.models.MetaDocument;
 
 import com.eup.codeopsstudio.pane.EditorPane;
 import com.eup.codeopsstudio.pane.Pane;
@@ -278,18 +280,29 @@ public class PaneFactoryImpl implements PaneFactory {
         final int leftColumn = requireInt(CodeEditorPane.KEY_LEFT_COLUMN, data);
         final int leftLine = requireInt(CodeEditorPane.KEY_LEFT_LINE, data);
         final String filePath = requireString(CodeEditorPane.KEY_FILE_PATH, data);
+        final String fileUri = requireString(CodeEditorPane.KEY_FILE_URI, data);
         final String fileExtension = requireString(CodeEditorPane.KEY_FILE_EXTENSION, data);
+        final String fileScope = requireString(CodeEditorPane.KEY_FILE_SCOPE, data);
         final String editorContent = requireString(CodeEditorPane.KEY_EDITOR_CONTENT, data);
         final boolean wasDirty = requireBoolean(CodeEditorPane.KEY_WAS_DIRTY, data);
         final long fileMTime = requireLong(CodeEditorPane.KEY_FILE_TIME, data);
         final long fileSize = requireLong(CodeEditorPane.KEY_FILE_SIZE, data);
 
         var codeEditorPane = new CodeEditorPane(context, title, false);
-        codeEditorPane.setFile(new File(filePath));
+        if (!filePath.isEmpty()) {
+            codeEditorPane.setFile(new File(filePath));
+        } else if (!fileUri.isEmpty()) {
+            MetaDocument document = MetaDocument.fromUri(context, Uri.parse(fileUri));
+            if (document != null) {
+                codeEditorPane.setDocument(document);
+            }
+        }
         codeEditorPane.addArguments(CodeEditorPane.KEY_LEFT_COLUMN, leftColumn);
         codeEditorPane.addArguments(CodeEditorPane.KEY_LEFT_LINE, leftLine);
         codeEditorPane.addArguments(CodeEditorPane.KEY_FILE_PATH, filePath);
+        codeEditorPane.addArguments(CodeEditorPane.KEY_FILE_URI, fileUri);
         codeEditorPane.addArguments(CodeEditorPane.KEY_FILE_EXTENSION, fileExtension);
+        codeEditorPane.addArguments(CodeEditorPane.KEY_FILE_SCOPE, fileScope);
         codeEditorPane.addArguments(CodeEditorPane.KEY_EDITOR_CONTENT, editorContent);
         codeEditorPane.addArguments(CodeEditorPane.KEY_WAS_DIRTY, wasDirty);
         codeEditorPane.addArguments(CodeEditorPane.KEY_FILE_TIME, fileMTime);

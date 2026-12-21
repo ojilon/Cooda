@@ -37,7 +37,9 @@ import com.github.ojilon.cooda.common.util.FileUtil;
 import org.apache.commons.io.FileUtils;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -52,6 +54,15 @@ public class MetaDocument {
 
     public static final String TAG = "MetaDocument";
     private static final List<UUID> generatedIds = new ArrayList<>();
+
+    /** Directory-first, case-insensitive name ordering for explorer listings. */
+    public static final Comparator<MetaDocument> DIR_FIRST_SORT = (a, b) -> {
+        if (a.isDirectory() && b.isFile()) return -1;
+        if (a.isFile() && b.isDirectory()) return 1;
+        String nameA = a.getName() != null ? a.getName() : "";
+        String nameB = b.getName() != null ? b.getName() : "";
+        return String.CASE_INSENSITIVE_ORDER.compare(nameA, nameB);
+    };
 
     private Uri uri;
     private UUID identity;
@@ -202,6 +213,36 @@ public class MetaDocument {
         setID(other.getID());
     }
 
+    /**
+     * Rebuilds a MetaDocument from a persisted URI (e.g. a restored editor pane). Document URIs
+     * (including tree-document URIs) are resolved as single documents; pure tree URIs are resolved
+     * as tree roots. File URIs are resolved back to {@link File}.
+     *
+     * @return the resolved document or null when the URI cannot be opened
+     */
+    @Nullable
+    public static MetaDocument fromUri(@NonNull Context context, @NonNull Uri uri) {
+        try {
+            if (android.content.ContentResolver.SCHEME_FILE.equals(uri.getScheme())) {
+                String path = uri.getPath();
+                return path != null ? new MetaDocument(new File(path)) : null;
+            }
+            if (DocumentsContract.isDocumentUri(context, uri)) {
+                DocumentFile documentFile = DocumentFile.fromSingleUri(context, uri);
+                return documentFile != null ? new MetaDocument(documentFile, context) : null;
+            }
+            if (DocumentsContract.isTreeUri(uri)) {
+                DocumentFile tree = DocumentFile.fromTreeUri(context, uri);
+                return tree != null ? new MetaDocument(tree, context) : null;
+            }
+            DocumentFile documentFile = DocumentFile.fromSingleUri(context, uri);
+            return documentFile != null ? new MetaDocument(documentFile, context) : null;
+        } catch (Exception e) {
+            ILog.error(TAG, "Failed to resolve document from URI: " + e.getMessage());
+            return null;
+        }
+    }
+
     public String getName() {
         return name;
     }
@@ -241,6 +282,35 @@ public class MetaDocument {
 
     public long length() {
         return length;
+    }
+
+    /**
+     * Re-reads metadata (existence, size, timestamps, permissions, type) from the backing File or
+     * DocumentFile. Useful for SAF documents whose fields are snapshots taken at construction.
+     */
+    public void refresh() {
+        if (mFile != null) {
+            setExists(mFile.exists());
+            setLastModified(mFile.lastModified());
+            setLength(mFile.length());
+            setWriteAble(mFile.canWrite());
+            setReadAble(mFile.canRead());
+            setIsDirectory(mFile.isDirectory());
+            setIsFile(mFile.isFile());
+        } else if (mDocumentFile != null) {
+            setExists(mDocumentFile.exists());
+            setLastModified(mDocumentFile.lastModified());
+            setLength(mDocumentFile.length());
+            setWriteAble(mDocumentFile.canWrite());
+            setReadAble(mDocumentFile.canRead());
+            setIsDirectory(mDocumentFile.isDirectory());
+            setIsFile(mDocumentFile.isFile());
+            // Re-query the display name only if the provider returns a fresh one.
+            String refreshedName = mDocumentFile.getName();
+            if (refreshedName != null && !refreshedName.isEmpty()) {
+                setName(refreshedName);
+            }
+        }
     }
 
     @Nullable
@@ -322,22 +392,30 @@ public class MetaDocument {
      * @see File#mkdir()
      */
     public boolean createDirectory(String name) {
+        return createDirectoryDocument(name) != null;
+    }
+
+    @Nullable
+    public MetaDocument createDirectoryDocument(String name) {
+        if (name == null || name.isEmpty()) return null;
         if (mFile != null) {
             try {
                 File newDir = new File(mFile, name);
-                return newDir.mkdir();
+                if (!newDir.exists()) newDir.mkdir();
+                return newDir.isDirectory() ? new MetaDocument(newDir) : null;
             } catch (SecurityException ignored) {
-                return false;
+                return null;
             }
         } else if (mDocumentFile != null) {
             try {
                 DocumentFile newDir = mDocumentFile.createDirectory(name);
-                return newDir != null;
-            } catch (UnsupportedOperationException ignored) {
-                return false;
+                if (newDir == null) newDir = mDocumentFile.findFile(name);
+                return newDir != null ? new MetaDocument(newDir, mContext) : null;
+            } catch (UnsupportedOperationException | SecurityException ignored) {
+                return null;
             }
         }
-        return false;
+        return null;
     }
 
     /**
@@ -351,7 +429,19 @@ public class MetaDocument {
     public boolean delete() {
         if (mFile != null) {
             return FileUtils.deleteQuietly(mFile);
-        } else if (mDocumentFile != null) return mDocumentFile.delete();
+        } else if (mDocumentFile != null) {
+            // Providers such as Termux's DocumentsProvider do not recursively delete
+            // directories, so delete children bottom-up first.
+            if (mDocumentFile.isDirectory()) {
+                DocumentFile[] children = mDocumentFile.listFiles();
+                if (children != null) {
+                    for (DocumentFile child : children) {
+                        new MetaDocument(child, mContext).delete();
+                    }
+                }
+            }
+            return mDocumentFile.delete();
+        }
         return false;
     }
 
@@ -383,6 +473,52 @@ public class MetaDocument {
         return null;
     }
 
+    /**
+     * Human-readable path for display/copy actions. File-backed documents return the absolute
+     * path; SAF documents return their content URI because they have no accessible filesystem
+     * path.
+     */
+    @Nullable
+    public String getDisplayPath() {
+        if (mFile != null) return mFile.getAbsolutePath();
+        if (uri != null) return uri.toString();
+        return getPath();
+    }
+
+    /**
+     * @return the canonical SAF tree URI when this document came from a tree grant, or null for
+     * file-backed documents. The tree URI is what must be persisted to restore access after
+     * process death.
+     */
+    @Nullable
+    public Uri getTreeUri() {
+        Uri documentUri = getUri();
+        if (documentUri == null) return null;
+        if (DocumentsContract.isTreeUri(documentUri)) {
+            try {
+                String treeId = DocumentsContract.getTreeDocumentId(documentUri);
+                if (treeId != null && !treeId.isEmpty()) {
+                    return DocumentsContract.buildTreeDocumentUri(
+                        documentUri.getAuthority(), treeId);
+                }
+            } catch (Exception e) {
+                ILog.error(TAG, "Failed to derive tree URI: " + e.getMessage());
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Stable identity for a document regardless of backing type. Used for tab/pane duplicate
+     * detection and project-change detection.
+     */
+    @Nullable
+    public String getPathKey() {
+        if (mFile != null) return mFile.getAbsolutePath();
+        if (uri != null) return uri.toString();
+        return null;
+    }
+
     private String buildVirtualPath() {
         if (mContext == null || mDocumentFile == null) return null;
 
@@ -400,7 +536,40 @@ public class MetaDocument {
             path = mediator.getRelativePath();
         }
 
-        return (path != null || !path.isEmpty()) ? path : uri.getPath();
+        return (path != null && !path.isEmpty()) ? path : uri.getPath();
+    }
+
+    /**
+     * Creates a new file as a direct child of this document.
+     *
+     * @param name     display name of the new file
+     * @param mimeType MIME type passed to SAF providers (e.g. "text/plain")
+     * @return the created document, an already existing child with the same name, or null
+     */
+    @Nullable
+    public MetaDocument createFile(@Nullable String name, @Nullable String mimeType) {
+        if (name == null || name.isEmpty()) return null;
+        if (mFile != null) {
+            try {
+                File newFile = new File(mFile, name);
+                if (!newFile.exists()) newFile.createNewFile();
+                return newFile.exists() ? new MetaDocument(newFile) : null;
+            } catch (IOException | SecurityException e) {
+                ILog.error(TAG, "Failed to create file: " + e.getMessage());
+                return null;
+            }
+        } else if (mDocumentFile != null) {
+            try {
+                DocumentFile newFile = mDocumentFile.createFile(
+                    mimeType != null ? mimeType : "application/octet-stream", name);
+                if (newFile == null) newFile = mDocumentFile.findFile(name);
+                return newFile != null ? new MetaDocument(newFile, mContext) : null;
+            } catch (UnsupportedOperationException | SecurityException e) {
+                ILog.error(TAG, "Failed to create document file: " + e.getMessage());
+                return null;
+            }
+        }
+        return null;
     }
 
     public List<MetaDocument> listFiles() {
@@ -414,8 +583,11 @@ public class MetaDocument {
                 }
             }
         } else if (mDocumentFile != null && mDocumentFile.isDirectory()) {
-            for (DocumentFile docFile : mDocumentFile.listFiles()) {
-                files.add(new MetaDocument(docFile, mContext));
+            DocumentFile[] children = mDocumentFile.listFiles();
+            if (children != null) {
+                for (DocumentFile docFile : children) {
+                    files.add(new MetaDocument(docFile, mContext));
+                }
             }
         }
 
@@ -439,7 +611,18 @@ public class MetaDocument {
             }
         } else if (mDocumentFile != null) {
             try {
-                return renameTo(mDocumentFile, newName);
+                boolean success = renameTo(mDocumentFile, newName);
+                if (success) {
+                    this.name = newName;
+                    // Keep the existing DocumentFile wrapper: replacing it with
+                    // DocumentFile.fromSingleUri would turn a directory into a
+                    // SingleDocumentFile whose listFiles() throws UnsupportedOperationException.
+                    String refreshedName = mDocumentFile.getName();
+                    if (refreshedName != null && refreshedName.equals(newName)) {
+                        this.name = refreshedName;
+                    }
+                }
+                return success;
             } catch (UnsupportedOperationException e) {
                 ILog.error(TAG, e.getMessage());
                 return false;
@@ -469,15 +652,15 @@ public class MetaDocument {
             return false;
         }
 
-        final String currentName = documentFile.getName();
+        final String currentName = this.name != null ? this.name : documentFile.getName();
         if (displayName == null || displayName.equals(currentName)) {
             ILog.error(TAG, "Invalid name or identical rename");
             return false;
         }
 
-        if (currentName.equalsIgnoreCase(displayName)) {
+        if (currentName != null && currentName.equalsIgnoreCase(displayName)) {
             boolean success = documentFile.renameTo(displayName);
-            if (success && !displayName.equals(documentFile.getName())) {
+            if (success && !displayName.equals(this.name)) {
                 success = documentFile.renameTo(displayName);
                 return success;
             }

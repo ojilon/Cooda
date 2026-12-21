@@ -23,6 +23,10 @@ package com.github.ojilon.cooda.common.util;
 import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ProviderInfo;
+import android.content.pm.ResolveInfo;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
@@ -44,6 +48,7 @@ import com.github.ojilon.cooda.common.ILog;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
@@ -73,24 +78,38 @@ public class FileUriMediator {
     private final boolean isTreeUri;
 
     public FileUriMediator(@NonNull Uri uri, @NonNull Context context) {
+        this(uri, context, resolveDocumentFile(uri, context), isPureTreeUri(uri, context));
+    }
+
+    private FileUriMediator(@NonNull Uri uri, @NonNull Context context,
+        @NonNull DocumentFile documentFile, boolean isTreeUri) {
         this.uri = uri;
         this.context = context;
+        this.documentFile = documentFile;
+        this.isTreeUri = isTreeUri;
+        this.isDirectory = documentFile.isDirectory();
+        boolean isVirtual = documentFile.isVirtual();
+        ILog.debug(TAG, "Document is virtual: " + isVirtual);
+    }
 
-        if (DocumentsContract.isDocumentUri(context, uri)) {
-            documentFile = DocumentFile.fromSingleUri(context, uri);
-            isTreeUri = false;
-        } else {
-            documentFile = DocumentFile.fromTreeUri(context, uri);
-            isTreeUri = true;
-        }
+    /**
+     * A tree-document URI (/tree/&lt;treeId&gt;/document/&lt;docId&gt;) is reported by
+     * {@link DocumentsContract#isTreeUri(Uri)} as a tree URI too. Only a pure tree URI
+     * (/tree/&lt;treeId&gt;) points at the tree root and must be opened as a tree.
+     */
+    private static boolean isPureTreeUri(@NonNull Uri uri, @NonNull Context context) {
+        return DocumentsContract.isTreeUri(uri) && !DocumentsContract.isDocumentUri(context, uri);
+    }
 
-        if (documentFile != null) {
-            isDirectory = documentFile.isDirectory();
-            boolean isVirtual = documentFile.isVirtual();
-            ILog.debug(TAG, "Document is virtual: " + isVirtual);
-        } else {
+    @NonNull
+    private static DocumentFile resolveDocumentFile(@NonNull Uri uri, @NonNull Context context) {
+        DocumentFile documentFile = isPureTreeUri(uri, context)
+            ? DocumentFile.fromTreeUri(context, uri)
+            : DocumentFile.fromSingleUri(context, uri);
+        if (documentFile == null) {
             throw new IllegalArgumentException("Invalid URI");
         }
+        return documentFile;
     }
 
     public String getAbsoluteRelativePath() {
@@ -133,7 +152,12 @@ public class FileUriMediator {
     }
 
     public String getDocumentId() {
-        return getDocumentId(uri, isTreeUri);
+        // A "tree document" URI (/tree/<treeId>/document/<docId>) is both a tree URI and a
+        // document URI. Its own document ID is the last segment, not the tree root ID.
+        if (isTreeUri && !DocumentsContract.isDocumentUri(context, uri)) {
+            return DocumentsContract.getTreeDocumentId(uri);
+        }
+        return DocumentsContract.getDocumentId(uri);
     }
 
     /**
@@ -144,9 +168,19 @@ public class FileUriMediator {
      */
     public File getFile() {
         String authority = getAuthority();
+        if (authority == null) return null;
 
         if (isDirectory) {
-            return handleExternalStorageAuth();
+            // Only the external-storage provider (and file:// URIs) can be mapped to a
+            // real java.io.File directory. Other DocumentsProviders (e.g. Termux) expose
+            // virtual document trees that have no filesystem path this app can access.
+            if (StorageVolumeAuthority.FILE.equals(authority)) {
+                return handleFileStorageAuth();
+            }
+            if (StorageVolumeAuthority.EXTERNAL.equals(authority)) {
+                return handleExternalStorageAuth();
+            }
+            return null;
         } else {
             return switch (authority) {
                 case StorageVolumeAuthority.EXTERNAL -> handleExternalStorageAuth();
@@ -157,8 +191,7 @@ public class FileUriMediator {
                      StorageVolumeAuthority.WHATSAPP,
                      StorageVolumeAuthority.CONTENT -> handleContentStorageAuth();
                 case StorageVolumeAuthority.FILE -> handleFileStorageAuth();
-                default -> throw new UnsupportedOperationException(
-                    "Unsupported URI authority: " + authority);
+                default -> null;
             };
         }
     }
@@ -173,7 +206,8 @@ public class FileUriMediator {
         String name = isContentUri() ? getDisplayName() : null;
         if (name != null) return name;
 
-        String path = Objects.requireNonNull(uri.getPath());
+        String path = uri.getPath();
+        if (path == null) return getDocumentId();
         int lastSlash = path.lastIndexOf('/');
         return lastSlash != -1 ? path.substring(lastSlash + 1) : path;
     }
@@ -183,7 +217,8 @@ public class FileUriMediator {
             return context.getContentResolver().getType(uri);
         }
 
-        String path = Objects.requireNonNull(uri.getPath());
+        String path = uri.getPath();
+        if (path == null) return context.getContentResolver().getType(uri);
         String extension = MimeTypeMap.getFileExtensionFromUrl(Uri.fromFile(new File(path))
             .toString());
         return MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension.toLowerCase());
@@ -290,7 +325,60 @@ public class FileUriMediator {
     }
 
     public static boolean isAllowedAuthority(String authority) {
-        return StorageVolumeAuthority.getAllowedAuthorities().contains(authority);
+        if (authority == null) return false;
+        if (StorageVolumeAuthority.getAllowedAuthorities().contains(authority)) return true;
+        return StorageVolumeAuthority.TERMUX.equals(authority)
+            || StorageVolumeAuthority.TERMUX_DEBUG.equals(authority);
+    }
+
+    /**
+     * Context-aware authority check. In addition to the built-in allow list this accepts the
+     * Termux DocumentsProvider and any provider advertising the SAF DocumentsProvider interface
+     * (queried through {@link PackageManager#queryIntentContentProviders}). The actual read/write
+     * gate for third-party providers is still the URI permission grant taken when the user picks
+     * a tree or document through the system picker.
+     */
+    public static boolean isAllowedAuthority(@NonNull Context context, @Nullable String authority) {
+        if (authority == null || authority.isEmpty()) return false;
+        if (isAllowedAuthority(authority)) return true;
+        try {
+            List<ResolveInfo> providers = context.getPackageManager()
+                .queryIntentContentProviders(
+                    new Intent(DocumentsContract.PROVIDER_INTERFACE),
+                    PackageManager.MATCH_DEFAULT_ONLY);
+            if (providers != null) {
+                for (ResolveInfo resolveInfo : providers) {
+                    ProviderInfo info = resolveInfo.providerInfo;
+                    if (info != null && authority.equals(info.authority)) return true;
+                }
+            }
+        } catch (Exception e) {
+            ILog.debug(TAG, "Failed to query document providers: " + e);
+        }
+        // Providers such as Termux expose authorities ending in ".documents".
+        return authority.endsWith(".documents");
+    }
+
+    /**
+     * Checks whether a URI is permitted to be accessed. A content URI granted to us by the
+     * system picker is always accepted, even when its authority is unknown.
+     */
+    public static boolean isAllowedUri(@NonNull Context context, @Nullable Uri uri) {
+        if (uri == null || uri.getScheme() == null) return false;
+        String scheme = uri.getScheme();
+        if (ContentResolver.SCHEME_FILE.equals(scheme)) return true;
+        if (!ContentResolver.SCHEME_CONTENT.equals(scheme)) return false;
+        if (isAllowedAuthority(context, uri.getAuthority())) return true;
+        return context.checkCallingOrSelfUriPermission(
+            uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /**
+     * @return true if the authority belongs to the platform external-storage provider whose
+     * document IDs follow the "{@code primary:path}" / "{@code home:path}" convention.
+     */
+    public static boolean isExternalStorageAuthority(@Nullable String authority) {
+        return StorageVolumeAuthority.EXTERNAL.equals(authority);
     }
 
     public boolean isTreeUri() {
@@ -298,24 +386,29 @@ public class FileUriMediator {
     }
 
     public static FileUriMediator resolveDocument(Uri uri, Context context) {
-        if (!DocumentsContract.isDocumentUri(context, uri)) {
+        if (uri == null) {
             throw new IllegalArgumentException("Invalid URI: Not a document URI");
+        }
+        if (isPureTreeUri(uri, context)) {
+            throw new IllegalArgumentException("Invalid URI: Tree URI is not a document URI");
         }
 
         DocumentFile documentFile = DocumentFile.fromSingleUri(context, uri);
 
-        if (documentFile == null || !documentFile.exists()) {
+        if (documentFile == null) {
             throw new IllegalArgumentException("Invalid URI: Document does not exist");
         }
 
-        return new FileUriMediator(documentFile.getUri(), context);
+        return new FileUriMediator(documentFile.getUri(), context, documentFile, false);
     }
 
     @NonNull
     public static FileUriMediator resolveTree(@NonNull Uri uri, @NonNull Context context) {
-        Uri treeUri =
-            Objects.requireNonNull(DocumentFile.fromTreeUri(context, uri)).getUri();
-        return new FileUriMediator(treeUri, context);
+        DocumentFile tree = DocumentFile.fromTreeUri(context, uri);
+        if (tree == null) {
+            throw new IllegalArgumentException("Invalid URI: Tree does not exist");
+        }
+        return new FileUriMediator(tree.getUri(), context, tree, true);
     }
 
     private String getDataColumn(Uri uri) {
@@ -499,6 +592,8 @@ public class FileUriMediator {
         public static final String GOOGLE_DRIVE = "com.google.android.apps.docs.storage";
         public static final String GOOGLE_DRIVE_LEGACY =
             "com.google.android.apps.docs.storage" + ".legacy";
+        public static final String TERMUX = "com.termux.documents";
+        public static final String TERMUX_DEBUG = "com.termux.debug.documents";
         public static final String CONTENT = ContentResolver.SCHEME_CONTENT;
         public static final String FILE = ContentResolver.SCHEME_FILE;
 
@@ -511,7 +606,10 @@ public class FileUriMediator {
             authorities.add(GOOGLE_PHOTOS);
             authorities.add(GOOGLE_DRIVE);
             authorities.add(GOOGLE_DRIVE_LEGACY);
-            authorities.add(CONTENT);
+            authorities.add(TERMUX);
+            authorities.add(TERMUX_DEBUG);
+            // NOTE: CONTENT ("content") is a URI *scheme*, not an authority, so it must not be
+            // part of this set. FILE ("file") is kept for backwards compatibility with callers.
             authorities.add(FILE);
             authorities.add(Constants.APP_PACKAGE_NAME);
             return authorities;

@@ -192,7 +192,15 @@ public final class Constants {
     // ---- Others
     public static boolean isMarkUp(final File file) {
         if (file == null) return false;
-        final String ext = FileUtil.getFileExtension(file);
+        return isMarkUp(file.getPath());
+    }
+
+    /**
+     * Checks if a file name is a markup language file.
+     */
+    public static boolean isMarkUp(final String fileName) {
+        if (fileName == null) return false;
+        final String ext = FileUtil.getFileExtension(fileName);
         return WEB_MARKUP_LANGUAGE.contains(ext);
     }
 
@@ -204,7 +212,15 @@ public final class Constants {
      */
     public static boolean isPreviewAble(File file) {
         if (file == null) return false;
-        final var ext = FileUtil.getFileExtension(file);
+        return isPreviewAble(file.getPath());
+    }
+
+    /**
+     * Checks if a file name is preview able.
+     */
+    public static boolean isPreviewAble(String fileName) {
+        if (fileName == null) return false;
+        final var ext = FileUtil.getFileExtension(fileName);
         return PREVIEWABLE_EXTENSIONS.contains(ext);
     }
 
@@ -212,6 +228,7 @@ public final class Constants {
     public static class SharedPreferenceKeys {
         public static final String KEY_RECENT_PROJECTS = "recent_projects";
         public static final String KEY_LAST_OPENED_PROJECT = "last_opened_project";
+        public static final String KEY_LAST_OPENED_PROJECT_URI = "last_opened_project_uri";
         public static final String KEY_PERSISTED_PANES = "persisted_cues";
         /*
          * Editor Preferences

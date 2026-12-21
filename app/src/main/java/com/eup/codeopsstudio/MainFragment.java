@@ -25,6 +25,7 @@ package com.eup.codeopsstudio;
 
 import android.annotation.SuppressLint;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -43,12 +44,16 @@ import androidx.core.util.Pair;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
+import androidx.documentfile.provider.DocumentFile;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.github.ojilon.cooda.common.Constants;
 import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.models.MetaDocument;
+import com.github.ojilon.cooda.common.util.FileUriMediator;
 import com.github.ojilon.cooda.common.util.PreferencesUtils;
+import com.github.ojilon.cooda.common.util.UriUtils;
 import com.eup.codeopsstudio.databinding.FragmentMainBinding;
 import com.eup.codeopsstudio.databinding.LayoutDialogTextInputBinding;
 import com.eup.codeopsstudio.domain.events.CurrentPaneEvent;
@@ -362,6 +367,32 @@ public class MainFragment extends Fragment
                     mainViewModel.setTreeViewFragmentTreeDir(file);
                 });
 
+        fileViewModel.observePickedDocumentFiles(
+                getViewLifecycleOwner(),
+                document -> {
+                    if (document == null) {
+                        return;
+                    }
+                    final String name = document.getName();
+                    if (name != null && name.toLowerCase().endsWith(".zip")) {
+                        File zipFile = document.toFile();
+                        if (zipFile != null) {
+                            mainViewModel.setZipFile(zipFile);
+                            return;
+                        }
+                    }
+                    openFileInPane(document);
+                });
+
+        fileViewModel.observePickedDocumentFolders(
+                getViewLifecycleOwner(),
+                document -> {
+                    if (document == null) {
+                        return;
+                    }
+                    mainViewModel.setTreeViewFragmentTreeDir(document);
+                });
+
         BaseUtil.registerSoftInputChangedListener(activity, __ -> invalidateMenu());
 
         if (PreferencesUtils.canShareAnonymousStatistics()) {
@@ -475,7 +506,13 @@ public class MainFragment extends Fragment
     }
 
     public void openFileInPane(File file) {
-        mainViewModel.openEditorFile(file);
+        if (file == null) return;
+        openFileInPane(new MetaDocument(file));
+    }
+
+    public void openFileInPane(MetaDocument document) {
+        if (document == null) return;
+        mainViewModel.openEditorDocument(document);
         invalidateMenu();
     }
 
@@ -483,10 +520,31 @@ public class MainFragment extends Fragment
         if (!PreferencesUtils.openLastOpenedProject()) {
             return;
         }
+        SharedPreferences prefs = PreferencesUtils.getLastOpenedProjectPreferences();
         try {
+            // Prefer a persisted SAF tree URI when present (Termux / third-party providers).
+            String lastProjectUri =
+                    prefs.getString(
+                            Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT_URI, "");
+            if (!Wizard.isEmpty(lastProjectUri)) {
+                Uri treeUri = Uri.parse(lastProjectUri);
+                boolean accessible =
+                        UriUtils.hasPersistedReadPermission(requireContext(), treeUri)
+                                || FileUriMediator.isAllowedUri(requireContext(), treeUri);
+                if (accessible) {
+                    DocumentFile tree = DocumentFile.fromTreeUri(requireContext(), treeUri);
+                    if (tree != null && tree.exists() && tree.isDirectory()) {
+                        mainViewModel.setTreeViewFragmentTreeDir(
+                                new MetaDocument(tree, requireContext()));
+                        return;
+                    }
+                }
+                PreferencesUtils.clearPreference(
+                        prefs, Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT_URI);
+            }
+
             String lastProjectPath =
-                    PreferencesUtils.getLastOpenedProjectPreferences()
-                            .getString(Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT, "");
+                    prefs.getString(Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT, "");
             if (!Wizard.isEmpty(lastProjectPath)) {
                 var projectFile = new File(lastProjectPath);
                 if (projectFile.exists() && projectFile.isDirectory()) {
@@ -497,6 +555,9 @@ public class MainFragment extends Fragment
             PreferencesUtils.clearPreference(
                     PreferencesUtils.getLastOpenedProjectPreferences(),
                     Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT);
+            PreferencesUtils.clearPreference(
+                    PreferencesUtils.getLastOpenedProjectPreferences(),
+                    Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT_URI);
             logger.e(TAG, "Failed to reopen last opened project: " + e);
         }
     }

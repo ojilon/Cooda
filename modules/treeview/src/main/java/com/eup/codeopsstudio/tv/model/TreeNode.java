@@ -30,6 +30,7 @@ import android.view.ViewGroup;
 import com.eup.codeopsstudio.tv.R;
 import com.eup.codeopsstudio.tv.view.AndroidTreeView;
 import com.eup.codeopsstudio.tv.view.TreeNodeWrapperView;
+import com.github.ojilon.cooda.common.models.MetaDocument;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -45,14 +46,16 @@ public class TreeNode {
 
     public static final String NODES_ID_SEPARATOR = ":";
     private static final Comparator<TreeNode> DIR_SORT = (node1, node2) -> {
-        File a = node1.getValue();
-        File b = node2.getValue();
+        MetaDocument a = node1.getValue();
+        MetaDocument b = node2.getValue();
         return getType(a) - getType(b);
     };
     private static final Comparator<TreeNode> NAME_SORT = (node1, node2) -> {
-        File a = node1.getValue();
-        File b = node2.getValue();
-        return String.CASE_INSENSITIVE_ORDER.compare(a.getName(), b.getName());
+        MetaDocument a = node1.getValue();
+        MetaDocument b = node2.getValue();
+        String nameA = (a != null && a.getName() != null) ? a.getName() : "";
+        String nameB = (b != null && b.getName() != null) ? b.getName() : "";
+        return String.CASE_INSENSITIVE_ORDER.compare(nameA, nameB);
     };
     private final List<TreeNode> children;
     private int mId;
@@ -63,12 +66,16 @@ public class TreeNode {
     private BaseNodeViewHolder mViewHolder;
     private TreeNodeClickListener mClickListener;
     private TreeNodeLongClickListener mLongClickListener;
-    private File mValue;
+    private MetaDocument mValue;
     private boolean mExpanded;
 
-    public TreeNode(File value) {
+    public TreeNode(MetaDocument value) {
         children = Collections.synchronizedList(new ArrayList<TreeNode>());
         mValue   = value;
+    }
+
+    public TreeNode(File value) {
+        this(value != null ? new MetaDocument(value) : null);
     }
 
     public TreeNode addChildren(TreeNode... nodes) {
@@ -178,12 +185,17 @@ public class TreeNode {
         return root;
     }
 
-    public File getValue() {
+    public MetaDocument getValue() {
         return mValue;
     }
 
-    public TreeNode setValue(File value) {
+    public TreeNode setValue(MetaDocument value) {
         this.mValue = value;
+        return this;
+    }
+
+    public TreeNode setValue(File value) {
+        this.mValue = value != null ? new MetaDocument(value) : null;
         return this;
     }
 
@@ -252,21 +264,25 @@ public class TreeNode {
     }
 
     public static TreeNode root() {
-        return root(null);
+        return root((MetaDocument) null);
     }
 
-    public static TreeNode root(File value) {
+    public static TreeNode root(MetaDocument value) {
         TreeNode root = new TreeNode(value);
         root.setSelectable(false);
         return root;
+    }
+
+    public static TreeNode root(File value) {
+        return root(value != null ? new MetaDocument(value) : null);
     }
 
     public void setSelectable(boolean selectable) {
         mSelectable = selectable;
     }
 
-    private static int getType(File o) {
-        return o.isDirectory() ? 1 : 2;
+    private static int getType(MetaDocument o) {
+        return (o != null && o.isDirectory()) ? 1 : 2;
     }
 
     public interface TreeNodeClickListener {
@@ -306,7 +322,9 @@ public class TreeNode {
         }
 
         public View getNodeView() {
-            return createNodeView(mNode, (E) mNode.getValue());
+            @SuppressWarnings("unchecked")
+            E value = (E) mNode.getValue();
+            return createNodeView(mNode, value);
         }
 
         public abstract View createNodeView(TreeNode node, E value);

@@ -27,6 +27,7 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Environment;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -41,6 +42,7 @@ import com.eup.codeopsstudio.R;
 import com.github.ojilon.cooda.common.AsyncTask;
 import com.github.ojilon.cooda.common.Constants;
 import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.models.MetaDocument;
 import com.github.ojilon.cooda.common.util.FileUtil;
 import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.databinding.LayoutCodeEditorBinding;
@@ -149,6 +151,7 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
     public static final String TAG = "CodeEditorPane";
     public static final String KEY_LEFT_LINE = "left_line";
     public static final String KEY_FILE_PATH = "file_path";
+    public static final String KEY_FILE_URI = "file_uri";
     public static final String KEY_FILE_SIZE = "file_size";
     public static final String KEY_WAS_DIRTY = "was_dirty";
     public static final String KEY_FILE_TIME = "file_time";
@@ -162,6 +165,8 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
     private static final String LANG_SCOPE_PATH = Constants.TEXTMATE_ASSET_SCOPE_PATH;
 
     private String fileScope;
+    private MetaDocument mEditorDocument;
+    // Derived from mEditorDocument; null for SAF-backed documents.
     private File mEditorFile;
     private String fileExtension;
     private boolean isModified = false;
@@ -205,15 +210,15 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
         updateAlertVisibility(false);
         updateCrumbPanelVisibility();
 
-        binding.breadCrumbBar.setFile(mEditorFile);
-        binding.editor.setFile(mEditorFile);
         if (binding.breadCrumbBar.getAdapter() != null) {
             binding.breadCrumbBar.getAdapter()
                                  .setOnItemClickListener((anchorView, crumb, position) -> new CrumbTreePane(getContext(), anchorView).setPath(crumb.getFilePath()));
         }
 
-        if (mEditorFile == null) {
+        if (mEditorDocument == null) {
             restoreFileFromArguments();
+        } else {
+            setDocument(mEditorDocument);
         }
     }
 
@@ -268,17 +273,31 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
     @Override
     public void persist() {
         super.persist();
-        var cursor = binding.editor.getCursor();
-        addArguments(KEY_LEFT_COLUMN, cursor.getLeftColumn());
-        addArguments(KEY_LEFT_LINE, cursor.getLeftLine());
-        addArguments(KEY_FILE_PATH, mEditorFile.getAbsolutePath());
+        if (binding != null) {
+            var cursor = binding.editor.getCursor();
+            addArguments(KEY_LEFT_COLUMN, cursor.getLeftColumn());
+            addArguments(KEY_LEFT_LINE, cursor.getLeftLine());
+        }
+        if (mEditorFile != null) {
+            addArguments(KEY_FILE_PATH, mEditorFile.getAbsolutePath());
+            addArguments(KEY_FILE_URI, "");
+        } else if (mEditorDocument != null && mEditorDocument.getUri() != null) {
+            addArguments(KEY_FILE_PATH, "");
+            addArguments(KEY_FILE_URI, mEditorDocument.getUri().toString());
+        } else {
+            addArguments(KEY_FILE_PATH, "");
+            addArguments(KEY_FILE_URI, "");
+        }
         addArguments(KEY_FILE_EXTENSION, fileExtension);
         addArguments(KEY_FILE_SCOPE, fileScope);
 
         // Save file metadata for change detection
-        if (mEditorFile.exists()) {
-            addArguments(KEY_FILE_TIME, mEditorFile.lastModified());
-            addArguments(KEY_FILE_SIZE, mEditorFile.length());
+        if (mEditorDocument != null) {
+            mEditorDocument.refresh();
+            if (mEditorDocument.exists()) {
+                addArguments(KEY_FILE_TIME, mEditorDocument.lastModified());
+                addArguments(KEY_FILE_SIZE, mEditorDocument.length());
+            }
         }
 
         if (isModified()) {
@@ -333,19 +352,21 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
 
     private boolean hasFileChangedExternally() {
         final Map<String, Object> args = getArguments();
-        if (args == null || mEditorFile == null || !mEditorFile.exists()) return false;
+        if (args == null || mEditorDocument == null) return false;
+        mEditorDocument.refresh();
+        if (!mEditorDocument.exists()) return false;
 
         long persistedMTime = PaneFactoryImpl.requireLong(KEY_FILE_TIME, args);
         long persistedSize = PaneFactoryImpl.requireLong(KEY_FILE_SIZE, args);
 
-        long currentMTime = mEditorFile.lastModified();
-        long currentSize = mEditorFile.length();
+        long currentMTime = mEditorDocument.lastModified();
+        long currentSize = mEditorDocument.length();
 
         return persistedMTime != currentMTime || persistedSize != currentSize;
     }
 
     private void showFileModifiedDialog() {
-        String fileName = mEditorFile.getName();
+        String fileName = getDocumentName();
         String message = getString(R.string.file_modified_externally, fileName);
 
         new MaterialAlertDialogBuilder(requireContext()).setTitle(fileName).setMessage(message)
@@ -408,7 +429,7 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
         final var tilNameEditText = inflate.tilName.getEditText();
 
         tilName.setHint(R.string.enter_filename);
-        String defaultName = mEditorFile != null ? mEditorFile.getName() : "new_file.txt";
+        String defaultName = mEditorDocument != null ? getDocumentName() : "new_file.txt";
         tilNameEditText.setText(defaultName);
         tilNameEditText.setSelection(defaultName.length());
 
@@ -444,6 +465,13 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
     private void performSaveAs(String fileName) {
         if (Wizard.isEmpty(fileName)) {
             showSnackBar(getString(R.string.filename_cannot_be_empty));
+            return;
+        }
+        if (mEditorDocument == null) return;
+        if (mEditorFile == null) {
+            // Creating arbitrary sibling documents requires a tree URI, which single-document
+            // SAF picks do not carry. Keep Save As restricted to real files.
+            showSnackBar(getString(R.string.msg_save_as_unsupported_saf));
             return;
         }
 
@@ -544,10 +572,13 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
     private FileStats calculateFileStatistics() {
         FileStats stats = new FileStats();
 
-        if (mEditorFile != null && mEditorFile.exists()) {
-            stats.fileSize = mEditorFile.length();
-            stats.encoding = currentCharset.displayName();
+        if (mEditorDocument != null) {
+            mEditorDocument.refresh();
+            if (mEditorDocument.exists()) {
+                stats.fileSize = mEditorDocument.length();
+            }
         }
+        stats.encoding = currentCharset.displayName();
 
         String content = binding.editor.getText().toString();
         stats.totalLines         = binding.editor.getLineCount();
@@ -607,8 +638,8 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
 
                 binding.editor.getCursor().set(line, col);
                 setModified(true);
-                if (mEditorFile != null) {
-                    loadEditorLanguage(mEditorFile);
+                if (mEditorDocument != null) {
+                    loadEditorLanguageFromDocument(false);
                     boolean autoComplete = PreferencesUtils.enableAutoComplete();
                     boolean autoCloseBrackets = PreferencesUtils.enableBracketAutoClosing();
 
@@ -621,15 +652,21 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
     }
 
     private void readFileContent() {
+        final MetaDocument document = mEditorDocument;
+        if (document == null) {
+            setLoading(false);
+            return;
+        }
         setLoading(true);
-        fileOperationsManager.readFile(mEditorFile, () -> {
+        Runnable binaryHandler = () -> {
+            if (binding == null) return;
             updateAlertVisibility(true);
             searchManager.openSearchPanel(false);
-        }, result -> {
+        };
+        java.util.function.Consumer<String> contentHandler = result -> {
+            if (binding == null) return;
             binding.editor.setText(result, null);
-            if (mEditorFile != null) {
-                loadEditorLanguage(mEditorFile);
-            }
+            loadEditorLanguageFromDocument(false);
             setModified(false);
 
             if (!isContentLoaded) {
@@ -638,19 +675,34 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
 
             setLoading(false);
             logger.i(TAG, "File content loaded: " + getTitle());
-        });
+        };
+        if (mEditorFile != null) {
+            fileOperationsManager.readFile(mEditorFile, binaryHandler, contentHandler);
+        } else if (document.getUri() != null) {
+            fileOperationsManager.readFile(document.getUri(), document.getName(),
+                binaryHandler, contentHandler);
+        } else {
+            setLoading(false);
+            showSnackBar(getString(R.string.file_not_found));
+        }
     }
 
     private void readFileContentWithCharset(Charset charset) {
+        final MetaDocument document = mEditorDocument;
+        if (document == null) {
+            setLoading(false);
+            return;
+        }
         setLoading(true);
-        fileOperationsManager.readFileWithCharset(mEditorFile, charset, () -> {
+        Runnable binaryHandler = () -> {
+            if (binding == null) return;
             updateAlertVisibility(true);
             searchManager.openSearchPanel(false);
-        }, result -> {
+        };
+        java.util.function.Consumer<String> contentHandler = result -> {
+            if (binding == null) return;
             binding.editor.setText(result, null);
-            if (mEditorFile != null) {
-                loadEditorLanguage(mEditorFile);
-            }
+            loadEditorLanguageFromDocument(false);
             setModified(false);
             currentCharset = charset;
 
@@ -660,14 +712,24 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
 
             setLoading(false);
             logger.i(TAG, "File content loaded with charset " + charset + ": " + getTitle());
-        });
+        };
+        if (mEditorFile != null) {
+            fileOperationsManager.readFileWithCharset(mEditorFile, charset, binaryHandler,
+                contentHandler);
+        } else if (document.getUri() != null) {
+            fileOperationsManager.readFileWithCharset(document.getUri(), charset, binaryHandler,
+                contentHandler);
+        } else {
+            setLoading(false);
+            showSnackBar(getString(R.string.file_not_found));
+        }
     }
 
     @Nullable
-    private Pair<String, String> getEditorLanguageInfo(@NonNull File file) throws IOException {
+    private Pair<String, String> getEditorLanguageInfo(@NonNull String fileName) throws IOException {
         if (isInvalidContext()) return null;
 
-        String extension = FileUtil.getFileExtension(file);
+        String extension = FileUtil.getFileExtension(fileName);
 
         // Check cache first
         if (languageCache.containsKey(extension)) {
@@ -716,12 +778,20 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
 
     private void restoreFileFromArguments() {
         final Map<String, Object> args = getArguments();
-        if (args != null) {
-            String filePath = PaneFactoryImpl.requireString(KEY_FILE_PATH, args);
-            if (!Wizard.isEmpty(filePath)) {
-                mEditorFile = new File(filePath);
-                ILog.debug(TAG, "Restored mEditorFile from arguments: " + filePath);
+        if (args == null) return;
+        String fileUri = PaneFactoryImpl.requireString(KEY_FILE_URI, args);
+        if (!Wizard.isEmpty(fileUri)) {
+            MetaDocument document = MetaDocument.fromUri(requireContext(), Uri.parse(fileUri));
+            if (document != null) {
+                setDocument(document);
+                ILog.debug(TAG, "Restored SAF document from arguments: " + fileUri);
+                return;
             }
+        }
+        String filePath = PaneFactoryImpl.requireString(KEY_FILE_PATH, args);
+        if (!Wizard.isEmpty(filePath)) {
+            setFile(new File(filePath));
+            ILog.debug(TAG, "Restored mEditorFile from arguments: " + filePath);
         }
     }
 
@@ -766,7 +836,8 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
     }
 
     public void reloadFile() {
-        if (mEditorFile == null || !mEditorFile.exists()) {
+        if (mEditorDocument != null) mEditorDocument.refresh();
+        if (mEditorDocument == null || !mEditorDocument.exists()) {
             showSnackBar(getString(R.string.file_not_found));
             return;
         }
@@ -779,7 +850,8 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
     }
 
     public void reloadFileWithCharset(@NonNull Charset charset) {
-        if (mEditorFile == null || !mEditorFile.exists()) {
+        if (mEditorDocument != null) mEditorDocument.refresh();
+        if (mEditorDocument == null || !mEditorDocument.exists()) {
             showSnackBar(getString(R.string.file_not_found));
             return;
         }
@@ -810,7 +882,7 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
     }
 
     public void saveAs() {
-        if (binding == null || mEditorFile == null) return;
+        if (binding == null || mEditorDocument == null) return;
 
         String currentContent = binding.editor.getText().toString();
         if (currentContent.isEmpty()) {
@@ -832,7 +904,7 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
                 //noinspection StringBufferReplaceableByString
                 var message = new StringBuilder();
                 message.append("File Name: ")
-                       .append(mEditorFile != null ? mEditorFile.getName() : "Untitled")
+                       .append(mEditorDocument != null ? getDocumentName() : "Untitled")
                        .append("\n");
                 message.append("File Size: ").append(formatFileSize(stats.fileSize)).append("\n");
                 message.append("Total Lines: ").append(stats.totalLines).append("\n");
@@ -887,20 +959,39 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
     }
 
     public void refreshEditorLanguageSyntax() {
+        String name = getDocumentNameOrNull();
+        if (name == null) return;
         loadEditorLanguage(PreferencesUtils.enableAutoComplete(),
-            PreferencesUtils.enableBracketAutoClosing(), true, mEditorFile);
+            PreferencesUtils.enableBracketAutoClosing(), true, name);
     }
 
     public void loadEditorLanguage(@NonNull File file) {
+        loadEditorLanguage(file.getName());
+    }
+
+    public void loadEditorLanguage(@NonNull String fileName) {
         loadEditorLanguage(PreferencesUtils.enableAutoComplete(),
-            PreferencesUtils.enableBracketAutoClosing(), false, file);
+            PreferencesUtils.enableBracketAutoClosing(), false, fileName);
+    }
+
+    private void loadEditorLanguageFromDocument(boolean refresh) {
+        String name = getDocumentNameOrNull();
+        if (name != null) {
+            loadEditorLanguage(PreferencesUtils.enableAutoComplete(),
+                PreferencesUtils.enableBracketAutoClosing(), refresh, name);
+        }
     }
 
     public void loadEditorLanguage(boolean autoComplete, boolean autoCloseBrackets, boolean refresh,
         @NonNull File file) {
+        loadEditorLanguage(autoComplete, autoCloseBrackets, refresh, file.getName());
+    }
+
+    public void loadEditorLanguage(boolean autoComplete, boolean autoCloseBrackets, boolean refresh,
+        @NonNull String fileName) {
         if (refresh) setLoading(true);
 
-        AsyncTask.runNonCancelable(() -> getEditorLanguageInfo(file), (result, throwable) -> {
+        AsyncTask.runNonCancelable(() -> getEditorLanguageInfo(fileName), (result, throwable) -> {
             if (refresh) setLoading(false);
 
             if (binding == null) return; // View died
@@ -915,12 +1006,12 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
                 fileScope     = result.second;
                 setEditorLanguage(autoComplete, autoCloseBrackets, refresh, fileExtension,
                     fileScope);
-                initializeUnifiedLanguageProvider(file, fileExtension);
+                initializeUnifiedLanguageProvider(fileName, fileExtension);
             }
         });
     }
 
-    private void initializeUnifiedLanguageProvider(File file, String extension) {
+    private void initializeUnifiedLanguageProvider(String fileName, String extension) {
         try {
             // Clean up existing provider if any
             if (ulp != null) {
@@ -931,7 +1022,7 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
             ulp = new UnifiedLanguageProvider(logger, binding.editor,
                 extension.startsWith(".") ? extension : "." + extension);
             ulp.start();
-            logger.i(TAG, "UnifiedLanguageProvider started for: " + file.getName());
+            logger.i(TAG, "UnifiedLanguageProvider started for: " + fileName);
         } catch (Exception e) {
             logger.e(TAG, "Failed to initialize UnifiedLanguageProvider", e);
         }
@@ -954,8 +1045,32 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
         }
     }
 
+    /**
+     * @return the backing java.io.File, or null when editing a SAF document
+     */
+    @Nullable
     public File getFile() {
         return mEditorFile;
+    }
+
+    @Nullable
+    public MetaDocument getDocument() {
+        return mEditorDocument;
+    }
+
+    @NonNull
+    public String getDocumentName() {
+        String name = getDocumentNameOrNull();
+        return name != null ? name : getTitle();
+    }
+
+    @Nullable
+    private String getDocumentNameOrNull() {
+        if (mEditorDocument != null && mEditorDocument.getName() != null) {
+            return mEditorDocument.getName();
+        }
+        if (mEditorFile != null) return mEditorFile.getName();
+        return null;
     }
 
     public void doJumpToLine() {
@@ -965,14 +1080,24 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
     }
 
     public void setFile(File file) {
-        this.mEditorFile = file;
+        setDocument(file != null ? new MetaDocument(file) : null);
+    }
+
+    public void setDocument(@Nullable MetaDocument document) {
+        this.mEditorDocument = document;
+        this.mEditorFile = document != null ? document.toFile() : null;
         if (binding != null) {
-            binding.breadCrumbBar.setFile(file);
+            binding.breadCrumbBar.setFile(mEditorFile);
+            binding.editor.setFile(mEditorFile);
         }
     }
 
+    /**
+     * Stable identity for the edited file/document, or null when untitled.
+     */
+    @Nullable
     public String getFilePath() {
-        return mEditorFile.getAbsolutePath();
+        return mEditorDocument != null ? mEditorDocument.getPathKey() : null;
     }
 
     public SearchManager getSearchManager() {
@@ -1026,30 +1151,49 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
      * @param recreateIfDeleted recreates the editor file in case it was deleted
      */
     public void saveEditor(boolean recreateIfDeleted) {
-        runOnUiThread(() -> getEditor().setIndexing(true));
+        if (binding == null) return;
+        final MetaDocument document = mEditorDocument;
+        final File file = mEditorFile;
+        final String content = binding.editor.getText().toString();
+        final ContextualCodeEditor editor = getEditor();
+        if (editor != null) runOnUiThread(() -> editor.setIndexing(true));
 
         AsyncTask.runNonCancelable(() -> {
-            if (recreateIfDeleted && !mEditorFile.exists()) {
-                if (mEditorFile.createNewFile()) {
-                    logger.i(TAG, "File recreated for " + getTitle() + " editor");
-                } else {
-                    throw new IOException(
-                        "Failed to recreate file: " + mEditorFile.getAbsolutePath());
-                }
+            if (document == null) {
+                throw new IOException("No document associated with editor");
             }
-
-            fileOperationsManager.saveEditorContent(mEditorFile, binding.editor.getText()
-                                                                               .toString());
+            if (file != null) {
+                if (recreateIfDeleted && !file.exists()) {
+                    if (file.createNewFile()) {
+                        logger.i(TAG, "File recreated for " + getTitle() + " editor");
+                    } else {
+                        throw new IOException(
+                            "Failed to recreate file: " + file.getAbsolutePath());
+                    }
+                }
+                fileOperationsManager.saveEditorContent(file, content);
+            } else {
+                Uri uri = document.getUri();
+                if (uri == null) {
+                    throw new IOException("Document has no URI: " + document.getDisplayPath());
+                }
+                if (recreateIfDeleted && !document.exists()) {
+                    throw new IOException("Document no longer exists: " + uri);
+                }
+                fileOperationsManager.saveEditorContent(uri, content);
+            }
             return null;
         }, (result, throwable) -> {
-            getEditor().setIndexing(false);
+            if (editor != null) editor.setIndexing(false);
             if (throwable == null) {
                 ILog.info(TAG, "Successfully saved editor file, any persisted data was cleared to"
                     + " save memory");
                 addArguments(KEY_EDITOR_CONTENT, ""); // persisted editor content
                 setModified(false);
             } else {
-                var msg = "Error occurred while saving file: " + mEditorFile.getAbsolutePath()
+                String displayPath =
+                    document != null ? document.getDisplayPath() : getDocumentName();
+                var msg = "Error occurred while saving file: " + displayPath
                     + ", Reason: " + throwable.getMessage();
                 logger.e(TAG, msg);
                 showSnackBar(msg);
@@ -1099,21 +1243,22 @@ public class CodeEditorPane extends Pane implements SharedPreferences.OnSharedPr
 
             binding.editor.subscribeEvent(ContentChangeEvent.class,
                 (event, data) -> binding.editor.postDelayedInLifecycle(() -> {
-                if (mEditorFile == null) {
+                final MetaDocument document = mEditorDocument;
+                if (document == null) {
                     return;
                 }
 
-                if (!mEditorFile.exists()) {
+                if (!document.exists()) {
                     ILog.debug(TAG, String.format("File: %s does not exist",
-                        mEditorFile.getPath()));
+                        document.getDisplayPath()));
                     return;
                 }
 
                 AsyncTask.runNonCancelable(() -> {
                     String editorContent = binding.editor.getText().toString();
                     int bufferSize = PreferencesUtils.getCurrentBufferSize();
-                    var cs = EncodingDetector.detectFileEncoding(bufferSize, mEditorFile);
-                    var originalFileContent = FileUtils.readFileToString(mEditorFile, cs);
+                    String originalFileContent =
+                        fileOperationsManager.readFileContent(document, bufferSize);
                     return !originalFileContent.contentEquals(editorContent);
                 }, (isEditorModified, th) -> {
                     if (th == null) {

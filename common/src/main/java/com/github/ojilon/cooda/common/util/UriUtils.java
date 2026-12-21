@@ -229,13 +229,79 @@ public class UriUtils {
         return DocumentsContract.buildTreeDocumentUri(authority, docID);
     }
 
-    public static void takePersistableUriPermission(Context context, Uri uri, int flags) {
+    /**
+     * Persists read/write access to a SAF tree or document URI.
+     *
+     * <p>Some providers (including read-only trees) only grant read access. If taking the
+     * combined read+write flags fails, this retries with read-only before reporting failure.
+     *
+     * @return true when a persistable permission was successfully taken
+     */
+    public static boolean takePersistableUriPermission(Context context, Uri uri, int flags) {
         try {
             context.getContentResolver().takePersistableUriPermission(uri, flags);
             toast(context, "Permission granted for selected resource");
+            return true;
+        } catch (SecurityException e) {
+            int readOnlyFlags = flags & ~Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+            if (readOnlyFlags != flags && readOnlyFlags != 0) {
+                try {
+                    context.getContentResolver().takePersistableUriPermission(uri, readOnlyFlags);
+                    toast(context, "Read-only permission granted for selected resource");
+                    return true;
+                } catch (Exception retryError) {
+                    toast(context, "Error taking permission: for selected resource "
+                        + retryError.getMessage());
+                    return false;
+                }
+            }
+            toast(context, "Error taking permission: for selected resource " + e.getMessage());
+            return false;
         } catch (Exception e) {
             toast(context, "Error taking permission: for selected resource" + e.getMessage());
+            return false;
         }
+    }
+
+    /**
+     * Silent variant of {@link #takePersistableUriPermission(Context, Uri, int)} used for
+     * single-document picks where a provider may only grant a temporary (non-persistable)
+     * permission. Retries with read-only flags when write permission is not granted.
+     *
+     * @return true when a persistable permission was successfully taken
+     */
+    public static boolean tryTakePersistableUriPermission(Context context, Uri uri, int flags) {
+        try {
+            context.getContentResolver().takePersistableUriPermission(uri, flags);
+            return true;
+        } catch (SecurityException e) {
+            int readOnlyFlags = flags & ~Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+            if (readOnlyFlags != flags && readOnlyFlags != 0) {
+                try {
+                    context.getContentResolver().takePersistableUriPermission(uri, readOnlyFlags);
+                    return true;
+                } catch (Exception ignored) {
+                    return false;
+                }
+            }
+            return false;
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    /**
+     * @return true if the app currently holds a persisted read permission for the given URI.
+     */
+    public static boolean hasPersistedReadPermission(Context context, Uri uri) {
+        if (context == null || uri == null) return false;
+        for (android.content.UriPermission permission :
+            context.getContentResolver().getPersistedUriPermissions()) {
+            if (permission.getUri().equals(uri) && permission.isReadPermission()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void toast(Context context, String msg) {

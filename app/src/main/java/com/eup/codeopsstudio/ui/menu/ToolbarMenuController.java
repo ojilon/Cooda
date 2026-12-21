@@ -94,7 +94,10 @@ public final class ToolbarMenuController {
             @NonNull MenuItem item, int id, @NonNull CodeEditorPane editorPane) {
         if (id == R.id.menu_run) {
             editorPane.saveEditor();
-            mainViewModel.setWebViewPaneFile(editorPane.getFile());
+            java.io.File file = editorPane.getFile();
+            if (file != null) {
+                mainViewModel.setWebViewPaneFile(file);
+            }
             return true;
         } else if (id == R.id.menu_undo) {
             editorPane.undo();
@@ -255,7 +258,11 @@ public final class ToolbarMenuController {
         MenuItem run = menu.findItem(R.id.menu_run);
         if (run != null) {
             // NATIVE_CANDIDATE: markup detection could move to native later
-            run.setVisible(com.github.ojilon.cooda.common.Constants.isMarkUp(editorPane.getFile()));
+            // Preview currently requires a real File (WebViewPane loads a File path),
+            // so hide run/preview for SAF-backed documents (getFile() == null).
+            java.io.File file = editorPane.getFile();
+            run.setVisible(file != null
+                && com.github.ojilon.cooda.common.Constants.isMarkUp(editorPane.getDocumentName()));
         }
         MenuItem save = menu.findItem(R.id.menu_save_file);
         if (save != null) {

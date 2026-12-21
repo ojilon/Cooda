@@ -35,10 +35,9 @@ import com.eup.codeopsstudio.databinding.LayoutFileTreeItemBinding;
 import com.eup.codeopsstudio.models.ExtensionTable;
 import com.eup.codeopsstudio.tv.model.TreeNode;
 import com.eup.codeopsstudio.util.BaseUtil;
+import com.github.ojilon.cooda.common.models.MetaDocument;
 
-import java.io.File;
-
-public class FileTreeViewHolder extends TreeNode.BaseNodeViewHolder<File> {
+public class FileTreeViewHolder extends TreeNode.BaseNodeViewHolder<MetaDocument> {
 
     private LayoutFileTreeItemBinding binding;
 
@@ -47,14 +46,15 @@ public class FileTreeViewHolder extends TreeNode.BaseNodeViewHolder<File> {
     }
 
     @Override
-    public View createNodeView(@NonNull TreeNode node, @NonNull File file) {
+    public View createNodeView(@NonNull TreeNode node, @NonNull MetaDocument document) {
         binding = LayoutFileTreeItemBinding.inflate(LayoutInflater.from(context));
         View root = applyPadding(node, binding, BaseUtil.dpToPx(8));
-        binding.title.setText(file.getName());
+        String name = document.getName() != null ? document.getName() : "";
+        binding.title.setText(name);
 
-        if (file.isFile()) {
-            binding.icon.setImageResource(ExtensionTable.getExtensionIcon(file.getName()));
-        } else if (file.isDirectory()) {
+        if (document.isFile()) {
+            binding.icon.setImageResource(ExtensionTable.getExtensionIcon(name));
+        } else if (document.isDirectory()) {
             binding.icon.setImageResource(R.drawable.ic_chevron_right);
             rotateChevron(node.isExpanded());
         }
@@ -70,12 +70,14 @@ public class FileTreeViewHolder extends TreeNode.BaseNodeViewHolder<File> {
     }
 
     public void rotateChevron(boolean expanded) {
+        if (binding == null) return;
         setLoading(false);
         int rotateDegree = expanded ? 90 : 0;
         binding.icon.setRotation(rotateDegree);
     }
 
     public void setLoading(boolean loading) {
+        if (binding == null) return;
         final int index;
         if (loading) {
             index = 1;

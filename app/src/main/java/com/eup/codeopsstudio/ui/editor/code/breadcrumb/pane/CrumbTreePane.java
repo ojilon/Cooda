@@ -70,7 +70,9 @@ public class CrumbTreePane extends Pane implements TreeNode.TreeNodeClickListene
 
     @Override
     public void onClick(TreeNode node, Object value) {
-        File file = (File) value;
+        if (!(value instanceof com.github.ojilon.cooda.common.models.MetaDocument document)) return;
+        File file = document.toFile();
+        if (file == null) return;
 
         if (file.isFile()) {
             callFragmentMethod(MainFragment.TAG, "openFileInPane", file);
@@ -108,15 +110,20 @@ public class CrumbTreePane extends Pane implements TreeNode.TreeNodeClickListene
     }
 
     public void addChildrenToNode(@NonNull TreeNode parent) {
-        File[] fileArray = FileUtil.listFiles(parent.getValue());
-        Arrays.sort(fileArray, FileManager.DIR_FIRST_SORT);
-        for (File file : fileArray) {
-            addNewChild(parent, file);
+        com.github.ojilon.cooda.common.models.MetaDocument parentDoc = parent.getValue();
+        if (parentDoc == null) return;
+        java.util.List<com.github.ojilon.cooda.common.models.MetaDocument> documents =
+            parentDoc.listFiles();
+        documents.sort(com.github.ojilon.cooda.common.models.MetaDocument.DIR_FIRST_SORT);
+        for (com.github.ojilon.cooda.common.models.MetaDocument document : documents) {
+            addNewChild(parent, document);
         }
     }
 
-    public void addNewChild(@NonNull TreeNode parent, File file) {
-        TreeNode newNode = new TreeNode(file);
+    public void addNewChild(
+        @NonNull TreeNode parent,
+        com.github.ojilon.cooda.common.models.MetaDocument document) {
+        TreeNode newNode = new TreeNode(document);
         newNode.setViewHolder(new FileTreeViewHolder(requireContext()));
         parent.addChild(newNode);
     }

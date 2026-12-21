@@ -41,6 +41,7 @@ import com.eup.codeops.ast.core.util.UniqueNameBuilder;
 import com.eup.codeopsstudio.R;
 import com.github.ojilon.cooda.common.Constants;
 import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.models.MetaDocument;
 import com.github.ojilon.cooda.common.models.ProjectEvent;
 import com.github.ojilon.cooda.common.util.PreferencesUtils;
 import com.eup.codeopsstudio.databinding.FragmentBaseBinding;
@@ -99,7 +100,7 @@ public class BaseFragment extends Fragment
           mainViewModel.setBottomSheetState(BottomSheetBehavior.STATE_COLLAPSED);
         }
       };
-  private File lastOpenedProject;
+  private MetaDocument lastOpenedProject;
   private FragmentBaseBinding binding;
   private boolean closeUnPinnedProjectPanes;
   private SharedPreferences sharedPreferences;
@@ -157,8 +158,8 @@ public class BaseFragment extends Fragment
     int iconRes;
 
     if (pane instanceof CodeEditorPane editorPane) {
-      var file = editorPane.getFile();
-      iconRes = ExtensionTable.getExtensionIcon(file.getName());
+      String name = editorPane.getDocumentName();
+      iconRes = ExtensionTable.getExtensionIcon(name != null ? name : "");
     } else if (pane instanceof WebViewPane) {
       iconRes = R.drawable.ic_access_point;
     } else if (pane instanceof WelcomePane) {
@@ -221,8 +222,8 @@ public class BaseFragment extends Fragment
   @Override
   public String requireTabTitle(@NonNull Pane pane) {
     if (pane instanceof CodeEditorPane editor) {
-      File file = editor.getFile();
-      String name = (file != null) ? getUniqueName(file) : "INVALID-TAB";
+      MetaDocument document = editor.getDocument();
+      String name = (document != null) ? getUniqueName(document) : "INVALID-TAB";
       return editor.isModified() ? "*" + name : name;
     }
     return pane.getTitle();
@@ -461,15 +462,19 @@ public class BaseFragment extends Fragment
 
     mainViewModel.observeEditorFileOpening(
         getViewLifecycleOwner(),
-        file -> {
-          if (file != null && file.exists()) {
-            var fileName = file.getName();
-            if (fileName.endsWith(".apk")) {
+        document -> {
+          if (document == null || !document.exists()) {
+            return;
+          }
+          final String fileName = document.getName();
+          if (fileName != null && fileName.endsWith(".apk")) {
+            File file = document.toFile();
+            if (file != null) {
               Wizard.installApplication(requireContext(), file);
-            } else {
-              openFileInPane(file);
+              return;
             }
           }
+          openFileInPane(document);
         });
 
     mainViewModel
@@ -533,35 +538,51 @@ public class BaseFragment extends Fragment
   }
 
   public void openFileInPane(@NonNull File file) {
-    if (Constants.isPreviewAble(file)) {
+    openFileInPane(new MetaDocument(file));
+  }
+
+  public void openFileInPane(@NonNull MetaDocument document) {
+    File file = document.toFile();
+    if (file != null && Constants.isPreviewAble(file)) {
       addWebViewPane(file);
       return;
     }
 
-    if (FileManager.isOpenableFile(file)) {
-      addCodeEditorPane(file);
+    String name = document.getName();
+    if (name != null && FileManager.isOpenableFile(name)) {
+      addCodeEditorPane(document);
     }
   }
 
   public void addCodeEditorPane(@NonNull File file) {
-    ILog.debug(TAG, "addCodeEditorPane called - file: " + file.getName());
+    addCodeEditorPane(new MetaDocument(file));
+  }
+
+  public void addCodeEditorPane(@NonNull MetaDocument document) {
+    ILog.debug(TAG, "addCodeEditorPane called - document: " + document.getName());
+    final String newPath = paneWindowKey(document);
 
     CodeEditorPane editorPane =
         paneWindow.findPane(
             CodeEditorPane.class,
             pane -> {
               String path = pane.getFilePath();
-              boolean found = path != null && path.equals(file.getAbsolutePath());
-              return found;
+              return path != null && path.equals(newPath);
             });
 
     if (editorPane == null) {
-      editorPane = new CodeEditorPane(requireContext(), file.getName());
-      editorPane.setFile(file);
+      String title = document.getName() != null ? document.getName() : getString(R.string.untitled);
+      editorPane = new CodeEditorPane(requireContext(), title);
+      editorPane.setDocument(document);
       paneWindow.add(editorPane, true);
     } else {
       paneWindow.selectTab(editorPane);
     }
+  }
+
+  private String paneWindowKey(@NonNull MetaDocument document) {
+    File file = document.toFile();
+    return file != null ? file.getAbsolutePath() : document.getPathKey();
   }
 
   public void addWebViewPane(@NonNull File file) {
@@ -576,16 +597,44 @@ public class BaseFragment extends Fragment
     paneWindow.add(webViewPane, true);
   }
 
-  private String getUniqueName(@NonNull File file) {
-    String root = lastOpenedProject != null ? lastOpenedProject.getAbsolutePath() : "";
-    UniqueNameBuilder<File> builder = new UniqueNameBuilder<>(root, File.separator);
+  private String getUniqueName(@NonNull MetaDocument document) {
+    String root = "";
+    if (lastOpenedProject != null && lastOpenedProject.getPathKey() != null) {
+      root = lastOpenedProject.getPathKey();
+    }
+    UniqueNameBuilder<MetaDocument> builder = new UniqueNameBuilder<>(root, "/");
     for (Pane pane : paneWindow.getPanes()) {
-      if (pane instanceof CodeEditorPane cep && cep.getFile() != null) {
-        builder.addPath(cep.getFile(), cep.getFile().getAbsolutePath());
+      if (pane instanceof CodeEditorPane cep) {
+        MetaDocument doc = cep.getDocument();
+        String docPath = doc != null ? uniqueTabPath(doc, root) : null;
+        if (doc != null && docPath != null) {
+          builder.addPath(doc, docPath);
+        }
       }
     }
-    builder.addPath(file, file.getAbsolutePath());
-    return builder.getShortPath(file);
+    String path = uniqueTabPath(document, root);
+    if (path == null) {
+      String name = document.getName();
+      return name != null ? name : "INVALID-TAB";
+    }
+    builder.addPath(document, path);
+    return builder.getShortPath(document);
+  }
+
+  /**
+   * Tab path used for unique short-name computation. SAF documents outside the currently opened
+   * project tree (e.g. single-document picks) have no shared prefix with the project root, so use
+   * their display name instead of a long content:// URI.
+   */
+  @Nullable
+  private String uniqueTabPath(@NonNull MetaDocument document, @Nullable String root) {
+    String path = paneWindowKey(document);
+    if (path == null) return null;
+    if (!root.isEmpty() && !path.startsWith(root)) {
+      String name = document.getName();
+      return name != null ? "/" + name : path;
+    }
+    return path;
   }
 
   private void restoreViewState(int sheetBehaviour) {
@@ -602,13 +651,13 @@ public class BaseFragment extends Fragment
 
   @Subscribe(threadMode = ThreadMode.MAIN)
   public void onProjectEvent(ProjectEvent event) {
-    File currentProject = event.getFile();
+    MetaDocument currentProject = event.getDocument();
     if (currentProject == null) {
       return;
     }
 
     if (lastOpenedProject != null
-        && !Objects.equals(lastOpenedProject.getAbsolutePath(), currentProject.getAbsolutePath())
+        && !Objects.equals(lastOpenedProject.getPathKey(), currentProject.getPathKey())
         && closeUnPinnedProjectPanes) {
       paneWindow.closeAll(false, pane -> !(pane instanceof WelcomePane));
     }

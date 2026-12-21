@@ -72,7 +72,13 @@ public class BreadCrumbPanel extends RecyclerView {
     }
 
     public void setFile(File file) {
-        if (visible && file != null) {
+        if (file == null) {
+            breadCrumbs.clear();
+            adapter.notifyDataSetChanged();
+            adapter.submitList(new ArrayList<>());
+            return;
+        }
+        if (visible) {
             breadCrumbs.clear();
 
             while (file != null) {

@@ -34,6 +34,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.FragmentActivity;
 
 import com.eup.codeopsstudio.R;
+import com.github.ojilon.cooda.common.models.MetaDocument;
 import com.github.ojilon.cooda.common.util.FileUtil;
 import com.eup.codeopsstudio.databinding.LayoutDialogProgressBinding;
 import com.eup.codeopsstudio.databinding.LayoutDialogTextInputBinding;
@@ -93,6 +94,195 @@ public class FileManager {
      */
     public static boolean isValidTextFile(String documentName) {
         return com.github.ojilon.cooda.logic.text.FileNames.isValidTextFile(documentName);
+    }
+
+    /**
+     * Document-aware variant of {@link #startFileTask(FileAction, File, TaskListener)}. Works for
+     * both File-backed and SAF DocumentFile-backed documents.
+     */
+    public void startFileTask(final FileAction fileAction, final MetaDocument document,
+        final TaskListener listener) {
+        if (document == null) return;
+        String title = "";
+        String message = "";
+        String hint = "";
+        String fileName = "";
+        String positiveButtonLabel = "";
+        String negativeButtonLabel = "";
+
+        if (fileAction == FileAction.CREATE_FILE) {
+            title               = context.getString(R.string.new_file);
+            message             = context.getString(R.string.prompt_contains_slashes) + "\n\n"
+                + context.getString(R.string.destination_path, document.getDisplayPath());
+            hint                = context.getString(R.string.prompt_file_name);
+            positiveButtonLabel = context.getString(R.string.create);
+            negativeButtonLabel = context.getString(R.string.cancel);
+        } else if (fileAction == FileAction.CREATE_FOLDER) {
+            title               = context.getString(R.string.new_folder);
+            message             = context.getString(R.string.prompt_contains_slashes);
+            hint                = context.getString(R.string.prompt_folder_name);
+            positiveButtonLabel = context.getString(R.string.create);
+            negativeButtonLabel = context.getString(R.string.cancel);
+        } else {
+            final String fileInfo =
+                document.getName() + "[" + document.getDisplayPath() + "]";
+            if (fileAction == FileAction.DELETE_FILE) {
+                title               = context.getString(R.string.confirm_delete);
+                message             = context.getString(R.string.msg_confirm_delete, fileInfo);
+                positiveButtonLabel = context.getString(R.string.yes);
+                negativeButtonLabel = context.getString(R.string.no);
+            } else if (fileAction == FileAction.DELETE_FOLDER) {
+                title               = context.getString(R.string.confirm_delete);
+                message             = context.getString(R.string.msg_confirm_delete, fileInfo);
+                positiveButtonLabel = context.getString(R.string.yes);
+                negativeButtonLabel = context.getString(R.string.no);
+            } else if (fileAction == FileAction.RENAME_FILE) {
+                fileName            = document.getName();
+                title               = context.getString(R.string.rename);
+                message             = context.getString(R.string.msg_rename,
+                    context.getString(R.string.file));
+                hint                = context.getString(R.string.prompt_new_name);
+                positiveButtonLabel = context.getString(R.string.rename);
+                negativeButtonLabel = context.getString(R.string.cancel);
+            } else if (fileAction == FileAction.RENAME_FOLDER) {
+                fileName            = document.getName();
+                title               = context.getString(R.string.rename);
+                message             = context.getString(R.string.msg_rename,
+                    context.getString(R.string.folder));
+                hint                = context.getString(R.string.prompt_new_name);
+                positiveButtonLabel = context.getString(R.string.yes);
+                negativeButtonLabel = context.getString(R.string.cancel);
+            }
+        }
+        LayoutDialogTextInputBinding binding =
+            LayoutDialogTextInputBinding.inflate(LayoutInflater.from(context));
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context);
+        builder.setTitle(title);
+        builder.setMessage(message);
+        if (fileAction == FileAction.CREATE_FILE || fileAction == FileAction.CREATE_FOLDER
+            || fileAction == FileAction.RENAME_FILE || fileAction == FileAction.RENAME_FOLDER) {
+            builder.setView(binding.getRoot());
+            binding.tilName.setHint(hint);
+            if (binding.tilName.getEditText() != null) {
+                binding.tilName.getEditText().setText(fileName);
+            }
+        }
+
+        builder.setPositiveButton(positiveButtonLabel, (dialog, which) -> {
+            if (binding.tilName.getEditText() != null) {
+                executeDocumentFileTask(fileAction,
+                    binding.tilName.getEditText().getText().toString(), document, listener);
+            }
+        });
+        builder.setNegativeButton(negativeButtonLabel, null);
+        builder.show();
+    }
+
+    @SuppressLint("StaticFieldLeak")
+    @SuppressWarnings("deprecation")
+    private void executeDocumentFileTask(final FileAction fileAction, final String newFileName,
+        final MetaDocument document, final TaskListener listener) {
+        new AsyncTask<Void, Integer, Object>() {
+            @Override
+            protected Object doInBackground(Void... params) {
+                switch (fileAction) {
+                    case CREATE_FILE:
+                        return createDocumentFile(document, newFileName);
+                    case CREATE_FOLDER:
+                        return createDocumentFolder(document, newFileName);
+                    case DELETE_FILE:
+                    case DELETE_FOLDER:
+                        return document.delete();
+                    case RENAME_FILE:
+                    case RENAME_FOLDER:
+                        return renameDocument(document, newFileName);
+                    default:
+                        return null;
+                }
+            }
+
+            @Override
+            protected void onPreExecute() {
+                if (fileAction == FileAction.DELETE_FILE
+                    || fileAction == FileAction.DELETE_FOLDER) {
+                    showProgressDialog(fileAction, document);
+                }
+            }
+
+            @Override
+            protected void onPostExecute(Object result) {
+                if (fileAction == FileAction.DELETE_FILE
+                    || fileAction == FileAction.DELETE_FOLDER) {
+                    hideProgressDialog();
+                }
+                if (result instanceof Boolean || result instanceof MetaDocument) {
+                    listener.onTaskComplete(result);
+                }
+            }
+        }.execute();
+    }
+
+    private void showProgressDialog(FileAction fileAction, MetaDocument document) {
+        LayoutDialogProgressBinding binding =
+            LayoutDialogProgressBinding.inflate(LayoutInflater.from(context));
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context);
+        builder.setView(binding.getRoot());
+        final String SPACE = " ";
+        if (fileAction == FileAction.DELETE_FILE || fileAction == FileAction.DELETE_FOLDER) {
+            binding.textView.setText(
+                context.getString(R.string.msg_deleting_action, SPACE + document.getName()));
+        } else {
+            binding.textView.setText(context.getString(R.string.processing)
+                + context.getString(com.eup.codeopsstudio.R.string.three_ellipsis));
+        }
+        builder.setCancelable(false);
+        alertDialog = builder.show();
+    }
+
+    @Nullable
+    private MetaDocument createDocumentFile(MetaDocument currentDir, String fileName) {
+        try {
+            MetaDocument existing = currentDir.resolve(fileName);
+            if (existing != null && existing.exists()) return existing;
+            MetaDocument created = currentDir.createFile(fileName, "text/plain");
+            if (created == null) {
+                logger.e(LOG_TAG, context.getString(R.string.failed_to_create_file) + " ["
+                    + currentDir.getDisplayPath() + "]");
+            }
+            return created;
+        } catch (Exception e) {
+            logger.e(LOG_TAG, context.getString(R.string.failed_to_create_file) + " ["
+                + context.getString(R.string.cause) + "] " + e.getMessage());
+            return null;
+        }
+    }
+
+    @Nullable
+    private MetaDocument createDocumentFolder(MetaDocument currentDir, String folderName) {
+        try {
+            MetaDocument existing = currentDir.resolve(folderName);
+            if (existing != null && existing.exists() && existing.isDirectory()) return existing;
+            MetaDocument created = currentDir.createDirectoryDocument(folderName);
+            if (created == null) {
+                logger.e(LOG_TAG, context.getString(R.string.failed_to_create_folder) + " ["
+                    + currentDir.getDisplayPath() + "]");
+            }
+            return created;
+        } catch (Exception e) {
+            logger.e(LOG_TAG, context.getString(R.string.failed_to_create_folder) + " ["
+                + context.getString(R.string.cause) + "] " + e.getMessage());
+            return null;
+        }
+    }
+
+    @Nullable
+    private MetaDocument renameDocument(MetaDocument document, String newName) {
+        if (document.renameTo(newName)) {
+            return document;
+        }
+        logger.e(LOG_TAG, context.getString(R.string.failed_to_rename_file) + " ["
+            + document.getDisplayPath() + "]");
+        return null;
     }
 
     public void startFileTask(final FileAction fileAction, final File file,

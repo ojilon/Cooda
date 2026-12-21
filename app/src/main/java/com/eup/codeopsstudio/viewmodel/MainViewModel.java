@@ -35,6 +35,7 @@ import androidx.lifecycle.ViewModel;
 import com.eup.codeopsstudio.IdeApplication;
 import com.eup.codeopsstudio.R;
 import com.github.ojilon.cooda.common.models.Event;
+import com.github.ojilon.cooda.common.models.MetaDocument;
 import com.eup.codeopsstudio.domain.events.PermissionEvent;
 import com.eup.codeopsstudio.logger.model.LogModel;
 import com.eup.codeopsstudio.models.ProgressModel;
@@ -106,11 +107,11 @@ public class MainViewModel extends ViewModel {
   /** WebView pane file observable. */
   private final MutableLiveData<File> mWebViewPaneFile = new MutableLiveData<>();
 
-  /** Tree-fragment view file observable. */
-  private final MutableLiveData<File> mTreeFragmentViewFile = new MutableLiveData<>();
+  /** Tree-fragment project directory observable (file or SAF document tree). */
+  private final MutableLiveData<MetaDocument> mTreeFragmentViewFile = new MutableLiveData<>();
 
-  /** Editor file-open observable. */
-  private final MutableLiveData<File> mOpenEditorFile = new MutableLiveData<>();
+  /** Editor file-open observable (file or SAF document). */
+  private final MutableLiveData<MetaDocument> mOpenEditorFile = new MutableLiveData<>();
 
   /** Zip-file picker observable. */
   private final MutableLiveData<File> pickZipFile = new MutableLiveData<>();
@@ -302,7 +303,8 @@ public class MainViewModel extends ViewModel {
    * @param lifecycleOwner the owner whose lifecycle controls observation
    * @param observer the observer to receive file updates
    */
-  public void observeEditorFileOpening(LifecycleOwner lifecycleOwner, Observer<File> observer) {
+  public void observeEditorFileOpening(
+      LifecycleOwner lifecycleOwner, Observer<MetaDocument> observer) {
     mOpenEditorFile.observe(lifecycleOwner, observer);
   }
 
@@ -316,13 +318,18 @@ public class MainViewModel extends ViewModel {
    * @param observer the observer to receive file updates
    */
   public void observeSetTreeViewFragmentFile(
-      LifecycleOwner lifecycleOwner, Observer<File> observer) {
+      LifecycleOwner lifecycleOwner, Observer<MetaDocument> observer) {
     this.mTreeFragmentViewFile.observe(lifecycleOwner, observer);
   }
 
   /** Open a file in the editor. */
   public void openEditorFile(File file) {
-    mOpenEditorFile.setValue(file);
+    openEditorDocument(file != null ? new MetaDocument(file) : null);
+  }
+
+  /** Open a file or SAF document in the editor. */
+  public void openEditorDocument(MetaDocument document) {
+    mOpenEditorFile.setValue(document);
   }
 
   /** Request an exit confirmation. */
@@ -332,7 +339,12 @@ public class MainViewModel extends ViewModel {
 
   /** Set the tree view fragment's directory tree file. */
   public void setTreeViewFragmentTreeDir(File file) {
-    mTreeFragmentViewFile.setValue(file);
+    setTreeViewFragmentTreeDir(file != null ? new MetaDocument(file) : null);
+  }
+
+  /** Set the tree view fragment's project directory (file or SAF tree). */
+  public void setTreeViewFragmentTreeDir(MetaDocument document) {
+    mTreeFragmentViewFile.setValue(document);
   }
 
   /** Get the main progress model observable. */

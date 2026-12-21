@@ -25,6 +25,7 @@ package com.eup.codeopsstudio.ui.explore;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.FileObserver;
 import android.view.LayoutInflater;
@@ -49,6 +50,7 @@ import com.eup.codeopsstudio.adapters.holder.FileTreeViewHolder;
 import com.github.ojilon.cooda.common.AsyncTask;
 import com.github.ojilon.cooda.common.Constants;
 import com.github.ojilon.cooda.common.ILog;
+import com.github.ojilon.cooda.common.models.MetaDocument;
 import com.github.ojilon.cooda.common.models.ProjectEvent;
 import com.github.ojilon.cooda.common.util.FileUtil;
 import com.github.ojilon.cooda.common.util.PreferencesUtils;
@@ -135,7 +137,8 @@ public class TreeViewFragment extends Fragment
     mMainViewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
     mSavedStateViewModel = new ViewModelProvider(requireActivity()).get(SavedStateViewModel.class);
     logger.attach(requireActivity());
-    mMainViewModel.observeSetTreeViewFragmentFile(getViewLifecycleOwner(), this::populateFileTree);
+    mMainViewModel.observeSetTreeViewFragmentFile(
+        getViewLifecycleOwner(), this::populateProjectTree);
 
     mSavedStateViewModel
         .getTreeViewFragmentTreeState()
@@ -172,13 +175,29 @@ public class TreeViewFragment extends Fragment
   @CallSuper
   public void onStop() {
     super.onStop();
-    if (rootNode != null) {
-      // save as last opened
-      var projectDir = rootNode.getValue().getAbsolutePath();
-      PreferencesUtils.getLastOpenedProjectPreferences()
-          .edit()
-          .putString(Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT, projectDir)
-          .apply();
+    if (rootNode != null && rootNode.getValue() != null) {
+      // save as last opened: file-backed projects store the absolute path, SAF projects
+      // store the persisted tree URI.
+      MetaDocument project = rootNode.getValue();
+      File projectFile = project.toFile();
+      SharedPreferences.Editor editor =
+          PreferencesUtils.getLastOpenedProjectPreferences().edit();
+      if (projectFile != null) {
+        editor.putString(
+            Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT,
+            projectFile.getAbsolutePath());
+        editor.remove(Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT_URI);
+      } else {
+        android.net.Uri treeUri = project.getTreeUri();
+        if (treeUri == null) treeUri = project.getUri();
+        if (treeUri != null) {
+          editor.putString(
+              Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT_URI,
+              treeUri.toString());
+          editor.remove(Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT);
+        }
+      }
+      editor.apply();
     }
   }
 
@@ -198,14 +217,14 @@ public class TreeViewFragment extends Fragment
 
   @Override
   public void onClick(TreeNode node, Object value) {
-    var mFile = (File) value;
+    if (!(value instanceof MetaDocument document)) return;
 
-    if (mFile.isFile()) {
+    if (document.isFile()) {
       FragmentManager fm = requireActivity().getSupportFragmentManager();
       if (fm.findFragmentByTag(MainFragment.TAG) instanceof MainFragment mf) {
-          mf.openFileInPane(mFile);
+          mf.openFileInPane(document);
       }
-    } else if (mFile.isDirectory()) {
+    } else if (document.isDirectory()) {
       if (node.isExpanded()) {
         collapseNode(node);
         return;
@@ -243,10 +262,13 @@ public class TreeViewFragment extends Fragment
   }
 
   public void addChildrenToNode(@NonNull TreeNode parent) {
-    List<File> files = toSortedList(FileUtil.listFiles(parent.getValue()));
+    MetaDocument parentDoc = parent.getValue();
+    if (parentDoc == null) return;
+    List<MetaDocument> documents = parentDoc.listFiles();
+    documents.sort(MetaDocument.DIR_FIRST_SORT);
 
-    for (File file : files) {
-      var child = new TreeNode(file);
+    for (MetaDocument document : documents) {
+      var child = new TreeNode(document);
       child.setViewHolder(new FileTreeViewHolder(requireContext()));
       parent.addChild(child);
     }
@@ -309,10 +331,15 @@ public class TreeViewFragment extends Fragment
     if (rootNode == null || rootNode.getValue() == null) {
       return;
     }
+    File watchedDir = rootNode.getValue().toFile();
+    if (watchedDir == null) {
+      // FileObserver is only available for real filesystem trees.
+      return;
+    }
 
     switch (event) {
       case FileObserver.DELETE_SELF:
-        File deletedDir = rootNode.getValue();
+        File deletedDir = watchedDir;
 
         if (deletedDir.getAbsolutePath().equals(path)) {
           String deletedDirName = deletedDir.getName();
@@ -321,11 +348,11 @@ public class TreeViewFragment extends Fragment
           logger.i(LOG_TAG, delete_msg + ", this action was probably executed by another app");
         } else {
           // A subfolder was deleted - reload the tree view
-          updateFileTree(rootNode.getValue());
+          refreshRootTree();
         }
         break;
       case FileObserver.MOVE_SELF:
-        File movedDir = rootNode.getValue();
+        File movedDir = watchedDir;
 
         if (movedDir.getAbsolutePath().equals(path)) {
           String movedDirName = movedDir.getName();
@@ -334,7 +361,7 @@ public class TreeViewFragment extends Fragment
           logger.i(LOG_TAG, moved_msg + ", this action was probably executed by another app");
         } else {
           // A subfolder was moved - reload the tree view
-          updateFileTree(rootNode.getValue());
+          refreshRootTree();
         }
         break;
       case FileObserver.MOVED_FROM, FileObserver.MOVED_TO, FileObserver.CREATE, FileObserver.DELETE:
@@ -362,13 +389,25 @@ public class TreeViewFragment extends Fragment
 
   private void performDebouncedUpdate() {
     updatePending = false;
+    refreshRootTree();
+  }
+
+  private void refreshRootTree() {
     if (rootNode != null && rootNode.getValue() != null) {
       updateFileTree(rootNode.getValue());
     }
   }
 
-  public void addNewChild(TreeNode parent, File file) {
-    var newNode = new TreeNode(file);
+  private void updateFileTree(@NonNull MetaDocument dir) {
+    if (treeView != null) {
+      fileTreeSavedState = treeView.getSaveState();
+      populateProjectTree(dir);
+    }
+  }
+
+  public void addNewChild(TreeNode parent, MetaDocument document) {
+    if (document == null) return;
+    var newNode = new TreeNode(document);
     newNode.setViewHolder(new FileTreeViewHolder(requireContext()));
     parent.addChild(newNode);
   }
@@ -384,11 +423,14 @@ public class TreeViewFragment extends Fragment
         PreferencesUtils.clearPreference(
             PreferencesUtils.getLastOpenedProjectPreferences(),
             Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT);
+        PreferencesUtils.clearPreference(
+            PreferencesUtils.getLastOpenedProjectPreferences(),
+            Constants.SharedPreferenceKeys.KEY_LAST_OPENED_PROJECT_URI);
         fileTreeSavedState = null;
         unbindFileWatcherService();
       }
 
-      EventBus.getDefault().post(new ProjectEvent(null));
+      EventBus.getDefault().post(new ProjectEvent((MetaDocument) null));
       updateViewsVisibility();
     }
   }
@@ -447,7 +489,7 @@ public class TreeViewFragment extends Fragment
     }
   }
 
-  private List<ActionModel> buildOptions(@NonNull File file, boolean isRoot) {
+  private List<ActionModel> buildOptions(@NonNull MetaDocument document, boolean isRoot) {
     List<ActionModel> listItems = new ArrayList<>();
 
     if (isRoot) listItems.add(action(R.drawable.ic_refresh, R.string.refresh));
@@ -455,7 +497,7 @@ public class TreeViewFragment extends Fragment
     listItems.add(action(R.drawable.ic_content_copy, R.string.copy_path));
     listItems.add(action(R.drawable.ic_delete_outline, R.string.delete));
 
-    if (file.isDirectory()) {
+    if (document.isDirectory()) {
       listItems.add(action(R.drawable.ic_file_plus_outline, R.string.new_file));
       listItems.add(action(R.drawable.ic_folder_plus_outline, R.string.new_folder));
     }
@@ -490,10 +532,11 @@ public class TreeViewFragment extends Fragment
   }
 
   private void handleOptionClick(
-      ActionModel model, File file, @Nullable TreeNode node, boolean isRoot) {
-    if (!file.exists()) {
+      ActionModel model, MetaDocument document, @Nullable TreeNode node, boolean isRoot) {
+    if (document == null || !document.exists()) {
       ILog.warning(
-          TAG, "Cannot handle options file/folder " + file.getAbsolutePath() + "does not exist");
+          TAG, "Cannot handle options file/folder "
+              + (document != null ? document.getDisplayPath() : "null") + " does not exist");
       return;
     }
 
@@ -502,12 +545,13 @@ public class TreeViewFragment extends Fragment
     if (label.equals(getString(R.string.refresh)) && isRoot) {
       updateFileTree(rootNode.getValue());
     } else if (label.equals(getString(R.string.copy_path))) {
-      BaseUtil.copyToClipBoard(file.getAbsolutePath(), true);
+      BaseUtil.copyToClipBoard(document.getDisplayPath(), true);
     } else if (label.equals(getString(R.string.delete))) {
-      FileAction action = file.isFile() ? FileAction.DELETE_FILE : FileAction.DELETE_FOLDER;
+      FileAction action =
+          document.isFile() ? FileAction.DELETE_FILE : FileAction.DELETE_FOLDER;
       fileManager.startFileTask(
           action,
-          file,
+          document,
           object -> {
             if (object instanceof Boolean && (Boolean) object) {
               if (isRoot) {
@@ -520,9 +564,9 @@ public class TreeViewFragment extends Fragment
     } else if (label.equals(getString(R.string.new_file))) {
       fileManager.startFileTask(
           FileAction.CREATE_FILE,
-          file,
+          document,
           object -> {
-            if (object instanceof File newFile) {
+            if (object instanceof MetaDocument newFile) {
               addNewChild(effectiveNode(node), newFile);
               expandNode(effectiveNode(node));
             }
@@ -530,24 +574,26 @@ public class TreeViewFragment extends Fragment
     } else if (label.equals(getString(R.string.new_folder))) {
       fileManager.startFileTask(
           FileAction.CREATE_FOLDER,
-          file,
+          document,
           object -> {
-            if (object instanceof File newFolder) {
+            if (object instanceof MetaDocument newFolder) {
               addNewChild(effectiveNode(node), newFolder);
               expandNode(effectiveNode(node));
             }
           });
     } else if (label.equals(getString(R.string.rename))) {
-      FileAction action = file.isFile() ? FileAction.RENAME_FILE : FileAction.RENAME_FOLDER;
+      FileAction action =
+          document.isFile() ? FileAction.RENAME_FILE : FileAction.RENAME_FOLDER;
+      final boolean wasFile = document.isFile();
       fileManager.startFileTask(
           action,
-          file,
+          document,
           object -> {
-            if (object instanceof File renamed) {
+            if (object instanceof MetaDocument renamed) {
               if (isRoot) {
                 updateFileTree(renamed);
               } else {
-                if (file.isFile()) {
+                if (wasFile) {
                   updateFileTree(rootNode.getValue());
                 } else {
                   expandNode(node != null ? node.getParent() : rootNode);
@@ -571,17 +617,21 @@ public class TreeViewFragment extends Fragment
    *
    * @param dir The directory
    */
-  private void populateFileTree(File dir) {
-    if (getContext() == null || dir == null) return;
+  private void populateProjectTree(@Nullable MetaDocument dir) {
+    if (getContext() == null || binding == null || dir == null) return;
 
-    if (!Wizard.isEmpty(lastOpenedFilePath) && !lastOpenedFilePath.equals(dir.getAbsolutePath())) {
+    String projectKey = dir.getPathKey();
+    if (!Wizard.isEmpty(lastOpenedFilePath) && projectKey != null
+        && !lastOpenedFilePath.equals(projectKey)) {
       fileTreeSavedState = null; // clear state if dir is different
     } else if (Wizard.isEmpty(lastOpenedFilePath)) {
-      lastOpenedFilePath = dir.getAbsolutePath();
+      lastOpenedFilePath = projectKey;
     }
 
     doCloseFolder(false);
-    mMainViewModel.setToolbarSubTitle(FileUtil.getFileNameWithoutExtension(dir));
+    String projectName = dir.getName();
+    mMainViewModel.setToolbarSubTitle(
+        projectName != null ? FileUtil.getFileNameWithoutExtension(projectName) : null);
     rootNode = TreeNode.root(dir);
     rootNode.setViewHolder(new FileTreeViewHolder(requireContext()));
 
@@ -590,6 +640,7 @@ public class TreeViewFragment extends Fragment
     listNode(
         rootNode,
         () -> {
+          if (binding == null) return;
           treeView = new AndroidTreeView(requireContext(), rootNode, R.drawable.ripple_item);
           treeView.setDefaultNodeClickListener(this);
           treeView.setDefaultNodeLongClickListener(this);
@@ -613,7 +664,13 @@ public class TreeViewFragment extends Fragment
           }
         });
     updateViewsVisibility();
-    bindFileWatcherService(dir);
+    File watchedDir = dir.toFile();
+    if (watchedDir != null) {
+      bindFileWatcherService(watchedDir);
+    } else {
+      // FileObserver cannot observe virtual DocumentsProvider trees (e.g. Termux).
+      unbindFileWatcherService();
+    }
   }
 
   private void restoreNodeState(TreeNode node, Set<String> openNodes) {
@@ -638,21 +695,22 @@ public class TreeViewFragment extends Fragment
         .show();
   }
 
-  private void showOptionsBottomSheet(@NonNull File file, @Nullable TreeNode node, boolean isRoot) {
+  private void showOptionsBottomSheet(
+      @NonNull MetaDocument document, @Nullable TreeNode node, boolean isRoot) {
     var bottomSheetDialog = new BottomSheetDialog(requireActivity());
     var bind = LayoutSheetListBinding.inflate(getLayoutInflater());
     bottomSheetDialog.setContentView(bind.getRoot());
 
     var adapter = new ActionAdapter();
-    adapter.submitList(buildOptions(file, isRoot));
+    adapter.submitList(buildOptions(document, isRoot));
     adapter.setOnItemClickListener(
         model -> {
-          handleOptionClick(model, file, node, isRoot);
+          handleOptionClick(model, document, node, isRoot);
           bottomSheetDialog.dismiss();
         });
 
-    bind.title.setText(file.getName());
-    bind.summary.setText(file.getAbsolutePath());
+    bind.title.setText(document.getName());
+    bind.summary.setText(document.getDisplayPath());
     bind.sheetList.setLayoutManager(new LinearLayoutManager(requireContext()));
     bind.sheetList.setHasFixedSize(true);
     bind.sheetList.setAdapter(adapter);
@@ -668,19 +726,5 @@ public class TreeViewFragment extends Fragment
     }
   }
 
-  /**
-   * Updates the file tree view with the contents of the specified directory.
-   *
-   * <p>The current tree state is preserved before repopulating, so that any expanded or selected
-   * nodes can be restored after the update.
-   *
-   * @param dir The directory whose contents should be displayed in the file tree.
-   */
-  private void updateFileTree(@NonNull File dir) {
-    if (treeView != null) {
-      fileTreeSavedState = treeView.getSaveState();
-      populateFileTree(dir);
-    }
-  }
 }
 

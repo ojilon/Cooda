@@ -29,6 +29,8 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModel;
 
+import com.github.ojilon.cooda.common.models.MetaDocument;
+
 import java.io.File;
 
 /**
@@ -40,6 +42,8 @@ public class FileViewModel extends ViewModel {
 
     private final MutableLiveData<File> pickedFile = new MutableLiveData<>();
     private final MutableLiveData<File> pickedFolder = new MutableLiveData<>();
+    private final MutableLiveData<MetaDocument> pickedDocumentFile = new MutableLiveData<>();
+    private final MutableLiveData<MetaDocument> pickedDocumentFolder = new MutableLiveData<>();
     private final MutableLiveData<Pair<Exception, String>> monitorMessage = new MutableLiveData<>();
     private final MutableLiveData<Pair<Integer, String>> fileWatcherEvents =
         new MutableLiveData<>();
@@ -66,6 +70,32 @@ public class FileViewModel extends ViewModel {
 
     public void setPickedFolder(File pickedFolder) {
         this.pickedFolder.setValue(pickedFolder);
+    }
+
+    public MutableLiveData<MetaDocument> getPickedDocumentFile() {
+        return this.pickedDocumentFile;
+    }
+
+    public void setPickedDocumentFile(MetaDocument pickedDocument) {
+        this.pickedDocumentFile.setValue(pickedDocument);
+    }
+
+    public MutableLiveData<MetaDocument> getPickedDocumentFolder() {
+        return this.pickedDocumentFolder;
+    }
+
+    public void setPickedDocumentFolder(MetaDocument pickedDocument) {
+        this.pickedDocumentFolder.setValue(pickedDocument);
+    }
+
+    public void observePickedDocumentFiles(LifecycleOwner lifecycleOwner,
+        Observer<MetaDocument> observer) {
+        this.pickedDocumentFile.observe(lifecycleOwner, observer);
+    }
+
+    public void observePickedDocumentFolders(LifecycleOwner lifecycleOwner,
+        Observer<MetaDocument> observer) {
+        this.pickedDocumentFolder.observe(lifecycleOwner, observer);
     }
 
     public void monitorMessages(LifecycleOwner lifecycleOwner,

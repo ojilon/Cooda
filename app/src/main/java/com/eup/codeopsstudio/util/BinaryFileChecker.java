@@ -113,9 +113,21 @@ public class BinaryFileChecker {
             throw new IllegalArgumentException(
                 "Provided file is either invalid, a directory, or does not exist");
         }
+        return isBinaryFile(new FileInputStream(file), file.getName(), useStrictPolicy, bufferSize);
+    }
 
+    /**
+     * Stream-based variant used for SAF documents opened through a ContentResolver. The stream
+     * is always closed by this method.
+     */
+    public static boolean isBinaryFile(InputStream inputStream, String fileName,
+        boolean useStrictPolicy, final int bufferSize) throws IOException {
+        if (inputStream == null) {
+            throw new IllegalArgumentException("Provided input stream is null");
+        }
+        String name = fileName != null ? fileName : "";
         BinaryClassifier current = classifier;
-        String extension = BinaryClassifier.extensionOf(file.getName());
+        String extension = BinaryClassifier.extensionOf(name);
         if (useStrictPolicy) {
             if (BinaryTables.containsIgnoreCase(BinaryTables.BINARY_FILE_FORMATS, extension)) {
                 return true;
@@ -128,13 +140,13 @@ public class BinaryFileChecker {
         int sampleSize = Math.max(1, bufferSize);
         byte[] buffer = new byte[sampleSize];
         int bytesRead;
-        try (InputStream inputStream = new FileInputStream(file)) {
-            bytesRead = inputStream.read(buffer, 0, sampleSize);
+        try (InputStream in = inputStream) {
+            bytesRead = in.read(buffer, 0, sampleSize);
         }
         if (bytesRead < 0) {
             return false; // empty file
         }
-        return current.isBinary(buffer, bytesRead, file.getName(), false);
+        return current.isBinary(buffer, bytesRead, name, false);
     }
 
     /**

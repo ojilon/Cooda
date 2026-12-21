@@ -359,6 +359,7 @@
     <string name="msg_invalid_file_selected">The selected file is invalid or does not exist.</string>
     <string name="msg_invalid_folder_selected">The selected folder is invalid or does not exist.</string>
     <string name="msg_save_as_failed">Save As operation unsuccessful, confirm storage access rights and ensure the target location isn\'t restricted</string>
+    <string name="msg_save_as_unsupported_saf">Save As is only available for files on local storage.</string>
     <string name="msg_no_handle_activity_found">No application available to handle this action</string>
     <string name="msg_save_as_failed_no_act">Save As operation unsuccessful, No application available to handle document creation. Ensure you have a file manager with storage access capabilities.</string>
     <string name="msg_folder_selection_failed_no_act">Folder selection not supported: This device appears to lack a compatible file manager. Install a storage browser application to continue.</string>

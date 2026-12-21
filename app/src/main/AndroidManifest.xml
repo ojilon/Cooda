@@ -57,6 +57,12 @@
         <intent>
             <action android:name="com.eup.codeops.common.plugin.api.action.PLUGIN_REGISTER" />
         </intent>
+        <!-- SAF DocumentsProvider discovery (Termux, cloud/file manager providers). -->
+        <intent>
+            <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+        </intent>
+        <provider android:authorities="com.termux.documents" />
+        <provider android:authorities="com.termux.debug.documents" />
     </queries>
 
     <application
