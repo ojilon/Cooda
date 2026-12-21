@@ -43,7 +43,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/MainFragment.java",
         "package": "com.eup.codeopsstudio",
-        "lines": 566,
+        "lines": 627,
         "types": [
           {
             "name": "MainFragment",
@@ -69,7 +69,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/adapters/holder/FileTreeViewHolder.java",
         "package": "com.eup.codeopsstudio.adapters.holder",
-        "lines": 88,
+        "lines": 90,
         "types": [
           {
             "name": "FileTreeViewHolder",
@@ -420,7 +420,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/observers/ContextualObserver.java",
         "package": "com.eup.codeopsstudio.observers",
-        "lines": 388,
+        "lines": 424,
         "types": [
           {
             "name": "ContextualObserver",
@@ -875,7 +875,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/BaseFragment.java",
         "package": "com.eup.codeopsstudio.ui.editor",
-        "lines": 620,
+        "lines": 669,
         "types": [
           {
             "name": "BaseFragment",
@@ -992,7 +992,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/code/CodeEditorPane.java",
         "package": "com.eup.codeopsstudio.ui.editor.code",
-        "lines": 1234,
+        "lines": 1379,
         "types": [
           {
             "name": "CodeEditorPane",
@@ -1005,7 +1005,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/code/breadcrumb/BreadCrumbPanel.java",
         "package": "com.eup.codeopsstudio.ui.editor.code.breadcrumb",
-        "lines": 106,
+        "lines": 112,
         "types": [
           {
             "name": "BreadCrumbPanel",
@@ -1044,7 +1044,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/code/breadcrumb/pane/CrumbTreePane.java",
         "package": "com.eup.codeopsstudio.ui.editor.code.breadcrumb.pane",
-        "lines": 224,
+        "lines": 231,
         "types": [
           {
             "name": "CrumbTreePane",
@@ -1070,7 +1070,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/ui/editor/code/manager/FileOperationsManager.java",
         "package": "com.eup.codeopsstudio.ui.editor.code.manager",
-        "lines": 123,
+        "lines": 214,
         "types": [
           {
             "name": "FileOperationsManager",
@@ -1161,7 +1161,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/ui/explore/TreeViewFragment.java",
         "package": "com.eup.codeopsstudio.ui.explore",
-        "lines": 687,
+        "lines": 731,
         "types": [
           {
             "name": "TreeViewFragment",
@@ -1213,7 +1213,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/ui/menu/ToolbarMenuController.java",
         "package": "com.eup.codeopsstudio.ui.menu",
-        "lines": 364,
+        "lines": 371,
         "types": [
           {
             "name": "ToolbarMenuController",
@@ -1317,7 +1317,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/ui/pane/factory/PaneFactoryImpl.java",
         "package": "com.eup.codeopsstudio.ui.pane.factory",
-        "lines": 373,
+        "lines": 386,
         "types": [
           {
             "name": "PaneFactoryImpl",
@@ -1590,7 +1590,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/util/BinaryFileChecker.java",
         "package": "com.eup.codeopsstudio.util",
-        "lines": 159,
+        "lines": 171,
         "types": [
           {
             "name": "BinaryFileChecker",
@@ -1720,7 +1720,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/util/manager/FileManager.java",
         "package": "com.eup.codeopsstudio.util.manager",
-        "lines": 321,
+        "lines": 511,
         "types": [
           {
             "name": "FileManager",
@@ -1785,7 +1785,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/viewmodel/FileViewModel.java",
         "package": "com.eup.codeopsstudio.viewmodel",
-        "lines": 95,
+        "lines": 125,
         "types": [
           {
             "name": "FileViewModel",
@@ -1798,7 +1798,7 @@
       {
         "path": "app/src/main/java/com/eup/codeopsstudio/viewmodel/MainViewModel.java",
         "package": "com.eup.codeopsstudio.viewmodel",
-        "lines": 433,
+        "lines": 445,
         "types": [
           {
             "name": "MainViewModel",
@@ -1958,7 +1958,7 @@
       {
         "path": "common/src/main/java/com/github/ojilon/cooda/common/Constants.java",
         "package": "com.github.ojilon.cooda.common",
-        "lines": 299,
+        "lines": 316,
         "types": [
           {
             "name": "Constants",
@@ -2172,7 +2172,7 @@
       {
         "path": "common/src/main/java/com/github/ojilon/cooda/common/models/MetaDocument.java",
         "package": "com.github.ojilon.cooda.common.models",
-        "lines": 581,
+        "lines": 764,
         "types": [
           {
             "name": "MetaDocument",
@@ -2185,7 +2185,7 @@
       {
         "path": "common/src/main/java/com/github/ojilon/cooda/common/models/ProjectEvent.java",
         "package": "com.github.ojilon.cooda.common.models",
-        "lines": 41,
+        "lines": 57,
         "types": [
           {
             "name": "ProjectEvent",
@@ -2250,7 +2250,7 @@
       {
         "path": "common/src/main/java/com/github/ojilon/cooda/common/util/FileUriMediator.java",
         "package": "com.github.ojilon.cooda.common.util",
-        "lines": 521,
+        "lines": 619,
         "types": [
           {
             "name": "FileUriMediator",
@@ -2328,7 +2328,7 @@
       {
         "path": "common/src/main/java/com/github/ojilon/cooda/common/util/UriUtils.java",
         "package": "com.github.ojilon.cooda.common.util",
-        "lines": 321,
+        "lines": 387,
         "types": [
           {
             "name": "UriUtils",
@@ -3147,7 +3147,7 @@
       {
         "path": "modules/treeview/src/main/java/com/eup/codeopsstudio/tv/model/TreeNode.java",
         "package": "com.eup.codeopsstudio.tv.model",
-        "lines": 343,
+        "lines": 361,
         "types": [
           {
             "name": "TreeNode",
